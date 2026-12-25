@@ -84,7 +84,7 @@ async function readProperties(bearer) {
   // Price drops need the original asking price. Ask for it only if this feed has it.
   let fields = FIELDS;
   try { await get(`${API}/Property?$top=1&$select=ListingKey,OriginalListPrice`, bearer); fields = [...FIELDS, "OriginalListPrice"]; }
-  catch { console.log("This feed has no OriginalListPrice: the Price drops collection stays hidden."); }
+  catch (e) { console.log("This feed has no OriginalListPrice: the Price drops collection stays hidden.", e.message.slice(0, 160)); }
   try { return await readAll(bearer, fields); }
   catch (e) { console.log("Retrying without $select:", e.message); return readAll(bearer, null); }
 }
@@ -151,6 +151,14 @@ const slug = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, 
 const bearer = await token();
 const rows = await readProperties(bearer);
 console.log(`Read ${rows.length} records from DDF.`);
+if (!rows.length) {
+  // Help diagnose an empty result: is the feed empty, or just not carrying these cities?
+  try {
+    const sample = await get(`${API}/Property?$top=50&$select=City,StateOrProvince`, bearer);
+    const seen = [...new Set((sample.value || []).map(p => `${p.City} (${p.StateOrProvince})`))];
+    console.log(`Feed sample: ${(sample.value || []).length} records. Cities: ${seen.join(", ") || "none"}`);
+  } catch (e) { console.log("Sample check failed:", e.message); }
+}
 const eligible = rows
   .filter(p => p.InternetEntireListingDisplayYN !== false)
   .filter(p => !p.StandardStatus || /active/i.test(p.StandardStatus))
