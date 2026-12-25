@@ -887,3 +887,15 @@ html[data-theme="dark"] .cityphoto::after { opacity: 0; }
   .slab .window-card { display: none; }
   .slab .slab-copy > .lead { margin-top: 18px; }
 }
+
+/* Phones: long lists become calm swipe rails, so the home page reads in a few thumb-lengths instead of forty */
+@media (max-width: 640px) {
+  .sides, .trend, .towns, .tiles.incent { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; gap: 12px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    margin-inline: -20px; padding: 4px 20px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sides::-webkit-scrollbar, .trend::-webkit-scrollbar, .towns::-webkit-scrollbar, .tiles.incent::-webkit-scrollbar { display: none; }
+  .sides > *, .trend > *, .towns > *, .tiles.incent > * { scroll-snap-align: start; }
+  .tiles.incent { margin: 0 -20px !important; padding: 4px 20px 14px !important; }
+  .trend { grid-auto-columns: 62%; grid-template-rows: auto auto; }
+  .trend > * { min-height: 0; }
+}

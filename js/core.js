@@ -492,10 +492,10 @@ document.addEventListener("change", e => { if (e.target.closest("#filters") && s
 document.addEventListener("submit", e => { if (e.target.closest("#ask, .finder form, .ask")) stat("search/plain-words"); });
 document.addEventListener("focusin", e => { const f = e.target.closest("form[data-send]"); if (f && !f.dataset.started) { f.dataset.started = 1; stat("form-start/" + (f.dataset.send || "form").toLowerCase().replace(/\W+/g, "-")); } });
 
-/* A gentle nudge: after real interest (60% of a page, or 40 seconds), offer new-listing alerts once a week.
+/* A gentle nudge: only on listings, search and area pages, after real interest (60% of the page), offer new-listing alerts once a week.
    Never on top of the free-account box, never for people who already signed up. */
 (function () {
-  if (/alerts|playbook|legal|me\.html/.test(location.pathname) || store.get("hhJoined", false) || store.get("hhNudged", 0) > Date.now() - 7 * DAY) return;
+  if (!/home\.html|search\.html|\/area\//.test(location.pathname) || store.get("hhJoined", false) || store.get("hhNudged", 0) > Date.now() - 7 * DAY) return;
   let shown = false;
   const show = () => {
     if (shown || $("#gate:not([hidden])") || $(".terms-ask")) return; shown = true; store.set("hhNudged", Date.now());
@@ -507,7 +507,6 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="status" role="status"></p></form></div>`;
     document.body.append(n); wireForm($("form", n)); $(".x", n).onclick = () => n.remove(); stat("nudge/shown");
   };
-  setTimeout(show, 40000);
   addEventListener("scroll", () => { if (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) > .6) show(); }, { passive: true });
 })();
 
