@@ -313,18 +313,27 @@ async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" });
 /* Listings older than 24 hours are hidden (CREA DDF® refresh rule) */
 const fresh = d => d && Date.now() - Date.parse(d.updated) < DAY + 3 * 36e5;
 
-/* Hop into the sky: from the granite home page, a short rise into the sky,
-   then the listings float in on the next page. Skipped for reduced motion. */
+/* The hop between pages: granite doors close with the engraved logo, the next page loads,
+   and the doors open onto the sky as the homes float in. Skipped for reduced motion. */
+const LOGO_MARK = () => ($(".logo .logo-svg")?.outerHTML || "");
+function doors(state) {
+  let d = $(".doors");
+  if (!d) { d = document.createElement("div"); d.className = "doors"; d.setAttribute("aria-hidden", "true"); d.innerHTML = `<i class="l"></i><i class="r"></i><div class="mark">${LOGO_MARK()}</div>`; document.body.append(d); }
+  return d;
+}
 (function () {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  try { if (sessionStorage.getItem("hhRise")) { sessionStorage.removeItem("hhRise"); document.documentElement.classList.add("rise"); } } catch {}
+  let arriving = false;
+  try { if (sessionStorage.getItem("hhRise")) { sessionStorage.removeItem("hhRise"); arriving = !calm; document.documentElement.classList.add("rise"); } } catch {}
+  if (arriving) document.addEventListener("DOMContentLoaded", () => {
+    const d = doors(); d.classList.add("shut");
+    requestAnimationFrame(() => setTimeout(() => { d.classList.add("opening"); d.classList.remove("shut"); setTimeout(() => d.remove(), 1000); }, 260));
+  });
   function hop(url) {
     if (calm) { location.href = url; return; }
     try { sessionStorage.setItem("hhRise", "1"); } catch {}
-    const v = document.createElement("div"); v.className = "veil"; v.setAttribute("aria-hidden", "true");
-    v.innerHTML = '<i></i><b class="engraved">HOUSEHOP</b><span class="hop-across">' + BUNNY + '</span>';
-    document.body.append(v);
-    setTimeout(() => { location.href = url; }, 620);
+    const d = doors(); void d.offsetWidth; d.classList.add("shut");
+    setTimeout(() => { location.href = url; }, 640);
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-hop-to]");
@@ -335,7 +344,7 @@ const fresh = d => d && Date.now() - Date.parse(d.updated) < DAY + 3 * 36e5;
     const f = e.target.closest("form[data-hop-to]"); if (!f) return;
     e.preventDefault(); hop(f.action + "?" + new URLSearchParams(new FormData(f)).toString());
   });
-  addEventListener("pageshow", e => { if (e.persisted) document.querySelectorAll(".veil").forEach(v => v.remove()); });
+  addEventListener("pageshow", e => { if (e.persisted) $$(".doors").forEach(v => v.remove()); });
 })();
 
 /* Scroll reveal and count-up. Elements with data-reveal float in when they reach the screen. */

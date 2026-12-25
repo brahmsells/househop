@@ -553,3 +553,70 @@ html.loaded .tile.glass.seen:hover, html.loaded .town.seen:hover { transform: tr
 .hop-spin .bunny { width: 46%; left: 27%; top: -24%; }
 .nav a { white-space: nowrap; }
 @media (max-width: 1120px) and (min-width: 821px) { .nav a { padding: 9px 8px; font-size: 14px; } .nav .join { padding: 9px 12px; } }
+
+/* ===== Premium pass: charcoal, stone and silver. One material, one light. ===== */
+:root { --cobalt: #1C1D1F; --cobalt-2: #2A2C2F; --sun: #C9CDD2; --silver: #A8AEB5;
+  --sky-top: #C3D1DE; --sky-mid: #E6ECF1; --sky-low: #F4F6F8; --soft: #59616B; --line: #D9DEE3; }
+@media (prefers-color-scheme: dark) { :root { --cobalt: #E9ECEF; --cobalt-2: #FFFFFF; --sky-top: #1A222D; --sky-mid: #151B23; --sky-low: #12171D; } }
+/* Engraved logo, with a slow glint of light across the cut */
+.logo-svg { height: 46px; width: auto; display: block; overflow: visible; }
+.logo-svg .glint { animation: glint 7s cubic-bezier(.4, 0, .2, 1) 1.2s infinite; }
+@keyframes glint { 0% { transform: translateX(0); } 18%, 100% { transform: translateX(380px); } }
+@media (max-width: 420px) { .logo-svg { height: 32px; } }
+/* Buttons: polished granite with a fine silver edge */
+.btn.go, .btn { background: var(--sheen), var(--granite) #1C1D1F; color: #F3F4F5; border: 1px solid rgb(255 255 255 / .14); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 6px 16px rgb(0 0 0 / .18); }
+.btn.go:hover, .btn:hover { filter: brightness(1.18); background: var(--sheen), var(--granite) #1C1D1F; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); box-shadow: none; }
+.nav .join { background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / .38); }
+.nav .join:hover { background: rgb(255 255 255 / .1); }
+/* Hero: calm, cinematic */
+.flag h1 em::after { display: none; }
+.flag h1 em { font-weight: 300; letter-spacing: -.02em; }
+.flag .photo { animation: kenburns 24s ease-out forwards; transform: scale(1.12); }
+@keyframes kenburns { to { transform: scale(1) translateY(-1%); } }
+.flag > .wrap > * { animation-duration: 1.4s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+.flag .eyebrow, .night .eyebrow { color: #D5D9DE !important; }
+.trust li::before { color: #fff; }
+.finder .tabs a[aria-current], .finder .tabs a:hover { background: #EEF0F2; color: #12161C; }
+.finder input:focus { outline: 2px solid #12161C; }
+.eyebrow { color: var(--soft); letter-spacing: .18em; font-weight: 700; }
+.h-xl { font-weight: 700; letter-spacing: -.03em; }
+.pulse .live { color: var(--soft); } .pulse .live::before { background: #2E9E5E; }
+/* Hop collections: granite plaques with the names cut into the stone */
+.hoptile, .t1, .t2, .t3, .t4, .t5, .t6, .t7, .t8 { background: var(--sheen), var(--granite) #1C1D1F; color: #E8EAEC; min-height: 160px; border: 1px solid rgb(255 255 255 / .06); }
+.hoptile::after { display: none; }
+.hoptile b { font-size: 21px; font-weight: 800; letter-spacing: .02em; background: linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .05) 45%, rgb(0 0 0 / 0) 60%), url(../assets/engrave.png);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 1px 0 rgb(255 255 255 / .2)) drop-shadow(0 -1px 0 rgb(0 0 0 / .85)); }
+.hoptile span { color: #A9AEB4; }
+.hoptile svg { color: #8E9399; filter: drop-shadow(0 1px 0 rgb(255 255 255 / .15)) drop-shadow(0 -1px 0 rgb(0 0 0 / .8)); }
+.hoptile:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgb(0 0 0 / .22); }
+.hoptile { position: relative; }
+.hoptile::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .1) 50%, transparent 60%) -200% 0 / 250% 100% no-repeat; transition: background-position .9s cubic-bezier(.16, 1, .3, 1); }
+.hoptile:hover::before { background-position: 200% 0; }
+/* Quiet tags and badges */
+.tag.new { background: #fff; color: #12161C; }
+.tag.drop { background: var(--sheen), var(--granite) #1C1D1F; color: #fff; }
+.trend i { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.trend a:hover { border-color: var(--ink); }
+.town em { color: var(--ink); }
+.side-card::before { width: 3px; }
+@media (prefers-color-scheme: dark) { .trend i { color: #E9ECEF; } }
+/* Stone doors: the hop between pages */
+.veil { display: none !important; }
+.doors { position: fixed; inset: 0; z-index: 120; pointer-events: none; }
+.doors i { position: absolute; top: 0; bottom: 0; width: 50.5%; background: var(--sheen), var(--granite) #1C1D1F; box-shadow: 0 0 60px rgb(0 0 0 / .5); transition: transform .62s cubic-bezier(.7, 0, .2, 1); }
+.doors i.l { left: 0; transform: translateX(-102%); background-position: 0 0, 0 0; }
+.doors i.r { right: 0; transform: translateX(102%); }
+.doors .mark { position: absolute; left: 50%; top: 50%; width: min(70vw, 420px); transform: translate(-50%, -50%); opacity: 0; transition: opacity .35s ease .25s; }
+.doors .mark .logo-svg { width: 100%; height: auto; }
+.doors.shut i { transform: translateX(0); }
+.doors.shut .mark { opacity: 1; }
+.doors.opening i { transition-duration: .9s; }
+.doors.opening .mark { transition: opacity .2s ease; opacity: 0; }
+html.rise body::after { display: none; }
+html.rise .cards .card, html.rise .rail .card { animation: float-in .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes float-in { from { opacity: 0; transform: translateY(30px) scale(.985); } }
+html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function: cubic-bezier(.16, 1, .3, 1); }
+@media (prefers-reduced-motion: reduce) { .doors { display: none; } .logo-svg .glint { animation: none; } }
+.btn.ghost { border: 1px solid #C9D0D7; background: rgb(255 255 255 / .6); }
+@media (prefers-color-scheme: dark) { .btn.ghost { background: transparent; border-color: #3A4654; } }

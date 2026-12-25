@@ -18,11 +18,29 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="HouseHop home"><span>House<b>Hop</b></span></a>
+  <a class="logo" href="/" aria-label="HouseHop home"><svg class="logo-svg" viewBox="0 0 268 48" aria-hidden="true">
+  <defs>
+    <filter id="cut" x="-10%" y="-30%" width="120%" height="160%">
+      <feFlood flood-color="#000" flood-opacity=".9"/><feComposite in2="SourceAlpha" operator="out"/>
+      <feOffset dy="2.2"/><feGaussianBlur stdDeviation="1.1" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="inner"/>
+      <feFlood flood-color="#fff" flood-opacity=".22"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dy="1.2" result="lip"/>
+      <feComposite in="lip" in2="SourceAlpha" operator="out" result="edge"/>
+      <feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+    </filter>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E6164"/><stop offset="1" stop-color="#8A8D91"/></linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="letters"><path d="M6 44V22L14 15V4.5c0-1.6 2.6-1.6 2.6 0V12.6L19 10.6V4c0-1.6 2.6-1.6 2.6 0V10.2L36 22v22h-11V32h-8v12z"/><text x="48" y="36" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="3.2">HOUSEHOP</text></clipPath>
+  </defs>
+  <g filter="url(#cut)" fill="url(#floor)">
+    <path d="M6 44V22L14 15V4.5c0-1.6 2.6-1.6 2.6 0V12.6L19 10.6V4c0-1.6 2.6-1.6 2.6 0V10.2L36 22v22h-11V32h-8v12z"/>
+    <text x="48" y="36" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="3.2">HOUSEHOP</text>
+  </g>
+  <g clip-path="url(#letters)"><rect class="glint" x="-80" y="0" width="60" height="48" fill="url(#glint)"/></g>
+</svg></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Hop Report</a>
-    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="join" href="/me.html#join">Save homes free</a>
+    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="join" href="/me.html#join">Create free account</a>
   </nav>
 </div></header>
 <div class="sky-in" aria-hidden="true"></div>
