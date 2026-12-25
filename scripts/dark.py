@@ -70,7 +70,7 @@ def scope(sel):
         else: out.append(P + " " + s)
     return ", ".join(out)
 
-SKIP = re.compile(r"\.doors|\.flag|\.night|\.photo|\.window-photo|\.credit|\.cityphoto|\.viewer|\.ph\b|\.ph |leaflet|\.logo|logo-svg|\.badge|realtor|\.skip|\.to-sky|\.sky-in|\.bunny|hop-loader|\.cmpbar i")
+SKIP = re.compile(r"\.gate|\.hg|\.hb\b|\.roof|\.guide-|\.free-toast|\.words|\.stag|\.progress|\.slab \.window|\.doors|\.flag|\.night|\.photo|\.window-photo|\.credit|\.cityphoto|\.viewer|\.ph\b|\.ph |leaflet|\.logo|logo-svg|\.badge|realtor|\.skip|\.to-sky|\.sky-in|\.bunny|hop-loader|\.cmpbar i")
 out = []
 for media, sel, body in rules(strip_comments(SRC)):
     if SKIP.search(sel): continue

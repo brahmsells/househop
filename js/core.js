@@ -143,6 +143,12 @@ document.addEventListener("click", e => {
   const h = HOMES_BY_ID.get(b.dataset.save) || store.get("hhSavedData", {})[b.dataset.save];
   if (h) { toggleSave(h); if (savedIds().includes(h.i)) savedToast(); }
 });
+function freeToast(n) {
+  const t = document.createElement("div"); t.className = "saved-toast free-toast"; t.setAttribute("role", "status");
+  t.innerHTML = `${n} free ${n === 1 ? "home" : "homes"} left. <button type="button">Unlock all, free</button>`;
+  $("button", t).onclick = () => { t.remove(); openGate(null, "soft"); };
+  document.body.append(t); setTimeout(() => t.remove(), 7000);
+}
 function savedToast() {
   $(".saved-toast")?.remove();
   const t = document.createElement("div"); t.className = "saved-toast"; t.setAttribute("role", "status");
@@ -162,8 +168,8 @@ document.addEventListener("keydown", e => {
   e.preventDefault(); if (box) box.focus(); else location.href = "/search.html";
 });
 
-/* Recently viewed + the free account after 2 homes */
-const GATE_AFTER = 2;
+/* Recently viewed + the free account: 2 homes free, a skippable welcome on the 3rd, required from the 6th */
+const GATE_AFTER = 2, GATE_HARD = 5;
 function viewed(h) {
   const v = store.get("hhViewed", []).filter(x => x.i !== h.i);
   v.unshift(h); store.set("hhViewed", v.slice(0, 30));
@@ -172,8 +178,11 @@ const joined = () => !!store.get("hhJoined", false);
 function mustJoin(id) {
   if (joined()) return false;
   const seen = store.get("hhViewed", []);
-  return !seen.some(x => x.i === id) && seen.length >= GATE_AFTER;
+  if (seen.some(x => x.i === id) || seen.length < GATE_AFTER) return false;
+  if (seen.length >= GATE_HARD) return "hard";
+  return store.get("hhSkipped", false) ? false : "soft";
 }
+function freeLeft() { return joined() ? null : Math.max(0, GATE_HARD - store.get("hhViewed", []).length); }
 
 /* Estimated monthly payments: added information, shown only when turned on */
 function monthlyToggle() {
@@ -285,17 +294,27 @@ document.addEventListener("DOMContentLoaded", () => {
   stat("alerts/confirmed");
 });
 
-/* Free account dialog */
-function openGate(after) {
-  const g = $("#gate"); if (!g) return after && after();
-  g.hidden = false; document.body.style.overflow = "hidden";
-  const form = $("form", g);
-  wireForm(form, () => {
+function wireGate() {
+  const g = $("#gate"), form = g && $("form", g); if (!form || form.dataset.gateWired) return; form.dataset.gateWired = 1;
+  wireForm(form, data => {
     store.set("hhJoined", true);
-    setTimeout(() => { g.hidden = true; document.body.style.overflow = ""; after && after(); }, 700);
+    if (data && data.get && data.get("consent")) { try { sendToAlerts(form, data); } catch {} }
+    g.classList.add("done"); setTimeout(() => { g._close && g._close(); g._after && g._after(); }, 1100);
   });
-  $("input[name=name]", g)?.focus();
-  $("[data-gate-back]", g)?.addEventListener("click", () => { location.href = "/search.html"; }, { once: true });
+}
+document.addEventListener("DOMContentLoaded", wireGate);
+/* Free account dialog: a welcome, not a wall. Soft: "Maybe later" keeps you browsing. Hard: required to see more homes. */
+function openGate(after, mode = "hard") {
+  const g = $("#gate"); if (!g) return after && after();
+  g.dataset.mode = mode; g.hidden = false; document.documentElement.classList.add("gated");
+  requestAnimationFrame(() => g.classList.add("open"));
+  const left = $("[data-left]", g); if (left) left.textContent = mode === "soft" ? `You can look at ${GATE_HARD - GATE_AFTER - 1} more homes without one.` : "";
+  const close = () => { g.classList.remove("open"); setTimeout(() => { g.hidden = true; document.documentElement.classList.remove("gated"); }, 380); };
+  g._after = after; g._close = close;
+  wireGate();
+  stat("gate/" + mode);
+  setTimeout(() => $("input[name=email]", g)?.focus({ preventScroll: true }), 420);
+  $("[data-gate-back]", g).onclick = () => { if (g.dataset.mode === "soft") { store.set("hhSkipped", true); stat("gate/skip"); close(); after && after(); } else location.href = "/search.html"; };
 }
 
 /* Ads only after consent (same rules as brahmsells.com) */
@@ -547,3 +566,10 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
     }
   });
 })();
+
+/* "Create free account" anywhere opens the welcome sheet in place, instead of leaving the page */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a.join, a[href="/me.html#join"], [data-join]');
+  if (!a || joined() || !$("#gate")) return;
+  e.preventDefault(); openGate(null, "soft");
+});

@@ -121,7 +121,9 @@
     $("#similar").innerHTML = sim.length ? sim.map(card).join("") : `<p class="note">No close matches right now. <a href="/search.html?city=${encodeURIComponent(h.c)}">See all homes in ${esc(h.c)}</a>.</p>`;
   }).catch(() => {});
 
-  // The free account: after 2 homes, the 3rd needs a free account
-  if (mustJoin(h.i)) { $("#loading").textContent = "Create your free account to see this home."; openGate(show); }
-  else show();
+  // The free account: 2 homes free, a skippable welcome on the 3rd, required from the 6th. The home shows behind it.
+  const gate = mustJoin(h.i);
+  if (gate === "hard") { show(); openGate(null, "hard"); }
+  else if (gate === "soft") { show(); openGate(null, "soft"); }
+  else { show(); const n = freeLeft(); if (n !== null && n > 0 && n <= 2) freeToast(n); }
 })();

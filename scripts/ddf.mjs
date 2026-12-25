@@ -35,7 +35,7 @@ if (!id || !secret) {
   const stamp = new Date().toISOString();
   await write(path.join(DATA, "index.json"), JSON.stringify({ updated: stamp, count: 0, homes: [] }));
   await write(path.join(DATA, "summary.json"), JSON.stringify({ updated: stamp, count: 0, newWeek: 0, drops: 0, newest: [], areas: [] }));
-  const basic = ["", "search.html", "city.html", "report.html", "calculator.html", "value.html", "about.html", "collaborate.html", "legal.html"];
+  const basic = ["", "search.html", "city.html", "report.html", "calculator.html", "value.html", "about.html", "guide.html", "collaborate.html", "legal.html"];
   await write(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
     basic.map(p => `  <url><loc>${SITE_URL}/${p}</loc><lastmod>${stamp.slice(0, 10)}</lastmod></url>`).join("\n") + "\n</urlset>\n");
   console.log("DDF secrets missing: publishing without listings.");
@@ -313,7 +313,7 @@ for (const a of areas) {
     .replaceAll("{{homes}}", JSON.stringify(a.homes).replace(/</g, "\\u003c")).replaceAll("{{updated}}", stamp);
   await write(path.join(ROOT, "area", a.slug, "index.html"), html);
 }
-const pages = ["", "search.html", "city.html", "report.html", "calculator.html", "value.html", "about.html", "collaborate.html", "legal.html", ...areas.map(a => `area/${a.slug}/`)];
+const pages = ["", "search.html", "city.html", "report.html", "calculator.html", "value.html", "about.html", "guide.html", "collaborate.html", "legal.html", ...areas.map(a => `area/${a.slug}/`)];
 await write(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pages.map(p => `  <url><loc>${SITE_URL}/${p}</loc><lastmod>${stamp.slice(0, 10)}</lastmod></url>`).join("\n") + "\n</urlset>\n");
 console.log(`Wrote ${homes.length} homes and ${areas.length} area pages.`);

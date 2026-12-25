@@ -37,31 +37,37 @@ const header = `<a class="skip" href="#main">Skip to content</a>
   <span class="brk" title="Brokerage">Brahm Josan<br><b>{{brokerage}}</b></span>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Hop Report</a>
+    <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Hop Report</a><a href="/guide.html">House Guide</a>
     <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="join" href="/me.html#join">Create free account</a>
   </nav>
 </div></header>`;
 
 const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
-  <div class="panel welcome">
-    <div class="plate">${LOGO}
-      <h2 id="gate-t">You've found a good one. Keep hopping, free.</h2>
-      <p>Create your free HouseHop account in about 10 seconds. No password to remember.</p>
-    </div>
-    <div class="inner">
-      <ul class="perks"><li>See every home in full, with all its photos</li><li>Save favourites and compare up to 3 side by side</li><li>Get new matching listings from Brahm before the weekend rush</li><li>Pick your showing times in two taps</li></ul>
-      <form class="form" data-send="Free account" data-done="You're in. Enjoy the hunt.">
-        <div class="row2"><div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
-        <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
-        <div class="field"><label for="g-phone">Phone (optional, for showing times)</label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
-        <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
-        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn go" type="submit">Create my free account</button>
-        <p class="status" role="status"></p>
-        <p class="small-print">Sent to Brahm Josan, real estate associate with {{brokerage}}. <a href="/legal.html#privacy">Privacy</a> · <a href="/legal.html#account">How accounts work</a></p>
-        <button class="btn ghost small" type="button" data-gate-back>Not now, back to the search</button>
-      </form>
-    </div>
+  <div class="gate-sheet">
+    <div class="gate-top">${LOGO}<span class="gate-free">Free</span></div>
+    <h2 id="gate-t">Unlock every home in Edmonton.</h2>
+    <p class="gate-sub">One free account opens up all of HouseHop. About 10 seconds, no password to remember.</p>
+    <ul class="gate-perks">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7l2-3h4l2 3M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><b>Every home, every photo</b><span>No limits on listings or galleries.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Save and compare</b><span>Keep favourites, line up 3 side by side.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><b>New matches each morning</b><span>Only if you want them. Stop anytime.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6"/></svg><b>The House Guide</b><span>How a home is built and what to check before you buy.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16v12H4zM8 13h3v3H8z"/></svg><b>Showings in two taps</b><span>Pick the times that suit you.</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><b>Local numbers</b><span>The Hop Report and our estimates on every home.</span></li>
+    </ul>
+    <form class="form" method="post" action="#" data-send="Free account" data-done="You're in. Everything is unlocked.">
+      <div class="row2"><div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+      <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" inputmode="email" required data-need="Please add an email address."></div></div>
+      <div class="field"><label for="g-phone">Phone <i>optional, for showing times</i></label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel" inputmode="tel"></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new matching homes and market updates from Brahm Josan ({{brokerage}}). Optional. Unsubscribe anytime by replying "stop".</label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn go gate-go" type="submit">Unlock HouseHop, free</button>
+      <p class="status" role="status"></p>
+      <p class="gate-left" data-left></p>
+      <button class="gate-later" type="button" data-gate-back><span class="soft-only">Maybe later</span><span class="hard-only">Back to the search</span></button>
+      <p class="small-print">Your details go only to Brahm Josan, real estate associate with {{brokerage}}. Never sold. <a href="/legal.html#privacy">Privacy</a> · <a href="/legal.html#account">How accounts work</a></p>
+    </form>
+    <div class="gate-done" aria-hidden="true"><span></span><b>You're in.</b></div>
   </div>
 </div>`;
 
@@ -84,7 +90,7 @@ const footer = `<footer class="foot"><div class="wrap">
   </div>
   <ul>
     <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Hop Report</a></li><li><a href="/report.html#notes">Hop Notes</a></li>
-    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/about.html">Who runs HouseHop</a></li><li><a href="/collaborate.html">Collaborate</a></li>
+    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/guide.html">The House Guide</a></li><li><a href="/about.html">Who runs HouseHop</a></li><li><a href="/collaborate.html">Collaborate</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
   <p class="fine" style="margin-top:18px">Listing data comes from REALTOR.ca through CREA's Data Distribution Facility (DDF®). It is deemed reliable but is not guaranteed and should be confirmed independently. Each listing shows the brokerage that listed it. Brahm Josan and {{brokerage}} are not the listing brokerage unless stated. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
@@ -122,7 +128,8 @@ ${header}
 ${path === "index.html" ? "" : '<div class="sky-in" aria-hidden="true"></div>\n'}<main id="main">
 ${body.trim()}
 </main>
-${/gate/.test(opts) ? gate + "\n" : ""}${footer}
+${gate}
+${footer}
 ${leaflet ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\n' : ""}${js.map(s => `<script src="/js/${s}.js?v=${V}"></script>`).join("\n")}
 <script data-goatcounter="https://househop.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
