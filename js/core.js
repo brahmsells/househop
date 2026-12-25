@@ -227,7 +227,9 @@ function wireForm(form, onDone) {
     const data = new FormData(form); data.delete("company");
     const button = $("button[type=submit]", form); button.disabled = true; say("Sending…");
     try {
-      data.append("subject", `${form.dataset.send} (HouseHop)`);
+      const who = [data.get("name"), data.get("phone") || data.get("email")].filter(Boolean).join(" · ");
+      const subj = `${form.dataset.send}${who ? " · " + who : ""} (HouseHop)`;
+      data.append("subject", subj); data.append("_subject", subj);
       const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(r.status);
       const prof = { ...store.get("hhProfile", {}) };
