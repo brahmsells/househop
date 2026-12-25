@@ -44,8 +44,11 @@ jobs:
             test "$(stat -c%s "_site/assets/photos/$4")" -gt 15000
           }
           BRIGHT="sat=8&vib=12"
-          get photo-1617336422396-e1dfc4210ec5 2400 1350 hero.jpg ""                 # Justin Hu: downtown and Walterdale Bridge at night
-          get photo-1617336422396-e1dfc4210ec5 1100 1400 hero-tall.jpg "crop=left"   # same, framed on the bridge, for the window
+          get photo-1786766670323-e4abad903c0d 2400 1350 hero.jpg "sat=12&vib=18"        # day: Walterdale Bridge and downtown under a blue summer sky
+          get photo-1786766670323-e4abad903c0d 1100 1400 hero-tall.jpg "sat=12&vib=18"   # day, framed for the window
+          get photo-1617336422396-e1dfc4210ec5 2400 1350 hero-night.jpg ""               # night: the same view lit up (dark mode)
+          get photo-1617336422396-e1dfc4210ec5 1100 1400 hero-night-tall.jpg "crop=left" # night, framed on the bridge
+          get photo-1617336422396-e1dfc4210ec5 1400 1050 river-night.jpg "crop=right"    # night, the towers (dark mode city card)
           get photo-1596048546977-800cfcaa56bc 2000 1100 sky.jpg "$BRIGHT"           # Alicia Paydli: skyline under a sunny sky
           get photo-1781796633308-e301b0c1b800 1400 1050 river.jpg ""                # Darin Wicentowich: river reflection
           get photo-1634024242828-74dd2ad26d12 2000 1100 aurora.jpg ""

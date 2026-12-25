@@ -850,3 +850,17 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 .collab-grid span { color: #4B535C; font-size: 14px; line-height: 1.45; }
 .homes-line { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; margin: 6px 0 10px; }
 .homes-band .homes-photos { aspect-ratio: 16 / 9; }
+/* Day and night: light granite shows the city by day, dark granite shows the same city lit up at night */
+.window-photo { background-image: url(../assets/photos/hero-tall.jpg); background-color: #8FB7DA; background-position: center 55%; }
+.window-photo::before, .cityphoto::before { content: ""; position: absolute; inset: 0; z-index: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.window-photo::before { background-image: url(../assets/photos/hero-night-tall.jpg); background-position: center 58%; }
+.cityphoto::before { background-image: url(../assets/photos/river-night.jpg); }
+.cityphoto > * { position: relative; z-index: 1; }
+.cityphoto > .chip-f { position: absolute; }
+html[data-theme="dark"] .window-photo::before, html[data-theme="dark"] .cityphoto::before { opacity: 1; }
+html[data-theme="dark"] .window-photo { background-color: #0E1A3A; }
+/* The Hop Report band: a bright sky by day, the northern lights by night */
+.night::before { background: #2F6FA8 url(../assets/photos/sky.jpg) center / cover; }
+.night::after { background: linear-gradient(90deg, rgb(12 38 72 / .82), rgb(12 38 72 / .45) 70%, rgb(12 38 72 / .15)); }
+html[data-theme="dark"] .night::before { background: #0B1A2C url(../assets/photos/aurora.jpg) center / cover; }
+html[data-theme="dark"] .night::after { background: linear-gradient(90deg, rgb(5 12 24 / .88), rgb(5 12 24 / .45) 70%, rgb(5 12 24 / .2)); }
