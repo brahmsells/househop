@@ -21,15 +21,6 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   /* Carved headline: the letters are cut into the stone from left to right */
   $$(".carved").forEach(h => h.classList.add("carve-in"));
-  /* Listing photos open like a window as cards arrive */
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -6% 0px" });
-    const ready = img => img.classList.add("ld");
-    document.addEventListener("load", e => { if (e.target.closest?.(".card .ph")) ready(e.target); }, true);
-    document.addEventListener("error", e => { if (e.target.closest?.(".card .ph")) e.target.style.visibility = "hidden"; }, true);
-    const watch = () => $$(".card:not([data-watch])").forEach((c, i) => { c.dataset.watch = 1; const img = c.querySelector(".ph img"); if (img?.complete && img.naturalWidth) ready(img); c.style.setProperty("--d", (i % 6) * 70 + "ms"); io.observe(c); });
-    watch(); new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
-  }
   if (!fine) return;
   /* Stone plaques and tiles tilt toward the pointer, with light that follows it */
   const TILT = ".hoptile, .trend a, .town, .tile, .note-card, .window";

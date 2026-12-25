@@ -52,7 +52,7 @@
     const here = [l.lat, l.lng];
     const spots = [["Downtown Edmonton", [53.5444, -113.4909]], ["Edmonton International Airport", [53.3097, -113.5800]], ["University of Alberta", [53.5232, -113.5263]], ["West Edmonton Mall", [53.5225, -113.6242]]];
     const row = spots.map(([n, p]) => { const d = km(here, p); return `<li><b>${d < 10 ? d.toFixed(1) : Math.round(d)} km</b><span>${n}</span></li>`; }).join("");
-    $("#h-facts").insertAdjacentHTML("afterend", `<div class="around"><p class="eyebrow">Getting around</p><ul>${row}</ul><p class="note">Straight-line distance, not driving distance. <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Plan a route ↗</a></p></div>`);
+    $("#h-facts").insertAdjacentHTML("afterend", `<div class="around"><p class="hh-tag">HouseHop · Getting around</p><ul>${row}</ul><p class="note">Straight-line distance, not driving distance. <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Plan a route ↗</a></p></div>`);
   }
   $("#h-office").textContent = `Listed by ${l.office}`;
   $("#h-badge").innerHTML = badge(l.url);
