@@ -23,7 +23,7 @@
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Hop Report</a>
-    <a href="/value.html">Home value</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="me" href="/me.html">My homes</a>
+    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="join" href="/me.html#join">Save homes free</a>
   </nav>
 </div></header>
 <div class="sky-in" aria-hidden="true"></div>
@@ -34,6 +34,21 @@
   <p class="lead" id="me-sub">Everything here is kept in this browser. Nothing to remember, no password.</p>
   <ul class="chips"><li><a class="chip" href="#saved">Saved homes</a></li><li><a class="chip" href="#compare">Compare</a></li><li><a class="chip" href="#searches">Saved searches</a></li><li><a class="chip" href="#recent">Recently viewed</a></li><li><a class="chip" href="#privacy">Privacy</a></li></ul>
 
+  <section class="band" id="join" hidden>
+    <div class="panel glass" style="max-width:640px">
+      <span class="eyebrow">Free HouseHop account</span>
+      <h2>Save homes and get new listings first</h2>
+      <form class="form" data-send="Free account" data-done="You're in. Tap ♡ on any home to save it here.">
+        <div class="row2"><div class="field"><label for="j-name">Name</label><input id="j-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+        <div class="field"><label for="j-email">Email</label><input id="j-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
+        <div class="field"><label for="j-phone">Phone (optional)</label><input id="j-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
+        <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn go" type="submit">Create my free account</button>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+  </section>
   <section class="band" id="saved"><div class="head-row"><h2>Saved homes</h2></div><div class="cards" id="me-saved"></div></section>
   <section class="band" id="compare"><div class="head-row"><h2>Compare</h2><button class="btn ghost small" type="button" id="cmp-clear">Clear</button></div>
     <p class="note">Add up to 3 homes with "Add to compare" on any home.</p><div class="scroll-x" id="me-compare"></div></section>

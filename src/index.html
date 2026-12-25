@@ -1,49 +1,82 @@
-<!-- HouseHop: every home for sale in Edmonton, updated every hour | Search every home for sale in Edmonton and nearby towns, updated every hour. Plain-words search, maps, neighbourhood guides and a local real estate associate when you want one. | city,index -->
-<section class="hero stone"><div class="wrap">
-  <p class="kicker">Greater Edmonton home search</p>
-  <h1 class="engraved chisel"><span>Every home for sale</span> <span>in Edmonton.</span></h1>
-  <p class="lead">Updated every hour. Type what you want in plain words and hop straight to it.</p>
-  <form class="ask" action="/search.html" role="search" data-hop-to>
-    <label class="sr" for="q">Describe the home you want</label>
-    <input id="q" name="say" placeholder="Try: 3 bed with a garage under $450k in Leduc" autocomplete="off" enterkeyhint="search">
-    <button class="btn" type="submit">Hop in</button>
-  </form>
-  <ul class="chips" id="hop-chips" aria-label="Hop collections"></ul>
-  <div class="stats" aria-live="polite">
-    <div><b id="s-count">–</b><span>homes for sale</span></div>
-    <div><b id="s-new">–</b><span>new in the last 7 days</span></div>
-    <div><b id="s-median">–</b><span>median asking price</span></div>
-    <div><b id="s-areas">–</b><span>neighbourhoods and towns</span></div>
+<!-- HouseHop: find your place in Edmonton. Every home for sale, updated hourly | Search every home for sale in Edmonton and nearby towns, updated every hour. Plain-words search, maps, neighbourhood guides and a local real estate associate when you want one. | city,index -->
+<section class="flag">
+  <div class="photo" role="img" aria-label="Edmonton skyline above the river valley trees"></div>
+  <div class="stoneline" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--sun)">Greater Edmonton home search</span>
+    <h1>Find your <em>place</em> in Edmonton.</h1>
+    <p class="lead">Every home for sale in Edmonton and the towns around it, updated every hour. Say what you want in plain words.</p>
+    <div class="finder">
+      <nav class="tabs" aria-label="Quick searches"><a href="/search.html" aria-current="true" data-hop-to>Buy</a><a href="/search.html?hop=new-this-week" data-hop-to>New this week</a><a href="/search.html?hop=price-drops" data-hop-to id="tab-drops">Price drops</a><a href="/search.html?hop=new-builds" data-hop-to>New builds</a><a href="/value.html">What's my home worth?</a></nav>
+      <form action="/search.html" role="search" data-hop-to>
+        <label class="sr" for="q">Describe the home you want</label>
+        <input id="q" name="say" placeholder="3 bed with a garage under $450k in Leduc" autocomplete="off" enterkeyhint="search">
+        <button class="btn go" type="submit">Hop in</button>
+      </form>
+    </div>
+    <ul class="trust"><li>Updated every hour</li><li>Every brokerage's listings</li><li>Free to use, no account needed to start</li></ul>
   </div>
-</div>
-<svg class="skyline" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <path d="M0 132 H180 V112 H210 V96 H232 V112 H268 V84 H290 V70 H306 V84 H330 V104 H372 V60 H396 V40 H404 V60 H428 V100 H470 V76 H500 V100 H540 V50 H560 V28 H566 V50 H590 V92 H630 V66 H662 V92 H700 V58 H716 V44 H736 V58 H752 V96 H800 V80 H834 V108 H880 Q960 70 1040 108 Q1120 70 1200 108 H1260 V94 H1290 V112 H1440"/>
-</svg>
 </section>
-<div class="to-sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
 <div class="sky">
+<section class="pulse"><div class="wrap"><div class="card-w" aria-live="polite">
+  <div><span class="live">Live</span><b id="s-count">–</b><span>homes for sale</span></div>
+  <div><b id="s-new">–</b><span>new in the last 7 days</span></div>
+  <div><b id="s-median">–</b><span>median asking price</span></div>
+  <div><b id="s-areas">–</b><span>neighbourhoods and towns</span></div>
+</div></div></section>
 
-<section class="band" style="padding-top:8px"><div class="wrap">
-  <div class="head-row" data-reveal><h2>Newest homes</h2><a href="/search.html?sort=new" data-hop-to>See all new listings</a></div>
+<section class="band"><div class="wrap">
+  <div class="head-row" data-reveal><div><span class="eyebrow">Start hopping</span><h2 class="h-xl">What are you hunting for?</h2></div></div>
+  <div class="hopgrid" id="hopgrid">
+    <a class="hoptile t1" data-reveal data-hop-to data-hop="first-home" href="/search.html?hop=first-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>First-home ready</b><span data-count="first-home">See homes</span></div></a>
+    <a class="hoptile t2" data-reveal data-hop-to data-hop="new-this-week" href="/search.html?hop=new-this-week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><div><b>New this week</b><span data-count="new-this-week">See homes</span></div></a>
+    <a class="hoptile t3" data-reveal data-hop-to data-hop="price-drops" href="/search.html?hop=price-drops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg><div><b>Price drops</b><span data-count="price-drops">See homes</span></div></a>
+    <a class="hoptile t4" data-reveal data-hop-to data-hop="big-yards" href="/search.html?hop=big-yards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-5M7 16h10l-5-12z"/></svg><div><b>Big yards</b><span data-count="big-yards">See homes</span></div></a>
+    <a class="hoptile t5" data-reveal data-hop-to data-hop="suites" href="/search.html?hop=suites"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><div><b>Suites</b><span data-count="suites">See homes</span></div></a>
+    <a class="hoptile t6" data-reveal data-hop-to data-hop="walkouts" href="/search.html?hop=walkouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-4h5v-4h5V8h3"/></svg><div><b>Walkouts</b><span data-count="walkouts">See homes</span></div></a>
+    <a class="hoptile t7" data-reveal data-hop-to data-hop="new-builds" href="/search.html?hop=new-builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h12M4 5l12 0-6 6M16 5v6M14 11h4v3h-4z"/></svg><div><b>New builds</b><span data-count="new-builds">See homes</span></div></a>
+    <a class="hoptile t8" data-reveal data-hop-to data-hop="under-350k" href="/search.html?hop=under-350k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><div><b>Under $350K</b><span data-count="under-350k">See homes</span></div></a>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head-row" data-reveal><div><span class="eyebrow">Fresh on the market</span><h2 class="h-xl">Newest homes</h2></div>
+    <div class="rail-nav"><button type="button" data-rail="-1" aria-label="Scroll back">←</button><button type="button" data-rail="1" aria-label="Scroll forward">→</button><a class="btn small ghost" href="/search.html?sort=new" data-hop-to>See all</a></div></div>
   <div class="rail" id="newest"><p class="empty">Loading the newest homes…</p></div>
 </div></section>
 
 <section class="band" id="city"><div class="wrap">
-  <div class="head-row" data-reveal><div><p class="kicker">Know Edmonton</p><h2>Find your side of the city</h2></div><a href="/city.html">The full city guide</a></div>
-  <ul class="glance" data-reveal>
-    <li><b>Alberta's capital</b><span>On both sides of the North Saskatchewan River</span></li>
-    <li><b>River valley</b><span>One of North America's largest stretches of urban parkland</span></li>
-    <li><b>LRT</b><span>Capital, Metro and Valley Line, with more being built</span></li>
-    <li><b>$0</b><span>No provincial sales tax and no land transfer tax</span></li>
-  </ul>
-  <div class="sides" id="sides"></div>
+  <div class="cityfeat">
+    <div class="cityphoto" data-reveal role="img" aria-label="Edmonton's skyline reflected in the North Saskatchewan River">
+      <div class="chip-f f2"><b>River valley</b>Parkland through the whole city</div>
+      <div class="chip-f f1"><b>No land transfer tax</b>and no provincial sales tax</div>
+      <span class="credit">Photo: Darin Wicentowich / Unsplash</span>
+    </div>
+    <div data-reveal>
+      <span class="eyebrow">Know Edmonton</span>
+      <h2 class="h-xl">A city of neighbourhoods. Find yours.</h2>
+      <p class="lead" style="color:var(--soft);margin-top:12px">Alberta's capital sits on both sides of the North Saskatchewan River, ringed by the Anthony Henday and linked by the LRT. Each side of the city has its own feel, and every town around it has its own price point.</p>
+      <a class="btn go" href="/city.html">Explore the city guide</a>
+    </div>
+  </div>
+  <div class="sides" id="sides" style="margin-top:28px"></div>
 </div></section>
 
 <section class="band" id="areas"><div class="wrap">
-  <div class="head-row" data-reveal><div><p class="kicker">Neighbourhoods and towns</p><h2>Browse by area</h2></div><a href="/search.html" data-hop-to>Search the map</a></div>
-  <div class="tiles" id="area-tiles"></div>
-  <h3 style="margin:34px 0 12px" data-reveal>Just outside the city</h3>
+  <div class="head-row" data-reveal><div><span class="eyebrow">Trending this week</span><h2 class="h-xl">Where the new listings are</h2></div><a href="/city.html">All areas</a></div>
+  <div class="trend" id="trend"></div>
+  <h3 style="margin:34px 0 12px" data-reveal>The towns around Edmonton</h3>
   <div class="towns" id="towns"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="night" data-reveal>
+    <span class="eyebrow">The Edmonton Hop Report</span>
+    <h2 class="h-xl" style="max-width:16ch">The market, worked out every hour.</h2>
+    <div class="nums"><div><b id="n-median">–</b><span>median asking price</span></div><div><b id="n-new">–</b><span>new listings this week</span></div><div><b id="n-dom">–</b><span>median days on the market</span></div></div>
+    <a class="btn go" href="/report.html">Read the full report</a>
+    <span class="credit">Photo: Condor Wei / Unsplash</span>
+  </div>
 </div></section>
 
 <section class="band" id="incentives"><div class="wrap">
@@ -65,24 +98,17 @@
       <div class="field"><label for="pb-email">Email</label><input id="pb-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
       <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Get the playbook</button>
+      <button class="btn go" type="submit">Get the playbook</button>
       <p class="status" role="status"></p>
     </form>
   </div>
 </div></section>
 
-<section class="band" id="agent"><div class="wrap">
-  <div class="agent glass" data-reveal>
-    <img src="/assets/brahm-640.jpg" alt="Brahm Josan" width="320" height="320" loading="lazy">
-    <div>
-      <p class="kicker">The person behind HouseHop</p>
-      <h2>Meet Brahm Josan</h2>
-      <p class="lead" style="color:var(--soft)">HouseHop is run by Brahm Josan, a real estate associate with LPT Realty in Greater Edmonton. Search on your own as long as you like. When you want someone on your side for a showing, an offer or a sale, Brahm is a text away.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn" href="https://brahmsells.com" target="_blank" rel="noopener">Visit brahmsells.com ↗</a>
-        <a class="btn ghost" href="sms:+15879870803">Text 587-987-0803</a>
-      </div>
-    </div>
+<section class="band" id="agent" style="padding-top:0"><div class="wrap">
+  <div class="agentline glass" data-reveal>
+    <img src="/assets/brahm-640.jpg" alt="Brahm Josan" width="56" height="56" loading="lazy">
+    <p><b>Want a pro on your side?</b> HouseHop is operated by Brahm Josan, real estate associate with LPT Realty. Ask about any home, book a showing, or get help with an offer.</p>
+    <a class="btn small ghost" href="https://brahmsells.com" target="_blank" rel="noopener">Meet Brahm ↗</a>
   </div>
 </div></section>
 

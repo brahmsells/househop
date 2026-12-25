@@ -1,6 +1,8 @@
 /* My homes: saved homes, compare, saved searches, recently viewed, privacy */
 (async function () {
   const p = store.get("hhProfile", {});
+  if (!joined()) { $("#join").hidden = false; const f = $("#join form"); f.addEventListener("submit", () => {}, { once: true }); }
+  document.addEventListener("submit", e => { if (e.target.closest("#join")) setTimeout(() => { if ($("#join .status").dataset.tone === "ok") store.set("hhJoined", true); }, 1500); });
   if (p.name) $("#me-hi").textContent = `Hi ${p.name.split(" ")[0]}`;
   let live = null;
   try { const d = await getJSON("/data/index.json"); if (fresh(d)) live = new Map(d.homes.map(h => [h.i, h])); } catch {}

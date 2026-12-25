@@ -111,7 +111,7 @@ function facts(h) {
 }
 function card(h) {
   const saved = savedIds().includes(h.i);
-  const tags = [age(h) <= 7 && `<span class="tag">New</span>`, h.w > h.p && `<span class="tag drop">Price drop</span>`].filter(Boolean).join("");
+  const tags = [age(h) <= 7 && `<span class="tag new">New</span>`, h.w > h.p && `<span class="tag drop">Price drop</span>`].filter(Boolean).join("");
   return `<article class="card" data-id="${esc(h.i)}">
     <a href="/home.html?id=${encodeURIComponent(h.i)}">
       <div class="ph">${h.ph ? `<img src="${esc(h.ph)}" alt="" loading="lazy" decoding="async">` : ""}<div class="tags">${tags}</div></div>

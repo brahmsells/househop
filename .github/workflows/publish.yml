@@ -35,6 +35,20 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude .git --exclude .github --exclude scripts --exclude src --exclude templates --exclude README.md --exclude _site ./ _site/
+      - name: Add licensed Edmonton photos (Unsplash License; credits on legal.html)
+        run: |
+          set -e
+          mkdir -p _site/assets/photos
+          get() {
+            curl -fsSL --retry 3 "https://images.unsplash.com/$1?w=$2&h=$3&fit=crop&q=80&fm=jpg&auto=format&$5" -o "_site/assets/photos/$4"
+            test "$(stat -c%s "_site/assets/photos/$4")" -gt 15000
+          }
+          BRIGHT="sat=8&vib=12"
+          get photo-1776832143171-0e80e4437fac 2400 1350 hero.jpg "$BRIGHT"          # Earl McKenzie: skyline and trees
+          get photo-1776832143171-0e80e4437fac 1100 1400 hero-tall.jpg "$BRIGHT"     # same, for phones
+          get photo-1596048546977-800cfcaa56bc 2000 1100 sky.jpg "$BRIGHT"           # Alicia Paydli: skyline under a sunny sky
+          get photo-1781796633308-e301b0c1b800 1400 1050 river.jpg ""                # Darin Wicentowich: river reflection
+          get photo-1634024242828-74dd2ad26d12 2000 1100 aurora.jpg ""               # Condor Wei: aurora over the city
       - name: Add the LPT Realty logo (brokerage logo on every page, CREA DDF rule 6(c))
         run: |
           # Official logo from LPT Realty's own agent newsletter. If it can't be fetched,

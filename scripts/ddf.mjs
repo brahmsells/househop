@@ -198,11 +198,20 @@ const stamp = new Date().toISOString();
 await write(path.join(DATA, "index.json"), JSON.stringify({ updated: stamp, count: homes.length, drops: homes.some(h => h.w), homes }));
 await mkdir(path.join(DATA, "home"), { recursive: true });
 for (const l of full) await writeFile(path.join(DATA, "home", `${l.id}.json`), JSON.stringify({ ...l, place: placeOf(l), updated: stamp }));
+// Live counts for each Hop collection (same rules as js/core.js HOPS)
+const dayAge = h => h.d ? Math.floor((now - Date.parse(h.d)) / DAY) : 999;
+const HOP_RULES = {
+  "under-350k": h => h.p <= 350000, "new-this-week": h => dayAge(h) <= 7, "price-drops": h => h.w > h.p,
+  "big-yards": h => (h.fl || "").includes("y"), "suites": h => (h.fl || "").includes("s"), "walkouts": h => (h.fl || "").includes("w"),
+  "new-builds": h => (h.fl || "").includes("n"), "first-home": h => h.p <= 450000 && (h.b || 0) >= 2 && (!h.s || h.s >= 750)
+};
+const hopCounts = Object.fromEntries(Object.entries(HOP_RULES).map(([k, f]) => [k, homes.filter(f).length]));
 const newest = [...homes].filter(h => h.ph).sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 12);
 await write(path.join(DATA, "summary.json"), JSON.stringify({
   updated: stamp, count: homes.length, median: median(homes.map(h => h.p)),
   newWeek: homes.filter(h => daysOn(h) != null && daysOn(h) <= 7).length,
-  drops: homes.filter(h => h.w).length, hasDrops: homes.some(h => h.w), newest,
+  drops: homes.filter(h => h.w).length, hasDrops: homes.some(h => h.w), newest, hopCounts,
+  dom: median(homes.map(daysOn).filter(x => x != null)),
   areas: areas.map(({ homes, ...a }) => a)
 }));
 
