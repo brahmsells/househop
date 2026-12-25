@@ -70,7 +70,8 @@ function link(q) {
   u.set("utm_source", "alert"); u.set("utm_medium", "email");
   return "https://househop.ca/search.html?" + u.toString();
 }
-function email(first, count, q) {
+function email(first, count, q, site) {
+  const from = site === "brahmsells" ? `You signed up on brahmsells.com. These homes are on HouseHop, Brahm's Greater Edmonton home search.` : "";
   const what = words(q);
   const subject = `${count} new ${count === 1 ? "home matches" : "homes match"} your HouseHop search`;
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1A1E23">
@@ -78,9 +79,10 @@ function email(first, count, q) {
   <h1 style="font-size:24px;margin:0 0 10px">${count} new ${count === 1 ? "home" : "homes"} for you${first ? ", " + esc(first) : ""}</h1>
   <p style="font-size:16px;line-height:1.5">Since yesterday, ${count} ${count === 1 ? "home has" : "homes have"} come up on HouseHop that ${count === 1 ? "matches" : "match"} your search: <b>${esc(what)}</b>.</p>
   <p><a href="${esc(link(q))}" style="display:inline-block;background:#1A1E23;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700">See the new homes</a></p>
+  ${from ? `<p style="font-size:14px;line-height:1.5;color:#4B535C">${from}</p>` : ""}
   <p style="font-size:15px;line-height:1.5">Want to see one in person? Reply to this email or text Brahm at 587-987-0803.</p>
   <hr style="border:0;border-top:1px solid #D9DEE3;margin:24px 0">
-  <p style="font-size:12px;line-height:1.5;color:#4B535C">You're getting this because you asked for home alerts on househop.ca and confirmed your email. To stop, reply "stop" or email ${REPLY}, and you'll be removed within 10 business days.<br>
+  <p style="font-size:12px;line-height:1.5;color:#4B535C">You're getting this because you asked for home alerts on ${site === "brahmsells" ? "brahmsells.com" : "househop.ca"} and confirmed your email. To stop, reply "stop" or email ${REPLY}, and you'll be removed within 10 business days.<br>
   Sent by Brahm Josan, real estate associate, ${BROKERAGE}. ${esc(MAILING_ADDRESS)}. Each home on HouseHop shows its listing brokerage. Listing data is provided under copyright by the Canadian Real Estate Association.</p></div>`;
   return { subject, html };
 }
@@ -97,7 +99,7 @@ for (const c of contacts) {
   const q = new URLSearchParams(String(c.attributes.SEARCH || ""));
   const count = fresh.filter(h => match(h, q)).length;
   if (!count) continue;
-  const { subject, html } = email(String(c.attributes.FIRSTNAME || "").trim(), count, q);
+  const { subject, html } = email(String(c.attributes.FIRSTNAME || "").trim(), count, q, String(c.attributes.SITE || "househop"));
   try {
     await api("/smtp/email", { method: "POST", body: JSON.stringify({ sender: FROM, to: [{ email: c.email }], replyTo: { email: REPLY, name: "Brahm Josan" }, subject, htmlContent: html, tags: ["home-alert"] }) });
     sent++;
