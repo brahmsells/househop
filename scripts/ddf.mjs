@@ -35,6 +35,9 @@ if (!id || !secret) {
   const stamp = new Date().toISOString();
   await write(path.join(DATA, "index.json"), JSON.stringify({ updated: stamp, count: 0, homes: [] }));
   await write(path.join(DATA, "summary.json"), JSON.stringify({ updated: stamp, count: 0, newWeek: 0, drops: 0, newest: [], areas: [] }));
+  const basic = ["", "search.html", "city.html", "report.html", "calculator.html", "value.html", "about.html", "legal.html"];
+  await write(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    basic.map(p => `  <url><loc>${SITE_URL}/${p}</loc><lastmod>${stamp.slice(0, 10)}</lastmod></url>`).join("\n") + "\n</urlset>\n");
   console.log("DDF secrets missing: publishing without listings.");
   process.exit(0);
 }
