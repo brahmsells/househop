@@ -156,6 +156,7 @@
         .bindPopup(() => `<div class="pop"><a href="/home.html?id=${encodeURIComponent(h.i)}">${h.ph ? `<img src="${esc(h.ph)}" alt="">` : ""}<b>${money(h.p)}</b></a><br>${esc(facts(h))}<br>${esc(h.a)}<br><small>Listed by ${esc(h.o)}</small><br>${badge(h.u)}</div>`)
         .addTo(layer);
     });
+    map.invalidateSize();
     if (pts.length) map.fitBounds(L.latLngBounds(pts.map(h => [h.la, h.ln])).pad(0.05), { maxZoom: 15, animate: false });
     setTimeout(() => map.invalidateSize(), 50);
   }

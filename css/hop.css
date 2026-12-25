@@ -786,3 +786,13 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 @media (max-width: 520px) { .hist li { grid-template-columns: 1fr 1fr; } .hist em { grid-column: 1 / -1; } }
 .facts-table { background: transparent !important; gap: 0; }
 .facts-table div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+/* Header: switch to the menu button before the links run out of room, so the brokerage always shows */
+@media (max-width: 1180px) {
+  .menu-btn { display: block; }
+  .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 10px 20px 16px; background-color: var(--stone) !important; background-image: var(--sheen), var(--granite) !important; border-bottom: 1px solid rgb(0 0 0 / .08); }
+  .nav.open { display: flex; }
+  .nav a { padding: 13px 10px; }
+  .brk { margin-left: auto; }
+  .menu-btn { margin-left: 12px; }
+}
