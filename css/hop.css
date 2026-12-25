@@ -761,3 +761,18 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 /* Show the whole listing brokerage name, never cut off (CREA 6(a)(ii)) */
 .card .by { align-items: flex-end; }
 .card .by span { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
+/* Footer newsletter, pop-up nudge, ad landing pages */
+.newsletter { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: center; padding: 20px 22px; margin-bottom: 26px; border-radius: 18px; background: rgb(255 255 255 / .75); border: 1px solid #D9DEE3; }
+.newsletter b { display: block; font-size: 19px; color: #12161C; }
+.newsletter span { color: #4B535C; }
+@media (max-width: 860px) { .newsletter { grid-template-columns: 1fr; } }
+.nudge { position: fixed; right: 18px; bottom: 18px; z-index: 84; width: min(380px, calc(100% - 36px)); padding: 0 !important; box-shadow: 0 24px 60px rgb(20 30 40 / .25); animation: rise-in .6s cubic-bezier(.16, 1, .3, 1) both; background: #fff; }
+.nudge .inner { padding: 18px; }
+.nudge b { font-size: 18px; }
+.nudge p { margin: 4px 0 10px; color: #4B535C; font-size: 14px; }
+.nudge .x { position: absolute; right: 8px; top: 6px; width: 34px; height: 34px; border: 0; background: none; font-size: 22px; cursor: pointer; color: #4B535C; }
+.nudge .oneline input, .nudge .oneline .btn { min-height: 46px; font-size: 15px; }
+.lp .slab-grid { align-items: start; }
+.lp-form { padding: 0 !important; background: #fff; }
+.foot .btn { text-decoration: none; color: #fff !important; padding: 0 20px; font-size: 16px; }
+.lp h1 { font-size: clamp(38px, 5vw, 66px) !important; }

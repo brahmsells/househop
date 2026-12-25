@@ -215,7 +215,7 @@ function wireForm(form, onDone) {
       ["name", "email", "phone"].forEach(k => { const v = data.get(k); if (v) prof[k] = String(v); });
       store.set("hhProfile", prof);
       say(form.dataset.done || "Sent. Brahm will be in touch soon.");
-      adEvent("Lead", data); stat("lead/" + (form.dataset.send || "form").toLowerCase().replace(/\W+/g, "-"));
+      adEvent(form.hasAttribute("data-newsletter") ? "CompleteRegistration" : "Lead", data); stat("lead/" + (form.dataset.send || "form").toLowerCase().replace(/\W+/g, "-"));
       if (form.dataset.file) {
         $(".ready", form)?.remove();
         const box = document.createElement("div"); box.className = "ready panel"; box.tabIndex = -1;
@@ -434,3 +434,22 @@ let statSearch = 0;
 document.addEventListener("change", e => { if (e.target.closest("#filters") && statSearch++ < 5) stat("filter/" + (e.target.name || "x")); });
 document.addEventListener("submit", e => { if (e.target.closest("#ask, .finder form, .ask")) stat("search/plain-words"); });
 document.addEventListener("focusin", e => { const f = e.target.closest("form[data-send]"); if (f && !f.dataset.started) { f.dataset.started = 1; stat("form-start/" + (f.dataset.send || "form").toLowerCase().replace(/\W+/g, "-")); } });
+
+/* A gentle nudge: after real interest (60% of a page, or 40 seconds), offer new-listing alerts once a week.
+   Never on top of the free-account box, never for people who already signed up. */
+(function () {
+  if (/alerts|playbook|legal|me\.html/.test(location.pathname) || store.get("hhJoined", false) || store.get("hhNudged", 0) > Date.now() - 7 * DAY) return;
+  let shown = false;
+  const show = () => {
+    if (shown || $("#gate:not([hidden])") || $(".terms-ask")) return; shown = true; store.set("hhNudged", Date.now());
+    const n = document.createElement("div"); n.className = "nudge welcome panel"; n.setAttribute("role", "dialog"); n.setAttribute("aria-label", "New listing alerts");
+    n.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><div class="inner"><b>Want the next great home first?</b><p>Brahm sends new listings that match what you're after. Free, stop anytime.</p>
+      <form class="form" data-send="Home alert (pop-up)" data-done="You're set. Matching homes will come to your inbox."><input type="hidden" name="search" data-label="Search" value="${esc(location.pathname + location.search)}">
+      <div class="oneline"><input name="email" type="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email" data-need="Please add an email address."><button class="btn go" type="submit">Send me homes</button></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Also send the Hop Notes newsletter from Brahm Josan (LPT Realty). Optional.</label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="status" role="status"></p></form></div>`;
+    document.body.append(n); wireForm($("form", n)); $(".x", n).onclick = () => n.remove(); stat("nudge/shown");
+  };
+  setTimeout(show, 40000);
+  addEventListener("scroll", () => { if (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) > .6) show(); }, { passive: true });
+})();
