@@ -228,7 +228,8 @@ function wireForm(form, onDone) {
     const button = $("button[type=submit]", form); button.disabled = true; say("Sending…");
     try {
       const who = [data.get("name"), data.get("phone") || data.get("email")].filter(Boolean).join(" · ");
-      const subj = `${form.dataset.send}${who ? " · " + who : ""} (HouseHop)`;
+      const via = { tiktok: "TikTok", "facebook-marketplace": "Marketplace", facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google" }[(store.get("hhSrc", {}) || {}).utm_source] || ((store.get("hhSrc", {}) || {}).gclid ? "Google Ads" : "");
+      const subj = `${form.dataset.send}${who ? " · " + who : ""} (HouseHop${via ? " · via " + via : ""})`;
       data.append("subject", subj); data.append("_subject", subj);
       const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(r.status);
