@@ -848,3 +848,5 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 .collab-grid > div { background: #fff; border: 1px solid #D9DEE3; border-radius: 14px; padding: 14px 16px; display: grid; gap: 4px; }
 .collab-grid b { font-size: 16px; }
 .collab-grid span { color: #4B535C; font-size: 14px; line-height: 1.45; }
+.homes-line { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; margin: 6px 0 10px; }
+.homes-band .homes-photos { aspect-ratio: 16 / 9; }
