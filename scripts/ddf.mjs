@@ -176,7 +176,18 @@ const full = eligible.map(p => ({
   remarks: p.PublicRemarks || "", lat: p.Latitude ?? null, lng: p.Longitude ?? null,
   listed: (p.OriginalEntryTimestamp || "").slice(0, 10), modified: p.ModificationTimestamp || ""
 })).filter(l => l.office && l.url && /^[\w-]+$/.test(l.id));   // never show a listing without its brokerage
-if (!full.length) fail("No listings came back. Nothing was published, so the last good version stays up.");
+if (!full.length) {
+  // If the live site already has homes, stop here so they stay up. If it has none yet
+  // (a brand-new feed that CREA hasn't filled), publish the empty site quietly instead of failing every hour.
+  let live = 0;
+  try { live = (await (await fetch(`${SITE_URL}/data/summary.json`, { cache: "no-store" })).json()).count || 0; } catch {}
+  if (live) fail("No listings came back. Nothing was published, so the last good version stays up.");
+  const stamp0 = new Date().toISOString();
+  await write(path.join(DATA, "index.json"), JSON.stringify({ updated: stamp0, count: 0, homes: [] }));
+  await write(path.join(DATA, "summary.json"), JSON.stringify({ updated: stamp0, count: 0, newWeek: 0, drops: 0, newest: [], areas: [] }));
+  console.log("::warning::The CREA feed returned no listings yet. Publishing without homes; the next hourly run will try again.");
+  process.exit(0);
+}
 
 /* Areas: Edmonton by neighbourhood, every other community as a whole */
 const placeOf = l => l.city === "Edmonton" && l.area ? `${l.area}, Edmonton` : l.city;
