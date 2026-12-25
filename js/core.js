@@ -7,6 +7,7 @@ const SITE = {
   brokerage: "LPT Realty",           // change on the day the licence moves to eXp Realty (logo, legal page too)
   phone: "587-987-0803",
   email: "brahmsells@gmail.com",
+  alertsForm: "",                    // Brevo sign-up form address for automatic alert emails; empty = alerts go to Brahm by email only
   formEndpoint: "https://formspree.io/f/xeakrwbl",   // same inbox as brahmsells.com
   metaPixel: "",                     // Meta Pixel ID (numbers only); empty = no ad cookies, no banner
   googleAds: "",                     // "AW-123456789"
@@ -232,7 +233,9 @@ function wireForm(form, onDone) {
       const prof = { ...store.get("hhProfile", {}) };
       ["name", "email", "phone"].forEach(k => { const v = data.get(k); if (v) prof[k] = String(v); });
       store.set("hhProfile", prof);
-      say(form.dataset.done || "Sent. Brahm will be in touch soon.");
+      const alertSignup = /alert/i.test(form.dataset.send || "") && SITE.alertsForm;
+      if (alertSignup) sendToAlerts(form, data);
+      say((form.dataset.done || "Sent. Brahm will be in touch soon.") + (alertSignup ? " Check your inbox and confirm your email to switch them on." : ""));
       adEvent(form.hasAttribute("data-newsletter") ? "CompleteRegistration" : "Lead", data); stat("lead/" + (form.dataset.send || "form").toLowerCase().replace(/\W+/g, "-"));
       if (form.dataset.file) {
         $(".ready", form)?.remove();
@@ -244,6 +247,29 @@ function wireForm(form, onDone) {
     } catch { say(`That didn't go through. Try again, or text ${SITE.phone}.`, "error"); }
     button.disabled = false;
   });
+}
+
+/* Automatic alerts: the sign-up also goes to the alert list (Brevo), with the search written as plain filters.
+   Brevo sends a confirmation email first (double opt-in), so only people who confirm get alerts. */
+function alertQuery(form, data) {
+  const s = String(data.get("search") || "");
+  if (s.includes("?")) return s.slice(s.indexOf("?") + 1);
+  const q = new URLSearchParams();
+  const area = String(data.get("area") || "");
+  if (area && !/anywhere/i.test(area)) q.set("place", /edmonton/i.test(area) ? "Edmonton" : area.split(/\s*\/\s*/).join("|"));
+  else if (s && !/home page/i.test(s)) q.set("place", s);
+  const budget = String(data.get("budget") || "").replace(/[^\d]/g, "");
+  if (budget && !/over/i.test(data.get("budget"))) q.set("max", budget);
+  const beds = String(data.get("beds") || "").replace(/\D/g, ""); if (beds) q.set("beds", beds);
+  const type = String(data.get("type") || "");
+  if (/house$/i.test(type) || /^house/i.test(type)) q.set("kind", "house"); else if (/town|duplex|attached/i.test(type)) q.set("kind", "attached"); else if (/condo|apartment/i.test(type)) q.set("kind", "condo");
+  return q.toString();
+}
+function sendToAlerts(form, data) {
+  const b = new FormData();
+  b.append("EMAIL", data.get("email") || ""); b.append("FIRSTNAME", String(data.get("name") || "").split(" ")[0]);
+  b.append("SEARCH", alertQuery(form, data)); b.append("email_address_check", ""); b.append("locale", "en");
+  fetch(SITE.alertsForm, { method: "POST", body: b, mode: "no-cors" }).catch(() => {});
 }
 
 /* Free account dialog */
