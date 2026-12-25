@@ -322,7 +322,7 @@ const fresh = d => d && Date.now() - Date.parse(d.updated) < DAY + 3 * 36e5;
     if (calm) { location.href = url; return; }
     try { sessionStorage.setItem("hhRise", "1"); } catch {}
     const v = document.createElement("div"); v.className = "veil"; v.setAttribute("aria-hidden", "true");
-    v.innerHTML = '<i></i><b class="engraved">HOUSEHOP</b>';
+    v.innerHTML = '<i></i><b class="engraved">HOUSEHOP</b><span class="hop-across">' + BUNNY + '</span>';
     document.body.append(v);
     setTimeout(() => { location.href = url; }, 620);
   }
@@ -358,3 +358,24 @@ function countUp(el, to, fmt = n => Math.round(n).toLocaleString("en-CA")) {
   requestAnimationFrame(step);
 }
 document.addEventListener("DOMContentLoaded", () => { reveal(); document.documentElement.classList.add("loaded"); });
+
+/* The HouseHop bunny: an original silhouette that hops while things load. */
+const BUNNY = `<svg class="bunny" viewBox="0 -4 64 52" aria-hidden="true"><g fill="currentColor">
+  <ellipse cx="44.5" cy="9" rx="3.4" ry="10.5" transform="rotate(-18 44.5 9)"/><ellipse cx="51" cy="8.5" rx="3.2" ry="10" transform="rotate(12 51 8.5)"/>
+  <ellipse cx="30" cy="31" rx="17.5" ry="12.5"/><circle cx="47" cy="23" r="9.5"/><circle cx="12.5" cy="27" r="5"/>
+  <ellipse cx="22" cy="41" rx="9" ry="4.3"/><ellipse cx="43" cy="42.5" rx="4.6" ry="2.6"/></g>
+  <circle cx="50.5" cy="21" r="1.4" fill="#fff" opacity=".9"/></svg>`;
+const hopLoader = (text = "Hopping…") => `<div class="hop-loader" role="status"><div class="hop-ring"><span class="hop-spin">${BUNNY}</span></div><p>${esc(text)}</p></div>`;
+document.addEventListener("DOMContentLoaded", () => {
+  $$("[data-loader]").forEach(el => { el.innerHTML = hopLoader(el.dataset.loader); });
+});
+/* Tapping a home: a little bunny runs in circles while the page loads */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="/home.html"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || e.target.closest("[data-save]")) return;
+  $(".hop-toast")?.remove();
+  const t = document.createElement("div"); t.className = "hop-toast"; t.setAttribute("role", "status");
+  t.innerHTML = `<span class="hop-ring small"><span class="hop-spin">${BUNNY}</span></span> Hopping over…`;
+  document.body.append(t);
+});
+addEventListener("pageshow", () => $(".hop-toast")?.remove());

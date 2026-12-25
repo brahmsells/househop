@@ -528,3 +528,28 @@ html.loaded .tile.glass.seen:hover, html.loaded .town.seen:hover { transform: tr
 .rail-nav button:hover { border-color: var(--ink); }
 @media (prefers-color-scheme: dark) { .rail-nav button { background: #1A2230; } }
 @media (prefers-reduced-motion: reduce) { .flag .photo, .flag > .wrap > *, .flag h1 em::after, .pulse .live::before { animation: none !important; transform: none !important; } .flag h1 em::after { transform: scaleX(1) !important; } }
+
+/* ===== The HouseHop bunny ===== */
+.bunny { width: 100%; height: 100%; display: block; color: var(--ink); }
+.hop-loader { display: grid; justify-items: center; gap: 14px; padding: 46px 10px; color: var(--soft); font-weight: 600; }
+.hop-loader p { margin: 0; }
+.hop-ring { position: relative; width: 96px; height: 96px; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--ink) 18%, transparent); }
+.hop-ring.small { width: 34px; height: 34px; border-width: 1.5px; flex: none; }
+.hop-spin { position: absolute; inset: 0; animation: hop-orbit 1.6s linear infinite; }
+.hop-spin .bunny { position: absolute; width: 38%; height: auto; left: 31%; top: -19%; animation: hop-bounce .4s cubic-bezier(.3, 0, .5, 1) infinite alternate; transform-origin: 50% 100%; }
+.hop-ring.small .hop-spin .bunny { width: 54%; left: 23%; top: -30%; }
+@keyframes hop-orbit { to { transform: rotate(360deg); } }
+@keyframes hop-bounce { 0% { transform: translateY(0) scale(1.08, .9); } 35% { transform: translateY(-4px) scale(.96, 1.05); } 100% { transform: translateY(-9px) scale(1, 1); } }
+.hop-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px;
+  border-radius: 999px; background: var(--sheen), var(--granite) #1C1D1F; color: #fff; font-weight: 700; box-shadow: 0 14px 34px rgb(0 0 0 / .3); animation: rise-in .25s ease both; }
+.hop-toast .bunny { color: #fff; }
+.hop-toast .hop-ring { border-color: rgb(255 255 255 / .3); }
+/* During the hop between pages, the bunny bounds across the screen */
+.hop-across { position: absolute; left: -90px; bottom: 26%; width: 70px; color: #fff; animation: bound-x .65s linear forwards; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .25)); }
+.hop-across .bunny { color: #fff; animation: bound-y .1625s cubic-bezier(.3, 0, .6, 1) infinite alternate; }
+@keyframes bound-x { to { left: calc(100% + 20px); } }
+@keyframes bound-y { from { transform: translateY(0) rotate(4deg); } to { transform: translateY(-34px) rotate(-8deg); } }
+@media (prefers-reduced-motion: reduce) { .hop-spin, .hop-spin .bunny, .hop-across { animation: none !important; } }
+.hop-spin .bunny { width: 46%; left: 27%; top: -24%; }
+.nav a { white-space: nowrap; }
+@media (max-width: 1120px) and (min-width: 821px) { .nav a { padding: 9px 8px; font-size: 14px; } .nav .join { padding: 9px 12px; } }
