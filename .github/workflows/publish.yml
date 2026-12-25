@@ -48,7 +48,10 @@ jobs:
           get photo-1617336422396-e1dfc4210ec5 1100 1400 hero-tall.jpg "crop=left"   # same, framed on the bridge, for the window
           get photo-1596048546977-800cfcaa56bc 2000 1100 sky.jpg "$BRIGHT"           # Alicia Paydli: skyline under a sunny sky
           get photo-1781796633308-e301b0c1b800 1400 1050 river.jpg ""                # Darin Wicentowich: river reflection
-          get photo-1634024242828-74dd2ad26d12 2000 1100 aurora.jpg ""               # Condor Wei: aurora over the city
+          get photo-1634024242828-74dd2ad26d12 2000 1100 aurora.jpg ""
+          get photo-1741156386380-0236c72eb6f9 900 1100 keys.jpg ""                  # new keys in hand
+          get photo-1758523670969-dd1b1254062d 1000 760 movein.jpg ""               # moving in
+          get photo-1794208248591-d029fed3cbe1 1000 760 fireside.jpg ""             # first night by the fire               # Condor Wei: aurora over the city
       - name: Add the LPT Realty logo (brokerage logo on every page, CREA DDF rule 6(c))
         run: |
           # Official logo from LPT Realty's own agent newsletter. If it can't be fetched,

@@ -93,6 +93,9 @@ html[data-theme="dark"] .around li span { color: var(--soft); }
 html[data-theme="dark"] .to-top { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 html[data-theme="dark"] .hh-tag { color: var(--soft); }
 html[data-theme="dark"] .alert-promise { color: var(--soft); }
+html[data-theme="dark"] .homes-photos > div { background: var(--card); }
+html[data-theme="dark"] .collab-grid > div { background: var(--card); border: 1px solid var(--line); }
+html[data-theme="dark"] .collab-grid span { color: var(--soft); }
 
 /* ===== Dark granite: the same stone under evening light ===== */
 html[data-theme="dark"] {

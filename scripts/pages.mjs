@@ -84,7 +84,7 @@ const footer = `<footer class="foot"><div class="wrap">
   </div>
   <ul>
     <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Hop Report</a></li><li><a href="/report.html#notes">Hop Notes</a></li>
-    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/about.html">Who runs HouseHop</a></li>
+    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/about.html">Who runs HouseHop</a></li><li><a href="/collaborate.html">Collaborate</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
   <p class="fine" style="margin-top:18px">Listing data comes from REALTOR.ca through CREA's Data Distribution Facility (DDF®). It is deemed reliable but is not guaranteed and should be confirmed independently. Each listing shows the brokerage that listed it. Brahm Josan and {{brokerage}} are not the listing brokerage unless stated. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
