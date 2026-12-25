@@ -125,7 +125,7 @@ ${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link r
 ${leaflet ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n' : ""}${path === "index.html" ? SCHEMA_HOME : path === "area" ? SCHEMA_AREA : ""}</head>
 <body>
 ${header}
-${path === "index.html" ? "" : '<div class="sky-in" aria-hidden="true"></div>\n'}<main id="main">
+${path === "index.html" || path === "guide.html" ? "" : '<div class="sky-in" aria-hidden="true"></div>\n'}<main id="main">
 ${body.trim()}
 </main>
 ${gate}
