@@ -6,9 +6,7 @@ const root = new URL("../", import.meta.url).pathname;
 const V = "202612242130";
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-const header = `<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-  <a class="logo" href="/" aria-label="HouseHop home"><svg class="logo-svg" viewBox="0 0 268 48" aria-hidden="true">
+const LOGO = `<svg class="logo-svg" viewBox="0 0 268 48" aria-hidden="true">
   <defs>
     <filter id="cut" x="-10%" y="-30%" width="120%" height="160%">
       <feFlood flood-color="#23272C" flood-opacity=".75"/><feComposite in2="SourceAlpha" operator="out"/>
@@ -26,7 +24,10 @@ const header = `<a class="skip" href="#main">Skip to content</a>
     <text x="48" y="36" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="3.2">HOUSEHOP</text>
   </g>
   <g clip-path="url(#letters)"><rect class="glint" x="-80" y="0" width="60" height="48" fill="url(#glint)"/></g>
-</svg></a>
+</svg>`;
+const header = `<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="HouseHop home">${LOGO}</a>
   <span class="brk" title="Brokerage">Brahm Josan<br><b>{{brokerage}}</b></span>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
@@ -36,20 +37,25 @@ const header = `<a class="skip" href="#main">Skip to content</a>
 </div></header>`;
 
 const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
-  <div class="panel"><div class="slabline"></div>
-    <h2 id="gate-t">Keep hopping: it's free</h2>
-    <p>Create your free HouseHop account to keep viewing homes, save favourites and get new listings first.</p>
-    <form class="form" data-send="Free account" data-done="You're in. Enjoy the hunt.">
-      <div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
-      <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div>
-      <div class="field"><label for="g-phone">Phone (optional)</label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
-      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
-      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Create my free account</button>
-      <p class="status" role="status"></p>
-      <p class="note">HouseHop is run by Brahm Josan, real estate associate with ${"{{brokerage}}"}. See the <a href="/legal.html#privacy">privacy policy</a>.</p>
-      <button class="btn ghost small" type="button" data-gate-back>Back to the search</button>
-    </form>
+  <div class="panel welcome">
+    <div class="plate">${LOGO}
+      <h2 id="gate-t">You've found a good one. Keep hopping, free.</h2>
+      <p>Create your free HouseHop account in about 10 seconds. No password to remember.</p>
+    </div>
+    <div class="inner">
+      <ul class="perks"><li>See every home in full, with all its photos</li><li>Save favourites and compare up to 3 side by side</li><li>Get new matching listings from Brahm before the weekend rush</li><li>Pick your showing times in two taps</li></ul>
+      <form class="form" data-send="Free account" data-done="You're in. Enjoy the hunt.">
+        <div class="row2"><div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+        <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
+        <div class="field"><label for="g-phone">Phone (optional, for showing times)</label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
+        <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn go" type="submit">Create my free account</button>
+        <p class="status" role="status"></p>
+        <p class="small-print">Sent to Brahm Josan, real estate associate with {{brokerage}}. <a href="/legal.html#privacy">Privacy</a> · <a href="/legal.html#account">How accounts work</a></p>
+        <button class="btn ghost small" type="button" data-gate-back>Not now, back to the search</button>
+      </form>
+    </div>
   </div>
 </div>`;
 
@@ -62,7 +68,7 @@ const footer = `<footer class="foot"><div class="wrap">
     <div class="brokerage"><img src="/assets/lpt-realty-logo.png" alt="LPT Realty" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'LPT Realty'}))"></div>
   </div>
   <ul>
-    <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Hop Report</a></li>
+    <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Hop Report</a></li><li><a href="/report.html#notes">Hop Notes</a></li>
     <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/about.html">Who runs HouseHop</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
@@ -75,7 +81,7 @@ const footer = `<footer class="foot"><div class="wrap">
 function page(meta, body, path) {
   const [title, desc, scripts = "", opts = ""] = meta.split("|").map(s => s.trim());
   const canon = path === "index.html" ? "" : path === "area" ? "area/{{slug}}/" : path;
-  const js = ["core", ...scripts.split(",").map(s => s.trim()).filter(Boolean)];
+  const js = ["core", "notes", "motion", ...scripts.split(",").map(s => s.trim()).filter(Boolean)];
   const leaflet = /leaflet/.test(opts);
   return `<!doctype html>
 <html lang="en-CA">

@@ -58,6 +58,8 @@
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("#h-share").textContent = "Link copied"; } } catch {}
   };
   $("#b-home").value = `${l.address}, ${l.place} · ${money(l.price)} · MLS® ${l.mls} · https://househop.ca/home.html?id=${l.id}`;
+  document.body.classList.add("has-dock");
+  $("#dock-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I'm interested in ${l.address}. `)}`;
   $("#h-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I saw ${l.address} on HouseHop. `)}`;
   const days = []; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() + i * DAY); days.push(d); }
   $("#b-days").innerHTML = days.map((d, i) => `<label><input type="checkbox" name="days" value="${d.toLocaleDateString("en-CA", { weekday: "long", month: "short", day: "numeric" })}"${i ? "" : ' data-label="Days"'}>${d.toLocaleDateString("en-CA", { weekday: "short" })}<b>${d.getDate()}</b></label>`).join("");

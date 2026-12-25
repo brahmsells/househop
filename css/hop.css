@@ -699,3 +699,60 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 .terms-ask p { margin: 0 0 10px; }
 .terms-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 @media (max-width: 560px) { .brk { font-size: 0; padding-left: 10px; margin-left: auto; } .brk br { display: none; } .brk b { font-size: 13px; } .logo-svg { height: 30px; } .top .wrap { gap: 8px; } .menu-btn { padding: 8px 10px; } }
+
+/* ===== World-class motion layer ===== */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .35s cubic-bezier(.4, 0, .2, 1) both; }
+::view-transition-new(root) { animation: vt-in .55s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); filter: blur(2px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+.progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 40; background: #1A1E23; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+/* carved headline: cut into the stone from left to right */
+.carve-in { clip-path: inset(-10% 100% -10% 0); animation: cut 1.6s cubic-bezier(.65, 0, .35, 1) .2s forwards; }
+@keyframes cut { to { clip-path: inset(-10% -2% -10% 0); } }
+/* cards: the photo opens like a window, the text rises after it */
+.card[data-watch] { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms), transform .8s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms), box-shadow .3s; }
+.card[data-watch] .ph img { clip-path: inset(0 0 100% 0); transform: scale(1.12); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) calc(var(--d, 0ms) + 120ms), transform 1.4s cubic-bezier(.16, 1, .3, 1) calc(var(--d, 0ms) + 120ms); }
+.card.in { opacity: 1; transform: none; }
+.card.in .ph img { clip-path: inset(0 0 0 0); transform: scale(1); }
+.card.in:hover .ph img { transform: scale(1.05); transition-delay: 0ms; }
+/* stone that answers the pointer */
+.hoptile, .trend a, .town, .tile, .note-card, .window { transform-style: preserve-3d; will-change: transform; }
+.tilting { transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-3px) !important; transition: transform .12s ease-out, box-shadow .3s !important; }
+.hoptile.tilting::after, .tile.tilting::after, .town.tilting::after, .trend a.tilting::after, .note-card.tilting::after { content: ""; display: block; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(220px circle at var(--mx) var(--my), rgb(255 255 255 / .55), transparent 60%); mix-blend-mode: soft-light; }
+.tile, .town, .trend a, .note-card { position: relative; }
+.btn.go { transition: translate .35s cubic-bezier(.16, 1, .3, 1), background-color .2s; }
+/* Hop Notes cards */
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.note-card { display: grid; gap: 6px; padding: 22px; border-radius: 18px; text-decoration: none; }
+.note-card b { font-size: 21px; line-height: 1.2; letter-spacing: -.01em; }
+.note-card span:not(.eyebrow) { color: var(--soft); }
+.note-card i { font-style: normal; font-weight: 700; font-size: 14px; margin-top: 6px; }
+/* Calls to action */
+.cta-band { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; padding: clamp(22px, 4vw, 40px); border-radius: 24px; }
+@media (max-width: 860px) { .cta-band { grid-template-columns: 1fr; } }
+.cta-band h2 { margin: 0 0 6px; }
+.oneline { display: flex; gap: 8px; }
+.oneline input { min-height: 54px; font-size: 17px; }
+.oneline .btn { min-height: 54px; white-space: nowrap; }
+@media (max-width: 520px) { .oneline { flex-direction: column; } }
+.perks { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; gap: 8px; }
+.perks li { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; }
+.perks li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; margin-top: 1px; background: #1A1E23 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.inline-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; padding: 20px 22px; border-radius: 18px; }
+.inline-cta b { font-size: 19px; display: block; }
+.dock-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: none; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / .92); backdrop-filter: blur(12px); border-top: 1px solid #D9DEE3; }
+.dock-bar .btn { flex: 1; min-height: 48px; }
+@media (max-width: 960px) { .dock-bar { display: flex; } body.has-dock { padding-bottom: 76px; } }
+/* Sign-up that feels like a welcome */
+.welcome { display: grid; grid-template-columns: 1fr; gap: 0; padding: 0 !important; overflow: hidden; }
+.welcome .plate { padding: 22px 22px 18px; background-color: var(--stone); background-image: var(--sheen), var(--granite); border-bottom: 1px solid #DDE1E5; }
+.welcome .plate .logo-svg { height: 34px; }
+.welcome .plate h2 { margin: 14px 0 4px; font-size: 26px; }
+.welcome .plate p { margin: 0; color: #4A525B; }
+.welcome .inner { padding: 18px 22px 22px; }
+.gate .panel.welcome { width: min(500px, 100%); }
+.gate .slabline { display: none; }
+.small-print { font-size: 12px; color: #6A7178; text-align: center; margin: 4px 0 0; }
+@media (prefers-reduced-motion: reduce) { .card[data-watch], .card[data-watch] .ph img, .carve-in { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; animation: none !important; transition: none !important; } }

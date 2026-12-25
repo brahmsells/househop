@@ -127,7 +127,8 @@
     shown = all.filter(h => match(h, f)).sort(SORTS[F.sort.value] || SORTS.new);
     const q = toURL();
     $("#count").textContent = `${shown.length.toLocaleString("en-CA")} ${shown.length === 1 ? "home" : "homes"}`;
-    $("#results").innerHTML = shown.length ? shown.slice(0, limit).map(card).join("")
+    const ctaCard = `<div class="inline-cta glass"><div><b>Like what you see? Get the next one first.</b><span style="color:var(--soft)">Brahm sends new homes matching this search as they come up.</span></div><a class="btn go" href="#alerts">Email me new matches</a></div>`;
+    $("#results").innerHTML = shown.length ? shown.slice(0, limit).map((h, i) => card(h) + (i === 8 ? ctaCard : "")).join("")
       : `<div class="empty"><p><b>No homes match all of that.</b></p><p>Try removing a filter above, or widen the price.</p></div>`;
     $("#show-more").hidden = shown.length <= limit;
     chipsUnderstood();

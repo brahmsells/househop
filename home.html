@@ -112,6 +112,7 @@
     </div>
   </article>
 </div>
+<div class="dock-bar" aria-label="Quick actions"><a class="btn go" href="#book">Book a showing</a><a class="btn ghost" href="sms:+15879870803" id="dock-sms">Text Brahm</a></div>
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photos">
   <div class="vbar"><span id="v-count"></span><button type="button" id="v-close">Close</button></div>
   <img id="v-img" alt="">
@@ -119,20 +120,43 @@
 </div>
 </main>
 <div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
-  <div class="panel"><div class="slabline"></div>
-    <h2 id="gate-t">Keep hopping: it's free</h2>
-    <p>Create your free HouseHop account to keep viewing homes, save favourites and get new listings first.</p>
-    <form class="form" data-send="Free account" data-done="You're in. Enjoy the hunt.">
-      <div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
-      <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div>
-      <div class="field"><label for="g-phone">Phone (optional)</label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
-      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
-      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Create my free account</button>
-      <p class="status" role="status"></p>
-      <p class="note">HouseHop is run by Brahm Josan, real estate associate with LPT Realty. See the <a href="/legal.html#privacy">privacy policy</a>.</p>
-      <button class="btn ghost small" type="button" data-gate-back>Back to the search</button>
-    </form>
+  <div class="panel welcome">
+    <div class="plate"><svg class="logo-svg" viewBox="0 0 268 48" aria-hidden="true">
+  <defs>
+    <filter id="cut" x="-10%" y="-30%" width="120%" height="160%">
+      <feFlood flood-color="#23272C" flood-opacity=".75"/><feComposite in2="SourceAlpha" operator="out"/>
+      <feOffset dy="2.2"/><feGaussianBlur stdDeviation="1.1" result="sh"/><feComposite in="sh" in2="SourceAlpha" operator="in" result="inner"/>
+      <feFlood flood-color="#fff" flood-opacity=".95"/><feComposite in2="SourceAlpha" operator="in"/><feOffset dy="1.2" result="lip"/>
+      <feComposite in="lip" in2="SourceAlpha" operator="out" result="edge"/>
+      <feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/></feMerge>
+    </filter>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E9196"/><stop offset="1" stop-color="#B9BCC0"/></linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="letters"><path d="M2 21.5L21 5.5l19 16v5.2L21 10.9 2 26.7z M6.5 25.5h5v18.5h-5z M18.5 18.2h5V44h-5z M30.5 25.5h5v18.5h-5z M11.5 31.5h7v4h-7z M23.5 31.5h7v4h-7z"/><text x="48" y="36" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="3.2">HOUSEHOP</text></clipPath>
+  </defs>
+  <g filter="url(#cut)" fill="url(#floor)">
+    <path d="M2 21.5L21 5.5l19 16v5.2L21 10.9 2 26.7z M6.5 25.5h5v18.5h-5z M18.5 18.2h5V44h-5z M30.5 25.5h5v18.5h-5z M11.5 31.5h7v4h-7z M23.5 31.5h7v4h-7z"/>
+    <text x="48" y="36" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="3.2">HOUSEHOP</text>
+  </g>
+  <g clip-path="url(#letters)"><rect class="glint" x="-80" y="0" width="60" height="48" fill="url(#glint)"/></g>
+</svg>
+      <h2 id="gate-t">You've found a good one. Keep hopping, free.</h2>
+      <p>Create your free HouseHop account in about 10 seconds. No password to remember.</p>
+    </div>
+    <div class="inner">
+      <ul class="perks"><li>See every home in full, with all its photos</li><li>Save favourites and compare up to 3 side by side</li><li>Get new matching listings from Brahm before the weekend rush</li><li>Pick your showing times in two taps</li></ul>
+      <form class="form" data-send="Free account" data-done="You're in. Enjoy the hunt.">
+        <div class="row2"><div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+        <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
+        <div class="field"><label for="g-phone">Phone (optional, for showing times)</label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
+        <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn go" type="submit">Create my free account</button>
+        <p class="status" role="status"></p>
+        <p class="small-print">Sent to Brahm Josan, real estate associate with LPT Realty. <a href="/legal.html#privacy">Privacy</a> · <a href="/legal.html#account">How accounts work</a></p>
+        <button class="btn ghost small" type="button" data-gate-back>Not now, back to the search</button>
+      </form>
+    </div>
   </div>
 </div>
 <footer class="foot"><div class="wrap">
@@ -144,7 +168,7 @@
     <div class="brokerage"><img src="/assets/lpt-realty-logo.png" alt="LPT Realty" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'LPT Realty'}))"></div>
   </div>
   <ul>
-    <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Hop Report</a></li>
+    <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Hop Report</a></li><li><a href="/report.html#notes">Hop Notes</a></li>
     <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/about.html">Who runs HouseHop</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
@@ -155,6 +179,8 @@
 </div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/js/core.js?v=202612242130"></script>
+<script src="/js/notes.js?v=202612242130"></script>
+<script src="/js/motion.js?v=202612242130"></script>
 <script src="/js/home.js?v=202612242130"></script>
 <script data-goatcounter="https://househop.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
