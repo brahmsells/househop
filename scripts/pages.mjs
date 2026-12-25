@@ -3,7 +3,7 @@
 // Each src file starts with one line: <!-- title | description | script1,script2 | options -->
 import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 const root = new URL("../", import.meta.url).pathname;
-const V = "202612242130";
+const V = new Date().toISOString().replace(/\D/g, "").slice(0, 12);   // new on every build, so browsers load fresh styles and scripts
 const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
 const LOGO = `<svg class="logo-svg" viewBox="0 0 268 48" aria-hidden="true">
