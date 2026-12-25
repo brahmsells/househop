@@ -114,6 +114,8 @@ ${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link r
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/stone.jpg" as="image">
 <link rel="stylesheet" href="/css/hop.css?v=${V}">
+<link rel="stylesheet" href="/css/dark.css?v=${V}">
+<script>try{if(localStorage.getItem("hhTheme")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]')?.setAttribute("content","#1F1F1D")}}catch(e){}</script>
 ${leaflet ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n' : ""}${path === "index.html" ? SCHEMA_HOME : path === "area" ? SCHEMA_AREA : ""}</head>
 <body>
 ${header}

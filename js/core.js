@@ -510,3 +510,41 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
   setTimeout(show, 40000);
   addEventListener("scroll", () => { if (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) > .6) show(); }, { passive: true });
 })();
+
+/* Light and dark granite. Light is the default; a choice is remembered across pages and visits. */
+(() => {
+  const root = document.documentElement, KEY = "hhTheme";
+  const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const meta = () => document.querySelector('meta[name="theme-color"]');
+  const apply = (dark, animate) => {
+    if (animate) { root.classList.add("theme-shift"); setTimeout(() => root.classList.remove("theme-shift"), 360); }
+    if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
+    meta()?.setAttribute("content", dark ? "#1F1F1D" : "#ECEBE8");
+  };
+  apply(get() === "dark", false);
+  document.addEventListener("DOMContentLoaded", () => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "theme-disc";
+    const label = () => { const d = root.dataset.theme === "dark"; b.setAttribute("aria-label", d ? "Switch to light granite" : "Switch to dark granite"); b.setAttribute("aria-pressed", String(d)); b.title = d ? "Light granite" : "Dark granite"; };
+    label();
+    b.addEventListener("click", () => {
+      const dark = root.dataset.theme !== "dark";
+      b.classList.add("turn");
+      setTimeout(() => { apply(dark, true); label(); b.classList.remove("turn"); }, 140);
+      try { localStorage.setItem(KEY, dark ? "dark" : "light"); } catch {}
+      if (typeof stat === "function") stat(dark ? "theme/dark" : "theme/light");
+    });
+    document.body.append(b);
+    // A quiet hint, once, for people whose device prefers dark
+    if (!get() && matchMedia("(prefers-color-scheme: dark)").matches) {
+      let seen = false; try { seen = !!localStorage.getItem("hhThemeHint"); } catch {}
+      if (!seen) {
+        const h = document.createElement("div"); h.className = "theme-hint"; h.setAttribute("role", "status"); h.textContent = "Dark granite is here";
+        document.body.append(h);
+        setTimeout(() => h.classList.add("on"), 2200);
+        setTimeout(() => { h.classList.remove("on"); setTimeout(() => h.remove(), 500); }, 7800);
+        try { localStorage.setItem("hhThemeHint", "1"); } catch {}
+      }
+    }
+  });
+})();
