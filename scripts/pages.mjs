@@ -25,6 +25,12 @@ const LOGO = `<svg class="logo-svg" viewBox="0 0 268 48" aria-hidden="true">
   </g>
   <g clip-path="url(#letters)"><rect class="glint" x="-80" y="0" width="60" height="48" fill="url(#glint)"/></g>
 </svg>`;
+const SCHEMA_HOME = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [
+  { "@type": "WebSite", "name": "HouseHop", "url": "https://househop.ca/", "potentialAction": { "@type": "SearchAction", "target": "https://househop.ca/search.html?say={search_term_string}", "query-input": "required name=search_term_string" } },
+  { "@type": "RealEstateAgent", "name": "Brahm Josan, LPT Realty", "url": "https://househop.ca/", "telephone": "+1-587-987-0803", "email": "brahmsells@gmail.com", "parentOrganization": { "@type": "Organization", "name": "LPT Realty" },
+    "areaServed": ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"].map(n => ({ "@type": "City", "name": n })), "sameAs": ["https://brahmsells.com"] }
+] })}</script>\n`;
+const SCHEMA_AREA = `<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"HouseHop","item":"https://househop.ca/"},{"@type":"ListItem","position":2,"name":"Edmonton","item":"https://househop.ca/city.html"},{"@type":"ListItem","position":3,"name":"{{name}}","item":"https://househop.ca/area/{{slug}}/"}]}</script>\n`;
 const header = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="HouseHop home">${LOGO}</a>
@@ -108,7 +114,7 @@ ${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link r
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/stone.jpg" as="image">
 <link rel="stylesheet" href="/css/hop.css?v=${V}">
-${leaflet ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n' : ""}</head>
+${leaflet ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n' : ""}${path === "index.html" ? SCHEMA_HOME : path === "area" ? SCHEMA_AREA : ""}</head>
 <body>
 ${header}
 ${path === "index.html" ? "" : '<div class="sky-in" aria-hidden="true"></div>\n'}<main id="main">

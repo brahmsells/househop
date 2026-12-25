@@ -43,6 +43,25 @@
   const down = minimumDown(l.price), pay = payment(l.price);
   $("#h-cost").innerHTML = `<dl class="facts-table" style="margin-bottom:0"><div><dt>Mortgage (est.)</dt><dd>${money(pay)}/mo</dd></div><div><dt>Minimum down</dt><dd>${money(down)}</dd></div>${l.fee ? `<div><dt>Condo fee</dt><dd>${money(l.fee)}/mo</dd></div>` : ""}<div><dt>Total (est.)</dt><dd>${money(pay + (l.fee || 0))}/mo</dd></div></dl>
     <p class="note" style="margin-top:8px">Minimum down payment, CMHC insurance where needed, 4.5% over 30 years. Property tax and utilities not included. Not a quote. <a href="/calculator.html?price=${l.price}">Change the numbers</a></p>`;
+  // How this price compares (added information): price per sq ft vs similar homes nearby, and HouseHop's price history
+  const kindWord = { house: "houses", attached: "townhouses and duplexes", condo: "condos" }[l.kind] || "homes";
+  if (l.compare || (l.history && l.history.length > 1)) {
+    $("#h-insight").hidden = false;
+    if (l.compare) {
+      const c = l.compare, diff = Math.round((c.ppsf - c.median) / c.median * 100);
+      const pos = Math.max(4, Math.min(96, 50 + diff * 1.5));
+      $("#h-compare-bar").innerHTML = `<p style="margin:0 0 8px;font-weight:700;font-size:17px">${money(c.ppsf)} per sq ft · ${diff === 0 ? "right at" : Math.abs(diff) + "% " + (diff < 0 ? "below" : "above")} the median</p>
+        <div class="cmpbar" aria-hidden="true"><span style="left:50%" class="mid"></span><i style="left:${pos}%"></i></div>
+        <p class="note" style="margin:6px 0 14px">Compared with the median asking price per sq ft of ${c.n} ${kindWord} for sale in ${esc(l.place)} (${money(c.median)}). Size, age, lot and condition all affect value.</p>`;
+    }
+    if (l.history && l.history.length > 1) {
+      const d = x => new Date(x + "T12:00").toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
+      $("#h-history").innerHTML = `<h3 style="margin:6px 0 8px">Price history on HouseHop</h3><ol class="hist">${[...l.history].reverse().map(([day, p], i, a) => {
+        const prev = a[i + 1]; const delta = prev ? p - prev[1] : 0;
+        return `<li><span>${d(day)}</span><b>${money(p)}</b><em>${prev ? (delta < 0 ? "Reduced " : "Raised ") + money(Math.abs(delta)) : "First seen on HouseHop"}</em></li>`; }).join("")}</ol>
+        <p class="note" style="margin:6px 0 0">Asking prices HouseHop has seen since ${d(l.tracked)}. Earlier changes may not show.</p>`;
+    }
+  }
   const css = document.createElement("style"); css.textContent = ".monthly-box{display:none}.show-monthly .monthly-box{display:block}"; document.head.append(css);
 
   // Save, compare, share, showing form

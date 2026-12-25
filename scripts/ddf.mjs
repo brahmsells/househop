@@ -199,6 +199,38 @@ if (!full.length) {
   process.exit(0);
 }
 
+/* Price history: HouseHop remembers each active listing's asking prices between hourly runs, in a private
+   build cache (PRICE_CACHE), never in git. Homes no longer in the feed are dropped from it at once. */
+const PRICE_CACHE = process.env.PRICE_CACHE || "";
+let book = {};
+if (PRICE_CACHE) { try { book = JSON.parse(await readFile(PRICE_CACHE, "utf8")); } catch {} }
+const today = new Date().toISOString().slice(0, 10);
+const nextBook = {};
+for (const l of full) {
+  const h = book[l.id] || { first: today, prices: [[today, l.price]] };
+  const last = h.prices[h.prices.length - 1];
+  if (last[1] !== l.price) h.prices.push([today, l.price]);
+  h.prices = h.prices.slice(-12);
+  nextBook[l.id] = h;
+  const peak = Math.max(...h.prices.map(x => x[1]));
+  if (!l.was && peak > l.price) { l.was = peak; }
+  if (h.prices.length > 1) {
+    const prev = h.prices[h.prices.length - 2];
+    l.change = { from: prev[1], on: h.prices[h.prices.length - 1][0] };
+  }
+  l.history = h.prices;
+  l.tracked = h.first;
+}
+if (PRICE_CACHE) { await mkdir(path.dirname(PRICE_CACHE), { recursive: true }); await writeFile(PRICE_CACHE, JSON.stringify(nextBook)); }
+console.log(`Price history: ${Object.values(nextBook).filter(h => h.prices.length > 1).length} homes with a price change.`);
+
+/* How each home's asking price per square foot compares with similar homes in the same place (added information) */
+const ppsfGroups = {};
+const keyOf = l => `${l.city === "Edmonton" && l.area ? l.area + ", Edmonton" : l.city}|${l.kind}`;
+full.forEach(l => { if (l.size >= 400) (ppsfGroups[keyOf(l)] ||= []).push(l.price / l.size); });
+const med = v => { const s2 = [...v].sort((a, b) => a - b), m = s2.length >> 1; return s2.length % 2 ? s2[m] : (s2[m - 1] + s2[m]) / 2; };
+full.forEach(l => { const g = ppsfGroups[keyOf(l)]; if (l.size >= 400 && g && g.length >= 5) l.compare = { ppsf: Math.round(l.price / l.size), median: Math.round(med(g)), n: g.length }; });
+
 /* Areas: Edmonton by neighbourhood, every other community as a whole */
 const placeOf = l => l.city === "Edmonton" && l.area ? `${l.area}, Edmonton` : l.city;
 const short = l => ({
