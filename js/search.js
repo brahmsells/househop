@@ -94,6 +94,10 @@
     $("#understood").innerHTML = bits.map(([k, label]) => `<button class="chip" type="button" data-clear="${esc(k)}" aria-label="Remove ${esc(label)}">${esc(label)} <span class="x" aria-hidden="true">×</span></button>`).join("");
     $$("#hops [data-hop]").forEach(b => b.setAttribute("aria-pressed", b.dataset.hop === state.hop));
   }
+  $("#results").addEventListener("click", e => {
+    const b = e.target.closest("[data-unclear]"); if (!b) return;
+    $(`#understood [data-clear="${CSS.escape(b.dataset.unclear)}"]`)?.click();
+  });
   $("#understood").addEventListener("click", e => {
     const b = e.target.closest("[data-clear]"); if (!b) return;
     const k = b.dataset.clear;
@@ -135,12 +139,12 @@
     const f = current();
     shown = all.filter(h => match(h, f)).sort(SORTS[F.sort.value] || SORTS.new);
     const q = toURL();
+    chipsUnderstood();
     $("#count").textContent = `${shown.length.toLocaleString("en-CA")} ${shown.length === 1 ? "home" : "homes"}`;
     const ctaCard = `<div class="inline-cta glass"><div><b>Like what you see? Get the next one first.</b><span style="color:var(--soft)">Brahm sends new homes matching this search as they come up.</span></div><a class="btn go" href="#alerts">Email me new matches</a></div>`;
     $("#results").innerHTML = shown.length ? shown.slice(0, limit).map((h, i) => card(h) + (i === 8 ? ctaCard : "")).join("")
-      : `<div class="empty"><p><b>No homes match all of that.</b></p><p>Try removing a filter above, or widen the price.</p></div>`;
+      : `<div class="empty"><p><b>No homes match all of that.</b></p><p>Drop one of these to see more:</p><p class="fix">${$$("#understood [data-clear]").map(c => `<button class="chip" type="button" data-unclear="${esc(c.dataset.clear)}">${esc(c.textContent.replace("×", "").trim())} <span class="x" aria-hidden="true">×</span></button>`).join("")}<a class="chip" href="/search.html">Start fresh</a></p></div>`;
     $("#show-more").hidden = shown.length <= limit;
-    chipsUnderstood();
     const sum = describeFilters(f).map(x => x[1]).join(", ") || "Homes in Greater Edmonton";
     $("#alert-sum").textContent = "Search: " + sum;
     $("#alert-search").value = `${sum} · https://househop.ca/search.html?${q}`;

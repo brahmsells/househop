@@ -34,6 +34,10 @@
   const view = i => { vi = (i + P.length) % P.length; $("#v-img").src = P[vi]; $("#v-img").alt = `Photo ${vi + 1} of ${l.address}`; $("#v-count").textContent = `${vi + 1} / ${P.length}`; };
   $("#gallery").addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (!t) return; view(+t.dataset.i); $("#viewer").hidden = false; $("#v-close").focus(); });
   $("#v-close").onclick = () => { $("#viewer").hidden = true; };
+  let tx = null;
+  $("#viewer").addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  $("#viewer").addEventListener("touchend", e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) view(vi + (dx < 0 ? 1 : -1)); });
+  $("#v-img").addEventListener("load", () => [1, -1].forEach(d => { new Image().src = P[(vi + d + P.length) % P.length]; }));
   $("#v-prev").onclick = () => view(vi - 1); $("#v-next").onclick = () => view(vi + 1);
   document.addEventListener("keydown", e => { if ($("#viewer").hidden) return; if (e.key === "Escape") $("#viewer").hidden = true; if (e.key === "ArrowLeft") view(vi - 1); if (e.key === "ArrowRight") view(vi + 1); });
 
@@ -42,6 +46,14 @@
   $("#h-addr").textContent = l.address;
   $("#h-place").textContent = l.place + (l.postal ? ` · ${l.postal}` : "");
   $("#h-facts").innerHTML = [l.beds != null && `${l.beds} <span>beds</span>`, l.baths && `${l.baths} <span>baths</span>`, l.size && `${l.size.toLocaleString("en-CA")} <span>sq ft</span>`, KIND[l.kind] && `<span>${KIND[l.kind]}</span>`].filter(Boolean).join("");
+  // Getting around: straight-line distances (not driving times)
+  if (l.lat && l.lng) {
+    const km = (a, b) => { const r = Math.PI / 180, x = (b[1] - a[1]) * r * Math.cos((a[0] + b[0]) * r / 2), y = (b[0] - a[0]) * r; return 6371 * Math.hypot(x, y); };
+    const here = [l.lat, l.lng];
+    const spots = [["Downtown Edmonton", [53.5444, -113.4909]], ["Edmonton International Airport", [53.3097, -113.5800]], ["University of Alberta", [53.5232, -113.5263]], ["West Edmonton Mall", [53.5225, -113.6242]]];
+    const row = spots.map(([n, p]) => { const d = km(here, p); return `<li><b>${d < 10 ? d.toFixed(1) : Math.round(d)} km</b><span>${n}</span></li>`; }).join("");
+    $("#h-facts").insertAdjacentHTML("afterend", `<div class="around"><p class="eyebrow">Getting around</p><ul>${row}</ul><p class="note">Straight-line distance, not driving distance. <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Plan a route ↗</a></p></div>`);
+  }
   $("#h-office").textContent = `Listed by ${l.office}`;
   $("#h-badge").innerHTML = badge(l.url);
   $("#h-remarks").textContent = l.remarks || "The listing has no description.";

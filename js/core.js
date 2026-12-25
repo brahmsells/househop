@@ -140,7 +140,25 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-save]"); if (!b) return;
   e.preventDefault();
   const h = HOMES_BY_ID.get(b.dataset.save) || store.get("hhSavedData", {})[b.dataset.save];
-  if (h) toggleSave(h);
+  if (h) { toggleSave(h); if (savedIds().includes(h.i)) savedToast(); }
+});
+function savedToast() {
+  $(".saved-toast")?.remove();
+  const t = document.createElement("div"); t.className = "saved-toast"; t.setAttribute("role", "status");
+  t.innerHTML = `♥ Saved. <a href="/me.html">See my homes</a>`;
+  document.body.append(t); setTimeout(() => t.remove(), 3500);
+}
+/* Back to top, and "/" jumps to search */
+document.addEventListener("DOMContentLoaded", () => {
+  const up = document.createElement("button"); up.className = "to-top"; up.type = "button"; up.setAttribute("aria-label", "Back to top"); up.textContent = "↑";
+  up.onclick = () => scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  document.body.append(up);
+  addEventListener("scroll", () => up.classList.toggle("on", scrollY > innerHeight * 1.5), { passive: true });
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "/" || e.metaKey || e.ctrlKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  const box = $("#q") || $('input[name="q"]');
+  e.preventDefault(); if (box) box.focus(); else location.href = "/search.html";
 });
 
 /* Recently viewed + the free account after 2 homes */
