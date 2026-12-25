@@ -864,3 +864,26 @@ html[data-theme="dark"] .window-photo { background-color: #0E1A3A; }
 .night::after { background: linear-gradient(90deg, rgb(12 38 72 / .82), rgb(12 38 72 / .45) 70%, rgb(12 38 72 / .15)); }
 html[data-theme="dark"] .night::before { background: #0B1A2C url(../assets/photos/aurora.jpg) center / cover; }
 html[data-theme="dark"] .night::after { background: linear-gradient(90deg, rgb(5 12 24 / .88), rgb(5 12 24 / .45) 70%, rgb(5 12 24 / .2)); }
+
+/* Photos melt into the granite: soft feathered edges instead of a hard frame, in both light and dark granite */
+:root { --feather-x: linear-gradient(90deg, transparent, rgb(0 0 0 / .55) 4%, #000 11%, #000 89%, rgb(0 0 0 / .55) 96%, transparent); --feather-y: linear-gradient(180deg, transparent, rgb(0 0 0 / .55) 5%, #000 14%, #000 88%, rgb(0 0 0 / .55) 95%, transparent); }
+.window.window.window { background: transparent; box-shadow: none; padding: 0; }
+.window-photo.window-photo, .cityphoto::before, .cityphoto::after {
+  -webkit-mask-image: var(--feather-x), var(--feather-y); -webkit-mask-composite: source-in;
+  mask-image: var(--feather-x), var(--feather-y); mask-composite: intersect; }
+.window-photo.window-photo { inset: 0; border-radius: 0; }
+.cityphoto.cityphoto { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; }
+.cityphoto::after { content: ""; position: absolute; inset: 0; z-index: 0; background: #7FA6CC url(../assets/photos/river.jpg) center / cover no-repeat; transition: opacity .9s ease; pointer-events: none; }
+html[data-theme="dark"] .cityphoto::after { opacity: 0; }
+
+/* Phones: the photo sits beside the headline, like a magazine cover, instead of dropping under the search */
+@media (max-width: 640px) {
+  .slab .slab-grid { display: grid; grid-template-columns: minmax(0, 1fr) 34%; column-gap: 14px; row-gap: 0; align-items: center; }
+  .slab .slab-copy { display: contents; }
+  .slab .slab-copy > * { grid-column: 1 / -1; }
+  .slab .slab-copy > .eyebrow { grid-column: 1; grid-row: 1; align-self: end; }
+  .slab .slab-copy > h1 { grid-column: 1; grid-row: 2; align-self: start; font-size: min(44px, calc(((100vw - 40px) * .66 - 14px) / 6.9)); line-height: 1.04; margin-top: 8px; max-width: none; }
+  .slab .window.window.window { grid-column: 2; grid-row: 1 / span 2; aspect-ratio: 3 / 4; width: 100%; margin: 0; align-self: center; }
+  .slab .window-card { display: none; }
+  .slab .slab-copy > .lead { margin-top: 18px; }
+}
