@@ -211,11 +211,25 @@ const tpl = await readFile(new URL("../templates/area.html", import.meta.url), "
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = n => n == null ? "" : "$" + Math.round(n).toLocaleString("en-CA");
 const KIND = { house: "houses", attached: "townhouses and duplexes", condo: "condos" };
+const TOWNS = {
+  "Edmonton": "Alberta's capital, on both sides of the North Saskatchewan River.",
+  "St. Albert": "Its own city on Edmonton's northwest edge, along the Sturgeon River.",
+  "Sherwood Park": "The main urban area of Strathcona County, just east of Edmonton.",
+  "Strathcona County": "The county east of Edmonton: Sherwood Park plus acreage country.",
+  "Spruce Grove": "A growing city west of Edmonton along Highway 16.",
+  "Stony Plain": "A town just west of Spruce Grove, known for its outdoor murals.",
+  "Leduc": "South of Edmonton, right next to Edmonton International Airport.",
+  "Beaumont": "A city southeast of Edmonton with French-Canadian roots.",
+  "Fort Saskatchewan": "Northeast on the North Saskatchewan River, in Alberta's Industrial Heartland.",
+  "Devon": "A small town southwest of Edmonton on the North Saskatchewan River.",
+  "Morinville": "A town north of St. Albert along Highway 2."
+};
 for (const a of areas) {
   const mix = Object.entries(a.kinds).filter(([, n]) => n).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${n} ${KIND[k]}`).join(", ");
   const title = `${a.name} homes for sale: ${a.count} listings | HouseHop`;
   const desc = `${a.count} homes for sale in ${a.name}, updated every hour. Median asking price ${money(a.median)}. See photos, prices and maps.`;
-  const blurb = `Right now ${a.name} has ${a.count} homes for sale: ${mix}. The median asking price is ${money(a.median)}` +
+  const note = a.name.includes(",") ? `A neighbourhood in Edmonton. ${TOWNS.Edmonton}` : TOWNS[a.name] || "";
+  const blurb = `${note ? note + " " : ""}Right now ${a.name} has ${a.count} homes for sale: ${mix}. The median asking price is ${money(a.median)}` +
     (a.beds ? `, and a typical home here has ${Math.round(a.beds)} bedrooms` : "") + `. ${a.newWeek ? `${a.newWeek} came on the market in the last 7 days.` : "None came on the market in the last 7 days."}`;
   const filter = a.city === "Edmonton" && a.name.includes(",") ? `area=${encodeURIComponent(a.name.split(",")[0])}&city=Edmonton` : `city=${encodeURIComponent(a.city)}`;
   const html = tpl
@@ -226,7 +240,7 @@ for (const a of areas) {
     .replaceAll("{{homes}}", JSON.stringify(a.homes).replace(/</g, "\\u003c")).replaceAll("{{updated}}", stamp);
   await write(path.join(ROOT, "area", a.slug, "index.html"), html);
 }
-const pages = ["", "search.html", "report.html", "calculator.html", "value.html", "about.html", "legal.html", ...areas.map(a => `area/${a.slug}/`)];
+const pages = ["", "search.html", "city.html", "report.html", "calculator.html", "value.html", "about.html", "legal.html", ...areas.map(a => `area/${a.slug}/`)];
 await write(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pages.map(p => `  <url><loc>${SITE_URL}/${p}</loc><lastmod>${stamp.slice(0, 10)}</lastmod></url>`).join("\n") + "\n</urlset>\n");
 console.log(`Wrote ${homes.length} homes and ${areas.length} area pages.`);

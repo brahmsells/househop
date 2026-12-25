@@ -312,3 +312,49 @@ document.addEventListener("DOMContentLoaded", () => {
 async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); }
 /* Listings older than 24 hours are hidden (CREA DDF® refresh rule) */
 const fresh = d => d && Date.now() - Date.parse(d.updated) < DAY + 3 * 36e5;
+
+/* Hop into the sky: from the granite home page, a short rise into the sky,
+   then the listings float in on the next page. Skipped for reduced motion. */
+(function () {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { if (sessionStorage.getItem("hhRise")) { sessionStorage.removeItem("hhRise"); document.documentElement.classList.add("rise"); } } catch {}
+  function hop(url) {
+    if (calm) { location.href = url; return; }
+    try { sessionStorage.setItem("hhRise", "1"); } catch {}
+    const v = document.createElement("div"); v.className = "veil"; v.setAttribute("aria-hidden", "true");
+    v.innerHTML = '<i></i><b class="engraved">HOUSEHOP</b>';
+    document.body.append(v);
+    setTimeout(() => { location.href = url; }, 620);
+  }
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-hop-to]");
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault(); hop(a.href);
+  });
+  document.addEventListener("submit", e => {
+    const f = e.target.closest("form[data-hop-to]"); if (!f) return;
+    e.preventDefault(); hop(f.action + "?" + new URLSearchParams(new FormData(f)).toString());
+  });
+  addEventListener("pageshow", e => { if (e.persisted) document.querySelectorAll(".veil").forEach(v => v.remove()); });
+})();
+
+/* Scroll reveal and count-up. Elements with data-reveal float in when they reach the screen. */
+function reveal() {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = $$("[data-reveal]:not(.seen)");
+  if (calm || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("seen")); return; }
+  const io = reveal.io ||= new IntersectionObserver(list => list.forEach(x => {
+    if (!x.isIntersecting) return;
+    const el = x.target, sibs = [...el.parentElement.children].filter(c => c.hasAttribute("data-reveal"));
+    el.style.transitionDelay = Math.min(sibs.indexOf(el), 8) * 60 + "ms";
+    el.classList.add("seen"); io.unobserve(el);
+  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  els.forEach(e => io.observe(e));
+}
+function countUp(el, to, fmt = n => Math.round(n).toLocaleString("en-CA")) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = fmt(to); return; }
+  const t0 = performance.now(), dur = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+document.addEventListener("DOMContentLoaded", () => { reveal(); document.documentElement.classList.add("loaded"); });

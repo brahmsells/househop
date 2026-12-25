@@ -11,8 +11,8 @@ const header = `<a class="skip" href="#main">Skip to content</a>
   <a class="logo" href="/" aria-label="HouseHop home"><span>House<b>Hop</b></span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="/search.html">Search</a><a href="/#areas">Areas</a><a href="/report.html">Hop Report</a>
-    <a href="/calculator.html">Calculator</a><a href="/value.html">Home value</a><a class="me" href="/me.html">My homes</a>
+    <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Hop Report</a>
+    <a href="/value.html">Home value</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="me" href="/me.html">My homes</a>
   </nav>
 </div></header>`;
 
@@ -43,7 +43,7 @@ const footer = `<footer class="foot"><div class="wrap">
     <div class="brokerage"><img src="/assets/lpt-realty-logo.png" alt="LPT Realty" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'LPT Realty'}))"></div>
   </div>
   <ul>
-    <li><a href="/search.html">Search homes</a></li><li><a href="/#areas">Areas</a></li><li><a href="/report.html">Hop Report</a></li>
+    <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Hop Report</a></li>
     <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/about.html">Who runs HouseHop</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
@@ -67,15 +67,16 @@ function page(meta, body, path) {
 ${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="https://househop.ca/${canon}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="https://househop.ca/${canon}"><meta property="og:image" content="https://househop.ca/assets/og.png">
-<meta name="theme-color" content="#2B2C2D">
+<meta name="theme-color" content="#1C1D1F">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/granite.jpg" as="image">
 <link rel="stylesheet" href="/css/hop.css?v=${V}">
 ${leaflet ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n' : ""}</head>
 <body>
 ${header}
-<main id="main">
+${path === "index.html" ? "" : '<div class="sky-in" aria-hidden="true"></div>\n'}<main id="main">
 ${body.trim()}
 </main>
 ${/gate/.test(opts) ? gate + "\n" : ""}${footer}
