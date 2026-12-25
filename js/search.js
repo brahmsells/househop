@@ -157,7 +157,12 @@
         .addTo(layer);
     });
     map.invalidateSize();
-    if (pts.length) map.fitBounds(L.latLngBounds(pts.map(h => [h.la, h.ln])).pad(0.05), { maxZoom: 15, animate: false });
+    // Zoom to where most of the homes are: a pin placed far from the rest (a listing's own map error) doesn't pull the view out
+    const mid = a => { const v = [...a].sort((x, y) => x - y); return v[v.length >> 1]; };
+    const cla = mid(pts.map(h => h.la)), cln = mid(pts.map(h => h.ln));
+    const near = pts.filter(h => Math.abs(h.la - cla) < .35 && Math.abs(h.ln - cln) < .55);
+    const fit = near.length >= Math.max(1, pts.length * .6) ? near : pts;
+    if (fit.length) map.fitBounds(L.latLngBounds(fit.map(h => [h.la, h.ln])).pad(0.08), { maxZoom: 15, animate: false });
     setTimeout(() => map.invalidateSize(), 50);
   }
   function setMap(on) {
