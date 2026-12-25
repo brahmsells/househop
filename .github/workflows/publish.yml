@@ -44,8 +44,8 @@ jobs:
             test "$(stat -c%s "_site/assets/photos/$4")" -gt 15000
           }
           BRIGHT="sat=8&vib=12"
-          get photo-1786766670323-e4abad903c0d 2400 1350 hero.jpg "sat=12&vib=18"        # day: Walterdale Bridge and downtown under a blue summer sky
-          get photo-1786766670323-e4abad903c0d 1100 1400 hero-tall.jpg "sat=12&vib=18"   # day, framed for the window
+          get photo-1786766670323-e4abad903c0d 2400 1350 hero-day.jpg "sat=12&vib=18"        # day: Walterdale Bridge and downtown under a blue summer sky
+          get photo-1786766670323-e4abad903c0d 1100 1400 hero-day-tall.jpg "sat=12&vib=18"   # day, framed for the window
           get photo-1617336422396-e1dfc4210ec5 2400 1350 hero-night.jpg ""               # night: the same view lit up (dark mode)
           get photo-1617336422396-e1dfc4210ec5 1100 1400 hero-night-tall.jpg "crop=left" # night, framed on the bridge
           get photo-1617336422396-e1dfc4210ec5 1400 1050 river-night.jpg "crop=right"    # night, the towers (dark mode city card)

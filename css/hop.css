@@ -434,8 +434,8 @@ html.loaded .tile.glass.seen:hover, html.loaded .town.seen:hover { transform: tr
 .nav .join:hover { background: var(--cobalt-2); color: #fff; }
 /* Hero: the stone meets the sky over the city */
 .flag { position: relative; min-height: min(92vh, 900px); display: grid; align-items: end; color: #fff; overflow: hidden; isolation: isolate; }
-.flag .photo { position: absolute; inset: 0; z-index: -2; background: #6E9CC9 url(../assets/photos/hero.jpg) center 35% / cover no-repeat; transform: scale(1.06); animation: settle 2.4s cubic-bezier(.2, .7, .2, 1) forwards; }
-@media (max-width: 700px) { .flag .photo { background-image: url(../assets/photos/hero-tall.jpg); } }
+.flag .photo { position: absolute; inset: 0; z-index: -2; background: #6E9CC9 url(../assets/photos/hero-day.jpg) center 35% / cover no-repeat; transform: scale(1.06); animation: settle 2.4s cubic-bezier(.2, .7, .2, 1) forwards; }
+@media (max-width: 700px) { .flag .photo { background-image: url(../assets/photos/hero-day-tall.jpg); } }
 @keyframes settle { to { transform: scale(1); } }
 .flag::before { content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgb(28 29 31 / .96) 0, rgb(28 29 31 / .55) 14%, rgb(20 30 50 / 0) 34%, rgb(10 20 40 / .15) 55%, rgb(8 16 32 / .72) 100%); }
@@ -851,7 +851,7 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 .homes-line { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -.02em; margin: 6px 0 10px; }
 .homes-band .homes-photos { aspect-ratio: 16 / 9; }
 /* Day and night: light granite shows the city by day, dark granite shows the same city lit up at night */
-.window-photo { background-image: url(../assets/photos/hero-tall.jpg); background-color: #8FB7DA; background-position: center 55%; }
+.window-photo { background-image: url(../assets/photos/hero-day-tall.jpg); background-color: #8FB7DA; background-position: center 55%; }
 .window-photo::before, .cityphoto::before { content: ""; position: absolute; inset: 0; z-index: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .9s ease; pointer-events: none; }
 .window-photo::before { background-image: url(../assets/photos/hero-night-tall.jpg); background-position: center 58%; }
 .cityphoto::before { background-image: url(../assets/photos/river-night.jpg); }
