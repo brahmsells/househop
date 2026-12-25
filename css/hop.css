@@ -1106,3 +1106,10 @@ html.loaded .stag.seen > [data-reveal] { opacity: 1; transform: none; filter: no
 .cond { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .band .fine, .slab .fine, #city .fine { color: #6A727B; margin-top: 14px; }
 html[data-theme="dark"] .band .fine, html[data-theme="dark"] #city .fine { color: #A39C8C; }
+.hero-guide { display: inline-flex; align-items: center; gap: 10px; margin: 16px 0 4px; font-size: 14.5px; font-weight: 700; color: inherit; text-decoration: none; }
+.hero-guide span { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 4px 9px; border-radius: 999px; background: #12161C; color: #fff; }
+.hero-guide:hover { text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="dark"] .hero-guide span { background: #F2EAD8; color: #1E1E1C; }
+.hg-end { text-align: center; padding: clamp(40px, 8vw, 90px) 0 10px; }
+.hg-end .lead { max-width: 46ch; margin: 0 auto 22px; }
+.hg-end-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }

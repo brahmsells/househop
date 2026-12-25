@@ -314,6 +314,7 @@ function openGate(after, mode = "hard") {
   wireGate();
   stat("gate/" + mode);
   setTimeout(() => $("input[name=email]", g)?.focus({ preventScroll: true }), 420);
+  g.onkeydown = e => { if (e.key === "Escape" && g.dataset.mode === "soft") $("[data-gate-back]", g).click(); };
   $("[data-gate-back]", g).onclick = () => { if (g.dataset.mode === "soft") { store.set("hhSkipped", true); stat("gate/skip"); close(); after && after(); } else location.href = "/search.html"; };
 }
 
