@@ -162,7 +162,7 @@ if (!rows.length) {
 const eligible = rows
   .filter(p => p.InternetEntireListingDisplayYN !== false)
   .filter(p => !p.StandardStatus || /active/i.test(p.StandardStatus))
-  .filter(p => p.ListPrice > 0 && p.ListingURL);
+  .filter(p => p.ListPrice >= 30000 && p.ListingURL);   // for sale only: rentals (monthly rent as the price) are left out
 const offices = await officeNames(eligible.map(p => p.ListOfficeKey), bearer);
 
 const full = eligible.map(p => ({
