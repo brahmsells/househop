@@ -1103,3 +1103,6 @@ html[data-theme="dark"] .progress { background: #F2EAD8; }
 @media (min-width: 821px) and (max-width: 1600px) { .nav { gap: 0; } .nav a { padding: 9px 9px; font-size: 14.5px; } .top .wrap { gap: 12px; } }
 @media (min-width: 821px) and (max-width: 1180px) { .nav a { padding: 8px 6px; font-size: 13.5px; } }
 html.loaded .stag.seen > [data-reveal] { opacity: 1; transform: none; filter: none; }
+.cond { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.band .fine, .slab .fine, #city .fine { color: #6A727B; margin-top: 14px; }
+html[data-theme="dark"] .band .fine, html[data-theme="dark"] #city .fine { color: #A39C8C; }
