@@ -215,7 +215,7 @@ function wireForm(form, onDone) {
       ["name", "email", "phone"].forEach(k => { const v = data.get(k); if (v) prof[k] = String(v); });
       store.set("hhProfile", prof);
       say(form.dataset.done || "Sent. Brahm will be in touch soon.");
-      adEvent("Lead");
+      adEvent("Lead", data); stat("lead/" + (form.dataset.send || "form").toLowerCase().replace(/\W+/g, "-"));
       if (form.dataset.file) {
         $(".ready", form)?.remove();
         const box = document.createElement("div"); box.className = "ready panel"; box.tabIndex = -1;
@@ -243,11 +243,23 @@ function openGate(after) {
 
 /* Ads only after consent (same rules as brahmsells.com) */
 function consent() { return store.get("hhAds", null); }
-function adEvent(name) {
+/* With advertising consent only: on a lead, Meta Advanced Matching and Google enhanced conversions get the
+   email and phone the visitor just typed (the tags hash them before sending) so the ad that brought them
+   can be credited. Disclosed in the privacy and cookie policy. Never listing details. */
+function adEvent(name, data) {
   if (consent() !== "yes") return;
-  if (window.fbq) window.fbq("track", name);
+  const em = String(data?.get?.("email") || "").trim().toLowerCase(), ph = String(data?.get?.("phone") || "").replace(/\D/g, "");
+  const phone = ph ? (ph.length === 10 ? "1" + ph : ph) : "";
+  const id = String(SITE.metaPixel || "").replace(/\D/g, "");
+  if (window.fbq) {
+    if (id && (em || phone)) window.fbq("init", id, { ...(em && { em }), ...(phone && { ph: phone }) });
+    window.fbq("track", name, { content_category: "HouseHop" });
+  }
   const g = SITE.googleAds.trim(), label = SITE.googleAdsLeadLabel.trim();
-  if (window.gtag && g && label && name === "Lead") window.gtag("event", "conversion", { send_to: `${g}/${label}` });
+  if (window.gtag) {
+    if (em || phone) window.gtag("set", "user_data", { ...(em && { email: em }), ...(phone && { phone_number: "+" + phone }) });
+    if (g && label && name === "Lead") window.gtag("event", "conversion", { send_to: `${g}/${label}` });
+  }
 }
 function adSignal(name, category) {
   if (consent() !== "yes") return;
@@ -266,7 +278,8 @@ function adSignal(name, category) {
     if (gid && !window.gtag) {
       const t = document.createElement("script"); t.async = true; t.src = `https://www.googletagmanager.com/gtag/js?id=${gid}`; document.head.append(t);
       window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag("js", new Date()); window.gtag("config", gid);
+      window.gtag("consent", "default", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "denied" });
+      window.gtag("js", new Date()); window.gtag("config", gid, { allow_enhanced_conversions: true });
     }
     if (/search|area/.test(location.pathname)) adSignal("ViewContent", "HouseHop search");
     document.addEventListener("click", e => { if (e.target.closest('a[href^="tel:"], a[href^="sms:"]')) adSignal("Contact", "HouseHop"); });
@@ -276,7 +289,7 @@ function adSignal(name, category) {
     const box = document.createElement("div");
     box.className = "cookie-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie choices");
     box.innerHTML = `<p class="cookie-t">Your privacy, your choice</p>
-      <p>Essential storage keeps HouseHop working. With your OK, advertising cookies from Google and Meta help show you relevant homes and tips on Google, Facebook and Instagram. <a href="/legal.html#cookies">Cookie policy</a></p>
+      <p>Essential storage keeps HouseHop working, and we count visits without cookies. With your OK, Google and Meta advertising cookies let us show you homes and tips you'd actually want on Google, Facebook and Instagram, and see which ads help. You can change this anytime. <a href="/legal.html#cookies">Cookie policy</a></p>
       <div class="cookie-prefs" hidden>
         <label class="cookie-row"><span><b>Essential</b>Saved homes, your account and this choice. Always on.</span><input type="checkbox" checked disabled aria-label="Essential, always on"></label>
         <label class="cookie-row"><span><b>Statistics</b>Visit counts by GoatCounter, with no cookies and no profile of you. Always on.</span><input type="checkbox" checked disabled aria-label="Statistics, always on"></label>
@@ -404,3 +417,20 @@ addEventListener("pageshow", () => $(".hop-toast")?.remove());
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
 })();
+
+/* Cookie-free statistics (GoatCounter events): which searches, collections and buttons people use.
+   Counts only: no cookies, no names, no emails, no listing details. Always on, disclosed in the cookie policy. */
+function stat(path) {
+  try { if (window.goatcounter?.count) window.goatcounter.count({ path: "event/" + path, title: path, event: true }); } catch {}
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-hop], .chip[data-hop], a.btn, button.btn, .hoptile, .finder .tabs a, [data-save], a[href^='tel:'], a[href^='sms:'], .note-card, .town, .trend a");
+  if (!a) return;
+  const label = a.dataset.hop ? "collection/" + a.dataset.hop : a.matches("[data-save]") ? "save-home" : a.matches("a[href^='tel:']") ? "call" : a.matches("a[href^='sms:']") ? "text"
+    : "click/" + (a.textContent || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40);
+  stat(label);
+});
+let statSearch = 0;
+document.addEventListener("change", e => { if (e.target.closest("#filters") && statSearch++ < 5) stat("filter/" + (e.target.name || "x")); });
+document.addEventListener("submit", e => { if (e.target.closest("#ask, .finder form, .ask")) stat("search/plain-words"); });
+document.addEventListener("focusin", e => { const f = e.target.closest("form[data-send]"); if (f && !f.dataset.started) { f.dataset.started = 1; stat("form-start/" + (f.dataset.send || "form").toLowerCase().replace(/\W+/g, "-")); } });
