@@ -1,0 +1,30 @@
+<!-- {{title}} | {{desc}} | area -->
+<div class="wrap page">
+  <p class="kicker"><a href="/#areas">Areas</a> · {{name}}</p>
+  <h1 style="font-size:clamp(30px,5vw,54px)">Homes for sale in {{name}}</h1>
+  <p class="lead">{{blurb}}</p>
+  <div class="stats">
+    <div><b>{{count}}</b><span>homes for sale</span></div>
+    <div><b>{{median}}</b><span>median asking price</span></div>
+    <div><b>{{newweek}}</b><span>new in the last 7 days</span></div>
+    <div><b>{{dom}}</b><span>median days on the market</span></div>
+  </div>
+  <section class="band">
+    <div class="head-row"><h2>Newest in {{name}}</h2><a href="{{search}}">See all {{count}} on the map</a></div>
+    <div class="cards" id="area-cards"></div>
+  </section>
+  <div class="panel">
+    <h2 style="font-size:22px">Get new {{name}} homes first</h2>
+    <form class="form" data-send="Home alert" data-done="Done. New {{name}} homes will come to your inbox.">
+      <input type="hidden" name="search" value="{{name}}" data-label="Search">
+      <div class="row2"><div class="field"><label for="a-name">Name</label><input id="a-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+      <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Email me new homes</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+  <p class="note" style="margin-top:16px">Asking prices of active listings, updated {{updated}}. Not sold prices.</p>
+</div>
+<script type="application/json" id="area-data">{{homes}}</script>

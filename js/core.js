@@ -1,0 +1,314 @@
+/* HouseHop core: settings, storage, formatting, plain-words search, listing cards,
+   saved homes, the free-account gate, lead forms, cookie choices and CREA analytics.
+   Every page loads this file. */
+const SITE = {
+  name: "HouseHop",
+  agent: "Brahm Josan",
+  brokerage: "LPT Realty",           // change on the day the licence moves to eXp Realty (logo, legal page too)
+  phone: "587-987-0803",
+  email: "brahmsells@gmail.com",
+  formEndpoint: "https://formspree.io/f/xeakrwbl",   // same inbox as brahmsells.com
+  metaPixel: "",                     // Meta Pixel ID (numbers only); empty = no ad cookies, no banner
+  googleAds: "",                     // "AW-123456789"
+  googleAdsLeadLabel: "",            // the conversion label for "Lead"
+  creaDestinationId: null,           // househop.ca's own DDF destination ID, for CREA analytics (rule 5(c))
+  rate: 0.045, years: 30             // example used for monthly costs
+};
+const CITIES = ["Edmonton", "St. Albert", "Sherwood Park", "Strathcona County", "Spruce Grove", "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"];
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => n == null ? "" : "$" + Math.round(n).toLocaleString("en-CA");
+const moneyShort = n => n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e7 ? 0 : 2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(n / 1e3) + "K";
+const KIND = { house: "House", attached: "Townhouse or duplex", condo: "Condo" };
+const FLAG = { g: "Garage", s: "Suite", w: "Walkout", y: "Big yard", f: "Fireplace", n: "New build" };
+const DAY = 864e5;
+const age = h => h.d ? Math.max(0, Math.floor((Date.now() - Date.parse(h.d)) / DAY)) : 999;
+
+/* Monthly cost: an estimate added by Brahm (not listing content), shown only when turned on */
+const minimumDown = v => v <= 500000 ? v * .05 : v >= 1500000 ? v * .2 : 25000 + (v - 500000) * .1;
+function payment(v, rate = SITE.rate, years = SITE.years, down = minimumDown(v)) {
+  const share = down / v, premium = share >= .2 ? 0 : (share >= .15 ? .028 : share >= .1 ? .031 : .04);
+  const loan = (v - down) * (1 + premium), m = Math.pow(1 + rate / 2, 1 / 6) - 1;
+  return loan <= 0 ? 0 : loan * m / (1 - Math.pow(1 + m, -years * 12));
+}
+const monthly = h => payment(h.p) + (h.f || 0);
+
+/* Hop collections */
+const HOPS = [
+  { key: "under-350k", name: "Under $350K", test: h => h.p <= 350000 },
+  { key: "new-this-week", name: "New this week", test: h => age(h) <= 7 },
+  { key: "price-drops", name: "Price drops", test: h => h.w > h.p, needsDrops: true },
+  { key: "big-yards", name: "Big yards", test: h => (h.fl || "").includes("y") },
+  { key: "suites", name: "Suites", test: h => (h.fl || "").includes("s") },
+  { key: "walkouts", name: "Walkouts", test: h => (h.fl || "").includes("w") },
+  { key: "new-builds", name: "New builds", test: h => (h.fl || "").includes("n") },
+  { key: "first-home", name: "First-home ready", test: h => h.p <= 450000 && (h.b || 0) >= 2 && (!h.s || h.s >= 750) }
+];
+
+/* Plain-words search: turns "3 bed with a garage under $450k in Leduc" into filters.
+   Runs in the browser only; nothing is sent anywhere. */
+function parseWords(text, areaNames = []) {
+  const t = " " + String(text || "").toLowerCase().replace(/,(?=\d{3})/g, "").replace(/[“”"]/g, " ") + " ";
+  const out = { flags: [] };
+  const amount = (n, unit) => { let v = parseFloat(n); if (/^k/.test(unit || "")) v *= 1e3; else if (/^m/.test(unit || "")) v *= 1e6; else if (v < 10000) v *= v < 10 ? 1e6 : 1e3; return Math.round(v); };
+  const AMT = "\\$?\\s?(\\d+(?:\\.\\d+)?)\\s?(k|m|thousand|million|mil)?\\b";
+  let m;
+  if ((m = t.match(new RegExp(`(?:between|from)?\\s*${AMT}\\s*(?:-|–|to|and)\\s*${AMT}`))) && (m[2] || m[4] || /\$/.test(m[0]) || +m[1] > 99)) {
+    out.min = amount(m[1], m[2] || m[4]); out.max = amount(m[3], m[4]);
+  } else {
+    if ((m = t.match(new RegExp(`(?:under|below|less than|max(?:imum)?|up to|<|no more than|cheaper than)\\s*${AMT}`)))) out.max = amount(m[1], m[2]);
+    else if ((m = t.match(new RegExp(`${AMT}\\s*(?:or less|or under|max|and under)`)))) out.max = amount(m[1], m[2]);
+    if ((m = t.match(new RegExp(`(?:over|above|more than|min(?:imum)?|at least|>|starting at)\\s*${AMT}`)))) out.min = amount(m[1], m[2]);
+    if (out.max == null && out.min == null && (m = t.match(/\$\s?(\d+(?:\.\d+)?)\s?(k|m)?\b/))) out.max = amount(m[1], m[2]);
+    else if (out.max == null && out.min == null && (m = t.match(/\b(\d+(?:\.\d+)?)\s?(k|m)\b/))) out.max = amount(m[1], m[2]);
+  }
+  const WORDN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6 };
+  if ((m = t.match(/\b(\d|one|two|three|four|five|six)\s*\+?\s*(?:-|\s)?(?:bed|beds|bedroom|bedrooms|bd|br|bdrm)\b/))) out.beds = WORDN[m[1]] || +m[1];
+  if ((m = t.match(/\b(\d(?:\.5)?|one|two|three|four)\s*\+?\s*(?:-|\s)?(?:bath|baths|bathroom|bathrooms|ba)\b/))) out.baths = WORDN[m[1]] || +m[1];
+  if (/\b(condo|condos|apartment|apartments|apt|loft)\b/.test(t)) out.kind = "condo";
+  else if (/\b(townhouse|townhouses|townhome|townhomes|duplex|duplexes|row ?house|half duplex|attached)\b/.test(t)) out.kind = "attached";
+  else if (/\b(detached|bungalows?|single family|acreage)\b/.test(t) || /\bhouses?\b/.test(t.replace(/\bhouses? for sale\b/g, ""))) out.kind = "house";
+  if (/\bgarage\b/.test(t)) out.flags.push("g");
+  if (/\b(suite|suites|mortgage helper|in-?law|legal suite|basement suite|second kitchen)\b/.test(t)) out.flags.push("s");
+  if (/\bwalk ?-?outs?\b/.test(t)) out.flags.push("w");
+  if (/\b(big|large|huge|fenced|big back|pie)[- ]?(yard|lot|backyard)s?\b|\byard\b/.test(t)) out.flags.push("y");
+  if (/\bfireplace\b/.test(t)) out.flags.push("f");
+  if (/\b(new build|new builds|new construction|brand new|newly built|new home)\b/.test(t)) out.flags.push("n");
+  const norm = s => s.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ");
+  const tt = norm(t);
+  const area = [...areaNames].sort((a, b) => b.length - a.length).find(a => a.length > 3 && new RegExp(`\\b${norm(a).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(tt));
+  const city = [...CITIES].sort((a, b) => b.length - a.length).find(c => new RegExp(`\\b${norm(c)}\\b`).test(tt) && !(c === "Edmonton" && area));
+  if (area) { out.area = area; out.city = "Edmonton"; } else if (city) out.city = city;
+  return out;
+}
+function describeFilters(f) {
+  const bits = [];
+  if (f.min && f.max) bits.push(["min,max", `${moneyShort(f.min)} to ${moneyShort(f.max)}`]);
+  else if (f.max) bits.push(["max", `Under ${moneyShort(f.max)}`]);
+  else if (f.min) bits.push(["min", `Over ${moneyShort(f.min)}`]);
+  if (f.beds) bits.push(["beds", `${f.beds}+ beds`]);
+  if (f.baths) bits.push(["baths", `${f.baths}+ baths`]);
+  if (f.kind) bits.push(["kind", KIND[f.kind]]);
+  if (f.area) bits.push(["area", f.area]);
+  else if (f.city) bits.push(["city", f.city]);
+  (f.flags || []).forEach(k => bits.push(["flag:" + k, FLAG[k]]));
+  if (f.hop) { const h = HOPS.find(x => x.key === f.hop); if (h) bits.push(["hop", h.name]); }
+  return bits;
+}
+
+/* Listing card. The brokerage and the REALTOR.ca logo (linked to the listing) are on every card. */
+const BADGE = "https://www.realtor.ca/images/en-ca/powered_by_realtor.svg";
+function badge(url) {
+  return `<a class="rca" href="${esc(url)}" target="_blank" rel="noopener" aria-label="See this listing on REALTOR.ca"><img src="${BADGE}" alt="Powered by REALTOR.ca" width="70" height="22" loading="lazy" onerror="this.replaceWith('REALTOR.ca')"></a>`;
+}
+function facts(h) {
+  return [h.b != null && `${h.b} bd`, h.ba && `${h.ba} ba`, h.s && `${h.s.toLocaleString("en-CA")} sq ft`, KIND[h.k] && h.k !== "house" ? KIND[h.k].split(" ")[0] : ""].filter(Boolean).join(" · ");
+}
+function card(h) {
+  const saved = savedIds().includes(h.i);
+  const tags = [age(h) <= 7 && `<span class="tag">New</span>`, h.w > h.p && `<span class="tag drop">Price drop</span>`].filter(Boolean).join("");
+  return `<article class="card" data-id="${esc(h.i)}">
+    <a href="/home.html?id=${encodeURIComponent(h.i)}">
+      <div class="ph">${h.ph ? `<img src="${esc(h.ph)}" alt="" loading="lazy" decoding="async">` : ""}<div class="tags">${tags}</div></div>
+      <div class="body"><p class="price">${money(h.p)}${h.w > h.p ? `<span class="was">${money(h.w)}</span>` : ""}</p>
+        <p class="facts">${esc(facts(h))}</p><p class="addr">${esc(h.a)}, ${esc(h.pl || h.c)}</p>
+        <p class="monthly">About ${money(monthly(h))}/mo* est.</p></div>
+    </a>
+    <button class="save" type="button" data-save="${esc(h.i)}" aria-pressed="${saved}" aria-label="Save ${esc(h.a)}">${saved ? "♥" : "♡"}</button>
+    <p class="by"><span>Listed by ${esc(h.o)}</span>${badge(h.u)}</p>
+  </article>`;
+}
+
+/* Saved homes (kept in this browser) */
+const savedIds = () => store.get("hhSaved", []);
+function toggleSave(h) {
+  const ids = savedIds(), data = store.get("hhSavedData", {});
+  const on = !ids.includes(h.i);
+  if (on) { ids.unshift(h.i); data[h.i] = h; } else { ids.splice(ids.indexOf(h.i), 1); delete data[h.i]; }
+  store.set("hhSaved", ids); store.set("hhSavedData", data);
+  $$(`[data-save="${CSS.escape(h.i)}"]`).forEach(b => { b.setAttribute("aria-pressed", on); b.textContent = b.classList.contains("save") ? (on ? "♥" : "♡") : (on ? "♥ Saved" : "♡ Save"); });
+  return on;
+}
+const HOMES_BY_ID = new Map();
+function remember(list) { list.forEach(h => HOMES_BY_ID.set(h.i, h)); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-save]"); if (!b) return;
+  e.preventDefault();
+  const h = HOMES_BY_ID.get(b.dataset.save) || store.get("hhSavedData", {})[b.dataset.save];
+  if (h) toggleSave(h);
+});
+
+/* Recently viewed + the free account after 2 homes */
+const GATE_AFTER = 2;
+function viewed(h) {
+  const v = store.get("hhViewed", []).filter(x => x.i !== h.i);
+  v.unshift(h); store.set("hhViewed", v.slice(0, 30));
+}
+const joined = () => !!store.get("hhJoined", false);
+function mustJoin(id) {
+  if (joined()) return false;
+  const seen = store.get("hhViewed", []);
+  return !seen.some(x => x.i === id) && seen.length >= GATE_AFTER;
+}
+
+/* Estimated monthly payments: added information, shown only when turned on */
+function monthlyToggle() {
+  const on = v => { document.documentElement.classList.toggle("show-monthly", v); $$("[data-monthly]").forEach(x => x.setAttribute("aria-pressed", v)); store.set("hhMonthly", v); };
+  $$("[data-monthly]").forEach(b => b.addEventListener("click", () => on(b.getAttribute("aria-pressed") !== "true")));
+  on(store.get("hhMonthly", false));
+}
+
+/* CREA Analytics (DDF® rule 5(c)): a "view" event when a listing is opened */
+function logView(id) {
+  const dest = SITE.creaDestinationId;
+  if (!dest || !/^\d+$/.test(String(id))) return;
+  let uid = store.get("hhUuid", "");
+  if (!uid) { uid = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()) + "-" + dest; store.set("hhUuid", uid); }
+  const q = new URLSearchParams({ ListingID: id, DestinationID: dest, EventType: "view", UUID: uid, ReferralURL: location.href, LanguageId: 1 });
+  new Image().src = `https://analytics.crea.ca/LogEvents.svc/LogEvents?${q}`;
+}
+
+/* Lead source: which ad or site brought the visitor, added to every form. Kept 90 days, in this browser only. */
+const leadSource = (() => {
+  const q = new URLSearchParams(location.search), keys = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "gbraid", "wbraid", "fbclid"];
+  const now = {}; keys.forEach(k => { if (q.get(k)) now[k] = q.get(k).slice(0, 120); });
+  let saved = store.get("hhSrc", null);
+  if (saved && Date.now() - saved.at > 90 * DAY) saved = null;
+  const ref = document.referrer && !document.referrer.includes(location.hostname) ? new URL(document.referrer).hostname : "";
+  if (Object.keys(now).length || (!saved && ref)) { saved = { at: Date.now(), page: location.pathname, ref, ...now }; store.set("hhSrc", saved); }
+  if (!saved) return "Direct or unknown";
+  const ad = saved.gclid || saved.gbraid || saved.wbraid ? "Google Ads" : saved.fbclid ? "Meta (Facebook/Instagram)" : "";
+  return [ad, saved.utm_source && `source ${saved.utm_source}`, saved.utm_medium && `medium ${saved.utm_medium}`, saved.utm_campaign && `campaign ${saved.utm_campaign}`,
+    saved.utm_term && `keyword ${saved.utm_term}`, !ad && !saved.utm_source && saved.ref && `from ${saved.ref}`, `first page ${saved.page}`].filter(Boolean).join(", ");
+})();
+
+/* Forms: every form[data-send] goes to the same inbox as brahmsells.com, marked "Source: HouseHop" */
+function wireForm(form, onDone) {
+  if (form.dataset.wired) return; form.dataset.wired = "1";
+  for (const [name, label, value] of [["site", "Source", "HouseHop (househop.ca)"], ["lead_source", "Lead source", leadSource], ["page", "Page", location.pathname + location.search]]) {
+    const i = document.createElement("input"); i.type = "hidden"; i.name = name; i.dataset.label = label; i.value = value; form.append(i);
+  }
+  const p = store.get("hhProfile", {});
+  ["name", "email", "phone"].forEach(k => { const el = form.elements.namedItem(k); if (el && !el.value && p[k]) el.value = p[k]; });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const status = $(".status", form);
+    const say = (text, tone = "ok") => { status.dataset.tone = tone; status.textContent = text; };
+    if (form.elements.company?.value) return;
+    $$("[aria-invalid]", form).forEach(i => i.removeAttribute("aria-invalid"));
+    const bad = $$("input, select, textarea", form).find(i => !i.checkValidity());
+    if (bad) { bad.setAttribute("aria-invalid", "true"); bad.focus(); return say(bad.dataset.need || "Please check this field.", "error"); }
+    const oneOf = $$("[data-oneof]", form);
+    if (oneOf.length && !oneOf.some(i => i.value.trim())) { oneOf[0].setAttribute("aria-invalid", "true"); oneOf[0].focus(); return say(oneOf[0].dataset.need, "error"); }
+    const data = new FormData(form); data.delete("company");
+    const button = $("button[type=submit]", form); button.disabled = true; say("Sending…");
+    try {
+      data.append("subject", `${form.dataset.send} (HouseHop)`);
+      const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!r.ok) throw new Error(r.status);
+      const prof = { ...store.get("hhProfile", {}) };
+      ["name", "email", "phone"].forEach(k => { const v = data.get(k); if (v) prof[k] = String(v); });
+      store.set("hhProfile", prof);
+      say(form.dataset.done || "Sent. Brahm will be in touch soon.");
+      adEvent("Lead");
+      if (form.dataset.file) {
+        $(".ready", form)?.remove();
+        const box = document.createElement("div"); box.className = "ready panel"; box.tabIndex = -1;
+        box.innerHTML = `<b>Your download is ready.</b> <a class="btn small" href="${form.dataset.file}" download target="_blank" rel="noopener">Download the ${esc(form.dataset.fileName || "guide")} (PDF)</a>`;
+        status.before(box); box.focus();
+      }
+      onDone && onDone(data);
+    } catch { say(`That didn't go through. Try again, or text ${SITE.phone}.`, "error"); }
+    button.disabled = false;
+  });
+}
+
+/* Free account dialog */
+function openGate(after) {
+  const g = $("#gate"); if (!g) return after && after();
+  g.hidden = false; document.body.style.overflow = "hidden";
+  const form = $("form", g);
+  wireForm(form, () => {
+    store.set("hhJoined", true);
+    setTimeout(() => { g.hidden = true; document.body.style.overflow = ""; after && after(); }, 700);
+  });
+  $("input[name=name]", g)?.focus();
+  $("[data-gate-back]", g)?.addEventListener("click", () => { location.href = "/search.html"; }, { once: true });
+}
+
+/* Ads only after consent (same rules as brahmsells.com) */
+function consent() { return store.get("hhAds", null); }
+function adEvent(name) {
+  if (consent() !== "yes") return;
+  if (window.fbq) window.fbq("track", name);
+  const g = SITE.googleAds.trim(), label = SITE.googleAdsLeadLabel.trim();
+  if (window.gtag && g && label && name === "Lead") window.gtag("event", "conversion", { send_to: `${g}/${label}` });
+}
+function adSignal(name, category) {
+  if (consent() !== "yes") return;
+  if (window.fbq) window.fbq("track", name, category ? { content_category: category } : {});
+  if (window.gtag) window.gtag("event", name === "Search" ? "search" : name === "Contact" ? "contact" : "view_item_list", category ? { item_list_name: category } : {});
+}
+(function ads() {
+  const id = String(SITE.metaPixel || "").replace(/\D/g, ""), gid = /^AW-\d+$/.test(SITE.googleAds.trim()) ? SITE.googleAds.trim() : "";
+  const load = () => {
+    if (id && !window.fbq) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+      window.fbq("init", id); window.fbq("track", "PageView");
+    }
+    if (gid && !window.gtag) {
+      const t = document.createElement("script"); t.async = true; t.src = `https://www.googletagmanager.com/gtag/js?id=${gid}`; document.head.append(t);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date()); window.gtag("config", gid);
+    }
+    if (/search|area/.test(location.pathname)) adSignal("ViewContent", "HouseHop search");
+    document.addEventListener("click", e => { if (e.target.closest('a[href^="tel:"], a[href^="sms:"]')) adSignal("Contact", "HouseHop"); });
+  };
+  function ask(manage) {
+    $(".cookie-ask")?.remove();
+    const box = document.createElement("div");
+    box.className = "cookie-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie choices");
+    box.innerHTML = `<p class="cookie-t">Your privacy, your choice</p>
+      <p>Essential storage keeps HouseHop working. With your OK, advertising cookies from Google and Meta help show you relevant homes and tips on Google, Facebook and Instagram. <a href="/legal.html#cookies">Cookie policy</a></p>
+      <div class="cookie-prefs" hidden>
+        <label class="cookie-row"><span><b>Essential</b>Saved homes, your account and this choice. Always on.</span><input type="checkbox" checked disabled aria-label="Essential, always on"></label>
+        <label class="cookie-row"><span><b>Statistics</b>Visit counts by GoatCounter, with no cookies and no profile of you. Always on.</span><input type="checkbox" checked disabled aria-label="Statistics, always on"></label>
+        <label class="cookie-row"><span><b>Advertising</b>Google and Meta. Off unless you turn it on.</span><input type="checkbox" class="cookie-ads"></label>
+      </div>
+      <div class="cookie-actions"><button type="button" class="cookie-manage">Manage choices</button><button type="button" class="cookie-save" hidden>Save choices</button>
+        <button type="button" class="cookie-no">Essential only</button><button type="button" class="cookie-yes">Accept all</button></div>`;
+    const decide = v => { const had = consent() === "yes"; store.set("hhAds", v); box.remove(); if (v === "yes") load(); else if (had) location.reload(); };
+    const prefs = $(".cookie-prefs", box), chk = $(".cookie-ads", box);
+    chk.checked = consent() === "yes";
+    const open = () => { prefs.hidden = false; $(".cookie-manage", box).hidden = true; $(".cookie-save", box).hidden = false; };
+    $(".cookie-manage", box).onclick = open;
+    $(".cookie-save", box).onclick = () => decide(chk.checked ? "yes" : "no");
+    $(".cookie-yes", box).onclick = () => decide("yes");
+    $(".cookie-no", box).onclick = () => decide("no");
+    document.body.append(box); if (manage) open();
+  }
+  window.cookieChoices = () => (id || gid) ? ask(true) : alert("HouseHop uses no advertising cookies right now. Only essential storage and cookie-free visit counts.");
+  if (!id && !gid) return;
+  const c = consent(); if (c === "yes") load(); else if (c !== "no") ask();
+})();
+
+/* Page chrome: menu, footer cookie button, forms on the page */
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = $(".menu-btn"), nav = $(".nav");
+  btn?.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+  $$("[data-cookies]").forEach(b => b.addEventListener("click", () => window.cookieChoices()));
+  $$("form[data-send]").forEach(f => { if (!f.closest("#gate")) wireForm(f); });
+  monthlyToggle();
+  const cur = location.pathname.replace(/index\.html$/, "");
+  $$(".nav a").forEach(a => { if (a.getAttribute("href") === cur) a.setAttribute("aria-current", "page"); });
+});
+async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status); return r.json(); }
+/* Listings older than 24 hours are hidden (CREA DDF® refresh rule) */
+const fresh = d => d && Date.now() - Date.parse(d.updated) < DAY + 3 * 36e5;

@@ -1,0 +1,18 @@
+<!-- My homes · HouseHop | Your saved homes, saved searches, compare list and recently viewed homes on HouseHop. | me | noindex -->
+<div class="wrap page">
+  <p class="kicker">My homes</p>
+  <h1 id="me-hi" style="font-size:clamp(30px,5vw,48px)">Your HouseHop</h1>
+  <p class="lead" id="me-sub">Everything here is kept in this browser. Nothing to remember, no password.</p>
+  <ul class="chips"><li><a class="chip" href="#saved">Saved homes</a></li><li><a class="chip" href="#compare">Compare</a></li><li><a class="chip" href="#searches">Saved searches</a></li><li><a class="chip" href="#recent">Recently viewed</a></li><li><a class="chip" href="#privacy">Privacy</a></li></ul>
+
+  <section class="band" id="saved"><div class="head-row"><h2>Saved homes</h2></div><div class="cards" id="me-saved"></div></section>
+  <section class="band" id="compare"><div class="head-row"><h2>Compare</h2><button class="btn ghost small" type="button" id="cmp-clear">Clear</button></div>
+    <p class="note">Add up to 3 homes with "Add to compare" on any home.</p><div class="scroll-x" id="me-compare"></div></section>
+  <section class="band" id="searches"><div class="head-row"><h2>Saved searches</h2></div><div class="tiles" id="me-searches"></div></section>
+  <section class="band" id="recent"><div class="head-row"><h2>Recently viewed</h2></div><div class="rail" id="me-recent"></div></section>
+  <section class="band" id="privacy"><h2>Privacy</h2>
+    <p>Saved homes and searches stay in this browser. Forms you send go to Brahm Josan's inbox. Read the <a href="/legal.html#privacy">privacy policy</a>.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost small" type="button" data-cookies>Cookie choices</button><button class="btn ghost small" type="button" id="me-clear">Clear everything on this device</button></div>
+    <p class="status" id="me-status" role="status"></p>
+  </section>
+</div>

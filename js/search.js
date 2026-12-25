@@ -1,0 +1,196 @@
+/* Search page: filters (all kept in the address bar), plain-words search, hop collections,
+   map and list, saved searches and alerts. Reads data/index.json. */
+(async function () {
+  const form = $("#filters"), F = form.elements;
+  const PAGE = 30;
+  let all = [], shown = [], limit = PAGE, map, layer, hasDrops = false, areaNames = [];
+  const state = { hop: "", city: "", area: "" };
+
+  // Price choices
+  const prices = [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 800, 900, 1000, 1250, 1500, 2000, 3000].map(k => k * 1000);
+  for (const n of ["min", "max"]) prices.forEach(p => F[n].add(new Option(moneyShort(p), p)));
+
+  let data;
+  try { data = await getJSON("/data/index.json"); } catch { data = null; }
+  if (!data || !fresh(data) || !data.count) {
+    $("#count").textContent = "Listings are being refreshed. Please check back in a few minutes.";
+    return;
+  }
+  all = data.homes; hasDrops = !!data.drops; remember(all);
+  areaNames = [...new Set(all.filter(h => h.c === "Edmonton" && h.n).map(h => h.n))];
+
+  // Area menu: towns, then Edmonton neighbourhoods with 3+ homes
+  const count = {}; all.forEach(h => { count["c:" + h.c] = (count["c:" + h.c] || 0) + 1; if (h.c === "Edmonton" && h.n) count["a:" + h.n] = (count["a:" + h.n] || 0) + 1; });
+  const towns = CITIES.filter(c => count["c:" + c]);
+  const gT = document.createElement("optgroup"); gT.label = "Cities and towns";
+  towns.forEach(c => gT.append(new Option(`${c} (${count["c:" + c]})`, "c:" + c)));
+  const gA = document.createElement("optgroup"); gA.label = "Edmonton neighbourhoods";
+  areaNames.filter(a => count["a:" + a] >= 3).sort().forEach(a => gA.append(new Option(`${a} (${count["a:" + a]})`, "a:" + a)));
+  F.place.append(gT, gA);
+
+  $("#hops").innerHTML = HOPS.filter(h => !h.needsDrops || hasDrops).map(h => `<li><button class="chip" type="button" data-hop="${h.key}" aria-pressed="false">${esc(h.name)}</button></li>`).join("");
+  if (!hasDrops) F.sort.querySelector("[value=drop]").remove();
+
+  /* Read filters from the address bar */
+  function fromURL() {
+    const q = new URLSearchParams(location.search);
+    form.reset();
+    ["min", "max", "beds", "kind", "sort", "baths", "size", "fee", "built", "days", "q"].forEach(k => { if (q.get(k) != null && F[k]) setVal(F[k], q.get(k)); });
+    $$("[name=fl]", form).forEach(c => c.checked = (q.get("fl") || "").includes(c.value));
+    state.city = q.get("city") || ""; state.area = q.get("area") || ""; state.hop = q.get("hop") || "";
+    if (q.get("say")) { $("#say").value = q.get("say"); applyWords(q.get("say"), false); }
+    syncPlace();
+    if (q.get("map") === "1") setMap(true);
+  }
+  function setVal(sel, v) {
+    if (sel.tagName === "SELECT" && ![...sel.options].some(o => o.value === v)) sel.add(new Option(/^\d+$/.test(v) && +v >= 1000 ? moneyShort(+v) : v, v));
+    sel.value = v;
+  }
+  function syncPlace() {
+    const v = state.area ? "a:" + state.area : state.city ? "c:" + state.city : "";
+    if (v && ![...F.place.options].some(o => o.value === v)) F.place.add(new Option(state.area || state.city, v));
+    F.place.value = v;
+  }
+  function toURL() {
+    const q = new URLSearchParams();
+    if (state.area) { q.set("area", state.area); q.set("city", "Edmonton"); } else if (state.city) q.set("city", state.city);
+    ["min", "max", "beds", "kind", "baths", "size", "fee", "built", "days", "q"].forEach(k => { if (F[k].value) q.set(k, F[k].value); });
+    if (F.sort.value !== "new") q.set("sort", F.sort.value);
+    const fl = $$("[name=fl]:checked", form).map(c => c.value).join(""); if (fl) q.set("fl", fl);
+    if (state.hop) q.set("hop", state.hop);
+    if ($("#split").classList.contains("map-on")) q.set("map", "1");
+    history.replaceState(null, "", "?" + q.toString());
+    return q;
+  }
+  const current = () => ({
+    city: state.city, area: state.area, min: +F.min.value || 0, max: +F.max.value || 0, beds: +F.beds.value || 0, kind: F.kind.value,
+    baths: +F.baths.value || 0, flags: $$("[name=fl]:checked", form).map(c => c.value), hop: state.hop
+  });
+
+  /* Plain words → filters, shown as chips that can be removed */
+  function applyWords(text, run = true) {
+    const w = parseWords(text, areaNames);
+    if (w.min) setVal(F.min, String(w.min));
+    if (w.max) setVal(F.max, String(w.max));
+    if (w.beds) F.beds.value = String(Math.min(w.beds, 5));
+    if (w.baths) setVal(F.baths, String(w.baths));
+    if (w.kind) F.kind.value = w.kind;
+    if (w.area) { state.area = w.area; state.city = "Edmonton"; } else if (w.city) { state.city = w.city; state.area = ""; }
+    w.flags.forEach(k => { const c = $(`[name=fl][value=${k}]`, form); if (c) c.checked = true; });
+    syncPlace();
+    if (run) update(true);
+  }
+  function chipsUnderstood() {
+    const bits = describeFilters(current());
+    $("#understood").innerHTML = bits.map(([k, label]) => `<button class="chip" type="button" data-clear="${esc(k)}" aria-label="Remove ${esc(label)}">${esc(label)} <span class="x" aria-hidden="true">×</span></button>`).join("");
+    $$("#hops [data-hop]").forEach(b => b.setAttribute("aria-pressed", b.dataset.hop === state.hop));
+  }
+  $("#understood").addEventListener("click", e => {
+    const b = e.target.closest("[data-clear]"); if (!b) return;
+    const k = b.dataset.clear;
+    if (k === "min,max") { F.min.value = ""; F.max.value = ""; }
+    else if (k.startsWith("flag:")) $(`[name=fl][value=${k.slice(5)}]`, form).checked = false;
+    else if (k === "area" || k === "city") { state.area = ""; state.city = ""; syncPlace(); }
+    else if (k === "hop") state.hop = "";
+    else F[k].value = "";
+    update(true);
+  });
+
+  /* Filter and sort */
+  function match(h, f) {
+    if (f.area && h.n !== f.area) return false;
+    if (!f.area && f.city && h.c !== f.city) return false;
+    if (f.min && h.p < f.min) return false;
+    if (f.max && h.p > f.max) return false;
+    if (f.beds && (h.b || 0) < f.beds) return false;
+    if (f.baths && (h.ba || 0) < f.baths) return false;
+    if (f.kind && h.k !== f.kind) return false;
+    if (F.size.value && (h.s || 0) < +F.size.value) return false;
+    if (F.fee.value !== "" && (h.f || 0) > +F.fee.value) return false;
+    if (F.built.value && (h.y || 0) < +F.built.value) return false;
+    if (F.days.value && age(h) > +F.days.value) return false;
+    if (f.flags.some(k => !(h.fl || "").includes(k))) return false;
+    if (f.hop) { const hop = HOPS.find(x => x.key === f.hop); if (hop && !hop.test(h)) return false; }
+    const kw = F.q.value.trim().toLowerCase();
+    if (kw && !`${h.a} ${h.n} ${h.c} ${h.t}`.toLowerCase().includes(kw)) return false;
+    return true;
+  }
+  const SORTS = {
+    new: (a, b) => (b.d || "").localeCompare(a.d || "") || b.p - a.p,
+    low: (a, b) => a.p - b.p, high: (a, b) => b.p - a.p, size: (a, b) => (b.s || 0) - (a.s || 0),
+    drop: (a, b) => ((b.w || b.p) - b.p) / b.p - ((a.w || a.p) - a.p) / a.p
+  };
+  let signalled = false;
+  function update(resetLimit) {
+    if (resetLimit) limit = PAGE;
+    const f = current();
+    shown = all.filter(h => match(h, f)).sort(SORTS[F.sort.value] || SORTS.new);
+    const q = toURL();
+    $("#count").textContent = `${shown.length.toLocaleString("en-CA")} ${shown.length === 1 ? "home" : "homes"}`;
+    $("#results").innerHTML = shown.length ? shown.slice(0, limit).map(card).join("")
+      : `<div class="empty"><p><b>No homes match all of that.</b></p><p>Try removing a filter above, or widen the price.</p></div>`;
+    $("#show-more").hidden = shown.length <= limit;
+    chipsUnderstood();
+    const sum = describeFilters(f).map(x => x[1]).join(", ") || "All homes in Greater Edmonton";
+    $("#alert-sum").textContent = "Search: " + sum;
+    $("#alert-search").value = `${sum} · https://househop.ca/search.html?${q}`;
+    if (map) drawMap();
+    if (!signalled && resetLimit) { signalled = true; adSignal("Search", "HouseHop search"); }
+  }
+
+  /* Map: every matching home as a dot (canvas, so thousands stay fast) */
+  function ensureMap() {
+    if (map || !window.L) return;
+    map = L.map("map", { preferCanvas: true, scrollWheelZoom: true }).setView([53.5461, -113.4938], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+    layer = L.layerGroup().addTo(map);
+  }
+  function drawMap() {
+    ensureMap(); if (!map) return;
+    layer.clearLayers();
+    const pts = shown.filter(h => h.la && h.ln);
+    const dot = getComputedStyle(document.documentElement).getPropertyValue("--slab").trim() || "#2B2C2D";
+    pts.forEach(h => {
+      L.circleMarker([h.la, h.ln], { radius: 6, weight: 2, color: "#fff", fillColor: h.w > h.p ? "#46604F" : dot, fillOpacity: 1 })
+        .bindPopup(() => `<div class="pop"><a href="/home.html?id=${encodeURIComponent(h.i)}">${h.ph ? `<img src="${esc(h.ph)}" alt="">` : ""}<b>${money(h.p)}</b></a><br>${esc(facts(h))}<br>${esc(h.a)}<br><small>Listed by ${esc(h.o)}</small><br>${badge(h.u)}</div>`)
+        .addTo(layer);
+    });
+    if (pts.length) map.fitBounds(L.latLngBounds(pts.map(h => [h.la, h.ln])).pad(0.05), { maxZoom: 15, animate: false });
+    setTimeout(() => map.invalidateSize(), 50);
+  }
+  function setMap(on) {
+    $("#split").classList.toggle("map-on", on);
+    $("#map-toggle").setAttribute("aria-pressed", on);
+    $("#map-toggle").textContent = on ? "List" : "Map";
+    if (on) drawMap();
+  }
+
+  /* Events */
+  form.addEventListener("change", e => {
+    if (e.target === F.place) { const v = F.place.value; state.city = v.startsWith("c:") ? v.slice(2) : v.startsWith("a:") ? "Edmonton" : ""; state.area = v.startsWith("a:") ? v.slice(2) : ""; }
+    update(true);
+  });
+  F.q.addEventListener("input", () => update(true));
+  form.addEventListener("submit", e => e.preventDefault());
+  $("#ask").addEventListener("submit", e => { e.preventDefault(); applyWords($("#say").value); });
+  $("#hops").addEventListener("click", e => { const b = e.target.closest("[data-hop]"); if (!b) return; state.hop = state.hop === b.dataset.hop ? "" : b.dataset.hop; update(true); });
+  const phone = matchMedia("(max-width: 900px)").matches;
+  const moreLabel = o => phone ? (o ? "Hide filters" : "Filters") : (o ? "Fewer filters" : "More filters");
+  $("#more").textContent = moreLabel(false);
+  $("#more").addEventListener("click", () => { const o = form.classList.toggle("open"); $("#more").setAttribute("aria-expanded", o); $("#more").textContent = moreLabel(o); });
+  $("#reset").addEventListener("click", () => { form.reset(); state.city = state.area = state.hop = ""; $("#say").value = ""; syncPlace(); update(true); });
+  $("#show-more").addEventListener("click", () => { limit += PAGE; update(false); });
+  $("#map-toggle").addEventListener("click", () => { setMap(!$("#split").classList.contains("map-on")); toURL(); });
+  $("#save-search").addEventListener("click", () => {
+    const list = store.get("hhSearches", []), qs = location.search.slice(1);
+    const label = describeFilters(current()).map(x => x[1]).join(", ") || "All homes";
+    if (!list.some(s => s.q === qs)) list.unshift({ q: qs, label, at: Date.now() });
+    store.set("hhSearches", list.slice(0, 20));
+    $("#save-search").textContent = "Saved ✓ (see My homes)";
+  });
+
+  fromURL();
+  if ([...form.querySelectorAll(".more-f select, .more-f input:not([type=checkbox])")].some(x => x.value) || $$("[name=fl]:checked", form).length) $("#more").click();
+  update(true);
+  if (matchMedia("(min-width: 961px)").matches) drawMap();
+})();

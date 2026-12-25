@@ -1,0 +1,66 @@
+<!-- Search homes for sale in Greater Edmonton · HouseHop | Search every home for sale in Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc and nearby, with a map, plain-words search and price-drop and new-listing filters. | search | leaflet -->
+<div class="wrap">
+  <div class="search-top">
+    <h1 class="sr">Search homes</h1>
+    <form class="ask" id="ask" role="search">
+      <label class="sr" for="say">Describe the home you want</label>
+      <input id="say" name="say" placeholder="Try: 3 bed with a garage under $450k in Leduc" autocomplete="off" enterkeyhint="search">
+      <button class="btn" type="submit">Hop</button>
+    </form>
+    <div class="understood" id="understood" aria-live="polite"></div>
+    <ul class="chips" id="hops" aria-label="Hop collections"></ul>
+    <form class="filters" id="filters">
+      <label>Area<select name="place" id="f-place"><option value="">All of Greater Edmonton</option></select></label>
+      <label>Min price<select name="min"><option value="">Any</option></select></label>
+      <label>Max price<select name="max"><option value="">Any</option></select></label>
+      <label>Beds<select name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select></label>
+      <label>Type<select name="kind"><option value="">Any</option><option value="house">House</option><option value="attached">Townhouse or duplex</option><option value="condo">Condo</option></select></label>
+      <label>Sort<select name="sort"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="size">Biggest first</option><option value="drop">Biggest price drop</option></select></label>
+      <div class="more-f">
+        <label>Baths<select name="baths"><option value="">Any</option><option value="1">1+</option><option value="1.5">1.5+</option><option value="2">2+</option><option value="2.5">2.5+</option><option value="3">3+</option></select></label>
+        <label>Min size (sq ft)<select name="size"><option value="">Any</option><option>600</option><option>800</option><option>1000</option><option>1200</option><option>1500</option><option>2000</option><option>2500</option></select></label>
+        <label>Max condo fee<select name="fee"><option value="">Any</option><option value="0">No fee</option><option>200</option><option>300</option><option>400</option><option>500</option></select></label>
+        <label>Built after<select name="built"><option value="">Any</option><option>1980</option><option>2000</option><option>2010</option><option>2015</option><option>2020</option></select></label>
+        <label>Listed within<select name="days"><option value="">Any time</option><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
+        <label>Street or keyword<input name="q" placeholder="e.g. 50 Street"></label>
+        <div class="checks">
+          <label><input type="checkbox" name="fl" value="g"> Garage</label><label><input type="checkbox" name="fl" value="s"> Suite</label>
+          <label><input type="checkbox" name="fl" value="w"> Walkout</label><label><input type="checkbox" name="fl" value="y"> Big yard</label>
+          <label><input type="checkbox" name="fl" value="f"> Fireplace</label><label><input type="checkbox" name="fl" value="n"> New build</label>
+        </div>
+        <p class="note" style="grid-column:1/-1;margin:0">Garage, suite, walkout, yard and fireplace come from the words in each listing. Always confirm with the listing.</p>
+      </div>
+    </form>
+  </div>
+  <div class="bar">
+    <p class="count" id="count" aria-live="polite">Loading homes…</p>
+    <div class="tools">
+      <button class="btn ghost small" type="button" id="more" aria-expanded="false">More filters</button>
+      <button class="btn ghost small" type="button" id="reset">Clear</button>
+      <button class="btn ghost small" type="button" id="save-search">Save this search</button>
+      <button class="btn ghost small" type="button" data-monthly aria-pressed="false">Monthly cost</button>
+      <button class="btn small map-toggle" type="button" id="map-toggle" aria-pressed="false">Map</button>
+    </div>
+  </div>
+  <div class="split" id="split">
+    <div>
+      <div class="cards" id="results"></div>
+      <div class="pager"><button class="btn ghost" type="button" id="show-more" hidden>Show more homes</button></div>
+      <p class="note">* Monthly cost is an estimate added by Brahm Josan, not part of the listing: minimum down payment, CMHC insurance where needed, 4.5% over 30 years, plus any condo fee. Not a quote.</p>
+      <div class="panel" id="alerts">
+        <h2 style="font-size:22px">Get new homes like these</h2>
+        <p class="note" id="alert-sum"></p>
+        <form class="form" data-send="Home alert" data-done="Done. New matches will come to your inbox.">
+          <input type="hidden" name="search" id="alert-search" data-label="Search">
+          <div class="row2"><div class="field"><label for="a-name">Name</label><input id="a-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+          <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
+          <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me market updates and tips from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+          <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit">Email me new matches</button>
+          <p class="status" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <div id="map" role="region" aria-label="Map of the homes"></div>
+  </div>
+</div>

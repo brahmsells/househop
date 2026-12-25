@@ -1,0 +1,232 @@
+// HouseHop: pulls every Greater Edmonton listing from the REALTOR.ca DDF® Web API
+// (househop.ca's own National Shared Pool feed) and writes, into the published copy only:
+//   data/index.json      every home, short form, for search and the map
+//   data/home/<id>.json  one file per home, with all photos and the full remarks
+//   data/summary.json    counts and newest homes for the home page
+//   area/<slug>/         one static page per neighbourhood or town (for Google)
+//   sitemap.xml
+// Runs every hour on GitHub Actions. Node 20+, no packages.
+//
+// Credentials come only from the repository secrets DDF_USERNAME and DDF_PASSWORD.
+// They are never written to a file or printed. Listings are never saved in git.
+// CREA DDF® display rules supported here: every listing keeps its listing brokerage
+// and REALTOR.ca link, listings that may not be shown online are left out, data is
+// refreshed at least every 24 hours, and remarks are never shortened or changed.
+
+import { writeFile, readFile, mkdir } from "node:fs/promises";
+import path from "node:path";
+
+const TOKEN_URL = "https://identity.crea.ca/connect/token";
+const API = "https://ddfapi.realtor.ca/odata/v1";
+const CITIES = [
+  "Edmonton", "St. Albert", "Sherwood Park", "Strathcona County", "Spruce Grove",
+  "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"
+];
+const MAX_READ = 12000, MAX_AREAS = 90, MIN_AREA = 5;
+const SITE_URL = "https://househop.ca";
+
+const ROOT = process.env.SITE_OUT || new URL("../_site/", import.meta.url).pathname;
+const DATA = path.join(ROOT, "data");
+
+const { DDF_USERNAME: id, DDF_PASSWORD: secret } = process.env;
+async function write(file, text) { await mkdir(path.dirname(file), { recursive: true }); await writeFile(file, text); }
+if (!id || !secret) {
+  // Emergency stop: with either secret deleted, publish the site with no listings at all.
+  const stamp = new Date().toISOString();
+  await write(path.join(DATA, "index.json"), JSON.stringify({ updated: stamp, count: 0, homes: [] }));
+  await write(path.join(DATA, "summary.json"), JSON.stringify({ updated: stamp, count: 0, newWeek: 0, drops: 0, newest: [], areas: [] }));
+  console.log("DDF secrets missing: publishing without listings.");
+  process.exit(0);
+}
+function fail(msg) { console.error("::error::" + msg); process.exit(1); }
+
+async function token() {
+  const body = new URLSearchParams({ client_id: id, client_secret: secret, grant_type: "client_credentials", scope: "DDFApi_Read" });
+  const r = await fetch(TOKEN_URL, { method: "POST", body, headers: { "Content-Type": "application/x-www-form-urlencoded" } });
+  if (!r.ok) fail(`CREA sign-in was refused (HTTP ${r.status}). Check the feed is active and the secrets are correct.`);
+  return (await r.json()).access_token;
+}
+async function get(url, bearer) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    const r = await fetch(url, { headers: { Authorization: `Bearer ${bearer}`, Accept: "application/json" } });
+    if (r.ok) return r.json();
+    if (r.status === 429 || r.status >= 500) { await new Promise(res => setTimeout(res, 2000 * attempt)); continue; }
+    throw new Error(`HTTP ${r.status} for ${url.replace(API, "")}: ${(await r.text()).slice(0, 300)}`);
+  }
+  throw new Error(`Gave up on ${url.replace(API, "")}`);
+}
+
+const q = s => `'${s.replace(/'/g, "''")}'`;
+const cityFilter = CITIES.map(c => `City eq ${q(c)}`).join(" or ");
+const FIELDS = [
+  "ListingKey", "ListingId", "ListPrice", "UnparsedAddress", "UnitNumber", "StreetNumber", "StreetName", "StreetSuffix",
+  "City", "StateOrProvince", "PostalCode", "SubdivisionName", "CityRegion", "BedroomsTotal", "BathroomsTotalInteger",
+  "BathroomsPartial", "LivingArea", "LivingAreaUnits", "PropertySubType", "StandardStatus", "YearBuilt", "PublicRemarks",
+  "ListOfficeKey", "ListingURL", "Latitude", "Longitude", "OriginalEntryTimestamp", "ModificationTimestamp",
+  "InternetEntireListingDisplayYN", "AssociationFee", "AssociationFeeFrequency", "Media"
+];
+
+async function readAll(bearer, fields) {
+  const start = `${API}/Property?$filter=${encodeURIComponent(`StateOrProvince eq 'Alberta' and (${cityFilter})`)}` +
+    `&$orderby=${encodeURIComponent("OriginalEntryTimestamp desc")}&$top=100`;
+  let url = fields ? `${start}&$select=${fields.join(",")}` : start, rows = [];
+  while (url && rows.length < MAX_READ) {
+    const page = await get(url, bearer);
+    rows = rows.concat(page.value || []);
+    url = page["@odata.nextLink"] || null;
+  }
+  return rows;
+}
+async function readProperties(bearer) {
+  // Price drops need the original asking price. Ask for it only if this feed has it.
+  let fields = FIELDS;
+  try { await get(`${API}/Property?$top=1&$select=ListingKey,OriginalListPrice`, bearer); fields = [...FIELDS, "OriginalListPrice"]; }
+  catch { console.log("This feed has no OriginalListPrice: the Price drops collection stays hidden."); }
+  try { return await readAll(bearer, fields); }
+  catch (e) { console.log("Retrying without $select:", e.message); return readAll(bearer, null); }
+}
+async function officeNames(keys, bearer) {
+  const names = {}, list = [...new Set(keys.filter(Boolean))];
+  let i = 0;
+  async function worker() {
+    while (i < list.length) {
+      const key = list[i++];
+      try { names[key] = (await get(`${API}/Office/${encodeURIComponent(key)}?$select=OfficeName`, bearer)).OfficeName || ""; }
+      catch { names[key] = ""; }
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker));
+  return names;
+}
+
+const address = p => p.UnparsedAddress ? p.UnparsedAddress.replace(/\s+/g, " ").trim()
+  : [p.UnitNumber ? `#${p.UnitNumber}` : "", [p.StreetNumber, p.StreetName, p.StreetSuffix].filter(Boolean).join(" ")].filter(Boolean).join(" ");
+function photos(p, max) {
+  const m = (p.Media || []).filter(x => x && x.MediaURL && (!x.MediaCategory || /photo/i.test(x.MediaCategory)));
+  m.sort((a, b) => (b.PreferredPhotoYN === true) - (a.PreferredPhotoYN === true) || (a.Order ?? 999) - (b.Order ?? 999));
+  return m.slice(0, max).map(x => x.MediaURL);
+}
+function cleanUrl(u) {
+  if (!u) return "";
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u.replace(/^\/+/, "");
+  try { const x = new URL(u); [...x.searchParams.keys()].filter(k => k.startsWith("utm_")).forEach(k => x.searchParams.delete(k)); return x.toString(); }
+  catch { return ""; }
+}
+const sqft = p => !p.LivingArea ? 0 : Math.round(/met|m2|m²/i.test(p.LivingAreaUnits || "") ? p.LivingArea * 10.7639 : p.LivingArea);
+const kind = p => {
+  const text = `${p.UnparsedAddress || ""} ${p.PropertySubType || ""} ${p.PublicRemarks || ""}`;
+  if (p.UnitNumber || /^#/.test(p.UnparsedAddress || "") || /\b(apartment|condo(minium)? unit)\b/i.test(text)) return "condo";
+  if (/\b(town ?house|town ?home|row ?house|half[- ]duplex|duplex|attached home|villa)\b/i.test(text)) return "attached";
+  return "house";
+};
+const feeMonthly = p => {
+  const f = +p.AssociationFee || 0; if (!f) return 0;
+  const s = (p.AssociationFeeFrequency || "monthly").toLowerCase();
+  return Math.round(s.startsWith("ann") || s.startsWith("year") ? f / 12 : s.startsWith("quart") ? f / 3 : f);
+};
+// Features found in the listing's own words. Shown as filters, never as claims.
+const thisYear = new Date().getFullYear();
+const RX = {
+  g: [/\b(attached|detached|double|single|oversized|heated|tandem|triple)[- ](car )?garage\b|\bgarage\b/i, /\bno garage\b|\bgarage (pad|potential)\b|\broom for a garage\b/i],
+  s: [/\b(legal|secondary|basement|garden|in-law|nanny|mortgage helper) suite\b|\bseparate (side |rear )?entrance\b|\btwo kitchens\b|\bsecond kitchen\b/i],
+  w: [/\bwalk[- ]?out\b/i],
+  y: [/\b(huge|large|big|oversized|massive|pie[- ]shaped|deep|private|fenced) (back ?yard|yard|lot)\b|\bpie lot\b/i],
+  f: [/\bfireplace\b/i],
+  n: [/\b(new construction|newly built|brand[- ]new (home|build|house|townhouse|condo|duplex)|new build|never (been )?lived in|builder'?s? warranty|new home warranty|to be built|under construction|pre-?construction)\b/i]
+};
+const flags = p => {
+  const t = p.PublicRemarks || "";
+  let f = Object.entries(RX).filter(([, [yes, no]]) => yes.test(t) && !(no && no.test(t))).map(([k]) => k).join("");
+  if (!f.includes("n") && p.YearBuilt && p.YearBuilt >= thisYear - 1) f += "n";
+  return f;
+};
+const clean = s => (s || "").trim();
+const areaOf = p => [p.SubdivisionName, p.CityRegion].map(clean).find(a => a && !/^(none|n\/a|unknown|other)$/i.test(a))?.replace(/\s*\((edmonton|st\.? albert|sherwood park|leduc)\)\s*$/i, "") || "";
+const slug = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/* ---------- read ---------- */
+const bearer = await token();
+const rows = await readProperties(bearer);
+console.log(`Read ${rows.length} records from DDF.`);
+const eligible = rows
+  .filter(p => p.InternetEntireListingDisplayYN !== false)
+  .filter(p => !p.StandardStatus || /active/i.test(p.StandardStatus))
+  .filter(p => p.ListPrice > 0 && p.ListingURL);
+const offices = await officeNames(eligible.map(p => p.ListOfficeKey), bearer);
+
+const full = eligible.map(p => ({
+  id: String(p.ListingKey), mls: p.ListingId || "", url: cleanUrl(p.ListingURL),
+  price: p.ListPrice, was: p.OriginalListPrice > p.ListPrice ? p.OriginalListPrice : null,
+  address: address(p), city: clean(p.City), area: areaOf(p), postal: clean(p.PostalCode).slice(0, 3),
+  beds: p.BedroomsTotal ?? null,
+  baths: (p.BathroomsTotalInteger ?? 0) + (p.BathroomsPartial ? p.BathroomsPartial * 0.5 : 0) || null,
+  size: sqft(p) || null, type: p.PropertySubType || "", kind: kind(p), year: p.YearBuilt || null,
+  fee: feeMonthly(p) || null, flags: flags(p), photos: photos(p, 40), office: offices[p.ListOfficeKey] || "",
+  remarks: p.PublicRemarks || "", lat: p.Latitude ?? null, lng: p.Longitude ?? null,
+  listed: (p.OriginalEntryTimestamp || "").slice(0, 10), modified: p.ModificationTimestamp || ""
+})).filter(l => l.office && l.url && /^[\w-]+$/.test(l.id));   // never show a listing without its brokerage
+if (!full.length) fail("No listings came back. Nothing was published, so the last good version stays up.");
+
+/* Areas: Edmonton by neighbourhood, every other community as a whole */
+const placeOf = l => l.city === "Edmonton" && l.area ? `${l.area}, Edmonton` : l.city;
+const short = l => ({
+  i: l.id, u: l.url, p: l.price, w: l.was, a: l.address, c: l.city, n: l.area, pl: placeOf(l), b: l.beds, ba: l.baths, s: l.size,
+  k: l.kind, t: l.type, y: l.year, f: l.fee, fl: l.flags, ph: l.photos[0] || "", np: l.photos.length, o: l.office,
+  la: l.lat != null ? +(+l.lat).toFixed(5) : null, ln: l.lng != null ? +(+l.lng).toFixed(5) : null, d: l.listed
+});
+const homes = full.map(short);
+
+const median = v => { if (!v.length) return null; const s = [...v].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const now = Date.now(), DAY = 864e5;
+const daysOn = h => h.d ? Math.max(0, Math.round((now - Date.parse(h.d)) / DAY)) : null;
+const groups = {};
+homes.forEach(h => (groups[h.pl] ||= []).push(h));
+const areas = Object.entries(groups).filter(([, v]) => v.length >= MIN_AREA)
+  .sort((a, b) => b[1].length - a[1].length).slice(0, MAX_AREAS)
+  .map(([name, v]) => {
+    const kinds = { house: 0, attached: 0, condo: 0 }; v.forEach(h => kinds[h.k]++);
+    return {
+      name, slug: slug(name), city: v[0].c, count: v.length, median: median(v.map(h => h.p)),
+      beds: median(v.map(h => h.b).filter(Boolean)), dom: median(v.map(daysOn).filter(x => x != null)),
+      newWeek: v.filter(h => daysOn(h) != null && daysOn(h) <= 7).length, kinds,
+      homes: [...v].sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 24)
+    };
+  });
+
+/* ---------- write ---------- */
+const stamp = new Date().toISOString();
+await write(path.join(DATA, "index.json"), JSON.stringify({ updated: stamp, count: homes.length, drops: homes.some(h => h.w), homes }));
+await mkdir(path.join(DATA, "home"), { recursive: true });
+for (const l of full) await writeFile(path.join(DATA, "home", `${l.id}.json`), JSON.stringify({ ...l, place: placeOf(l), updated: stamp }));
+const newest = [...homes].filter(h => h.ph).sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 12);
+await write(path.join(DATA, "summary.json"), JSON.stringify({
+  updated: stamp, count: homes.length, median: median(homes.map(h => h.p)),
+  newWeek: homes.filter(h => daysOn(h) != null && daysOn(h) <= 7).length,
+  drops: homes.filter(h => h.w).length, hasDrops: homes.some(h => h.w), newest,
+  areas: areas.map(({ homes, ...a }) => a)
+}));
+
+// Static area pages, built from templates/area.html
+const tpl = await readFile(new URL("../templates/area.html", import.meta.url), "utf8");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => n == null ? "" : "$" + Math.round(n).toLocaleString("en-CA");
+const KIND = { house: "houses", attached: "townhouses and duplexes", condo: "condos" };
+for (const a of areas) {
+  const mix = Object.entries(a.kinds).filter(([, n]) => n).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${n} ${KIND[k]}`).join(", ");
+  const title = `${a.name} homes for sale: ${a.count} listings | HouseHop`;
+  const desc = `${a.count} homes for sale in ${a.name}, updated every hour. Median asking price ${money(a.median)}. See photos, prices and maps.`;
+  const blurb = `Right now ${a.name} has ${a.count} homes for sale: ${mix}. The median asking price is ${money(a.median)}` +
+    (a.beds ? `, and a typical home here has ${Math.round(a.beds)} bedrooms` : "") + `. ${a.newWeek ? `${a.newWeek} came on the market in the last 7 days.` : "None came on the market in the last 7 days."}`;
+  const filter = a.city === "Edmonton" && a.name.includes(",") ? `area=${encodeURIComponent(a.name.split(",")[0])}&city=Edmonton` : `city=${encodeURIComponent(a.city)}`;
+  const html = tpl
+    .replaceAll("{{title}}", esc(title)).replaceAll("{{desc}}", esc(desc)).replaceAll("{{name}}", esc(a.name))
+    .replaceAll("{{slug}}", a.slug).replaceAll("{{count}}", a.count).replaceAll("{{median}}", esc(money(a.median)))
+    .replaceAll("{{dom}}", a.dom != null ? Math.round(a.dom) : "–").replaceAll("{{newweek}}", a.newWeek)
+    .replaceAll("{{blurb}}", esc(blurb)).replaceAll("{{search}}", `../../search.html?${filter}`)
+    .replaceAll("{{homes}}", JSON.stringify(a.homes).replace(/</g, "\\u003c")).replaceAll("{{updated}}", stamp);
+  await write(path.join(ROOT, "area", a.slug, "index.html"), html);
+}
+const pages = ["", "search.html", "report.html", "calculator.html", "value.html", "about.html", "legal.html", ...areas.map(a => `area/${a.slug}/`)];
+await write(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  pages.map(p => `  <url><loc>${SITE_URL}/${p}</loc><lastmod>${stamp.slice(0, 10)}</lastmod></url>`).join("\n") + "\n</urlset>\n");
+console.log(`Wrote ${homes.length} homes and ${areas.length} area pages.`);

@@ -1,0 +1,71 @@
+<!-- Home for sale · HouseHop | Photos, price, details and map for a home for sale in Greater Edmonton, updated every hour. | home | leaflet gate -->
+<div class="wrap" id="detail-root">
+  <p style="padding-top:18px;margin:0"><a href="/search.html" id="back">← Back to the search</a></p>
+  <div id="loading" class="empty" style="margin-top:20px">Loading this home…</div>
+  <article id="home" hidden>
+    <div class="gallery" id="gallery"></div>
+    <div class="detail">
+      <div>
+        <p class="price num" id="h-price"></p>
+        <h1 id="h-addr" style="font-size:clamp(22px,3vw,30px);font-weight:700;margin:4px 0 0"></h1>
+        <p id="h-place" style="color:var(--soft);margin:2px 0 0"></p>
+        <div class="factrow" id="h-facts"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn small" type="button" id="h-save" data-save>♡ Save</button>
+          <a class="btn ghost small" href="#book">Book a showing</a>
+          <button class="btn ghost small" type="button" id="h-compare">Add to compare</button>
+          <button class="btn ghost small" type="button" id="h-share">Share</button>
+        </div>
+        <div class="listed-by"><span id="h-office"></span><span id="h-badge"></span></div>
+        <h2 style="font-size:22px">About this home</h2>
+        <p class="remarks" id="h-remarks"></p>
+        <dl class="facts-table" id="h-table"></dl>
+        <div class="panel" id="h-monthly">
+          <h2 style="font-size:20px;margin-bottom:6px">Estimated monthly cost</h2>
+          <p class="note" style="margin:0 0 10px">Added by Brahm Josan, not part of the listing. Turn it on to see it.</p>
+          <button class="btn ghost small" type="button" data-monthly aria-pressed="false">Show monthly cost</button>
+          <div class="monthly-box" id="h-cost"></div>
+        </div>
+        <h2 style="font-size:22px;margin-top:28px">Where it is</h2>
+        <div id="minimap" role="region" aria-label="Map of this home"></div>
+        <p class="note">Map position comes from the listing. © OpenStreetMap contributors.</p>
+        <h2 style="font-size:22px;margin-top:28px">Similar homes nearby</h2>
+        <div class="cards" id="similar"></div>
+      </div>
+      <aside class="side">
+        <div class="panel" id="book">
+          <h2 style="font-size:22px">Book a showing</h2>
+          <p class="note">Pick the days and times that work. Brahm Josan, real estate associate with LPT Realty, will confirm a time with you. Brahm is not the listing brokerage unless stated.</p>
+          <form class="form" data-send="Showing request" data-done="Got it. Brahm will text or email you to confirm a time.">
+            <input type="hidden" name="home" data-label="Home" id="b-home">
+            <fieldset><legend>Days</legend><div class="days" id="b-days"></div></fieldset>
+            <fieldset><legend>Times</legend><div class="times">
+              <label><input type="checkbox" name="times" value="Morning" data-label="Times">Morning</label>
+              <label><input type="checkbox" name="times" value="Afternoon">Afternoon</label>
+              <label><input type="checkbox" name="times" value="Evening">Evening</label>
+            </div></fieldset>
+            <div class="field"><label for="b-name">Name</label><input id="b-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+            <div class="row2">
+              <div class="field"><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel" data-oneof data-need="Add a phone number or an email address."></div>
+              <div class="field"><label for="b-email">Email</label><input id="b-email" name="email" type="email" data-label="Email" autocomplete="email" data-oneof></div>
+            </div>
+            <div class="field"><label for="b-msg">Questions (optional)</label><textarea id="b-msg" name="message" data-label="Message" placeholder="Anything you'd like to know about this home?"></textarea></div>
+            <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me new homes and market updates. Optional. Unsubscribe anytime by replying "stop".</label>
+            <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn" type="submit">Request a showing</button>
+            <p class="status" role="status"></p>
+          </form>
+        </div>
+        <div class="panel">
+          <h2 style="font-size:18px">Ask about this home</h2>
+          <p class="note">Call or text <a href="tel:+15879870803">587-987-0803</a>, or <a href="sms:+15879870803" id="h-sms">send a text about this home</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </article>
+</div>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photos">
+  <div class="vbar"><span id="v-count"></span><button type="button" id="v-close">Close</button></div>
+  <img id="v-img" alt="">
+  <div class="vnav"><button type="button" id="v-prev" aria-label="Previous photo">←</button><button type="button" id="v-next" aria-label="Next photo">→</button></div>
+</div>

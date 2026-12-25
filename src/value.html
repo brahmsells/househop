@@ -1,0 +1,30 @@
+<!-- What's my home worth? Free home value estimate in Edmonton · HouseHop | Ask for a free, personal home value estimate from Brahm Josan, real estate associate with LPT Realty, based on today's listings and recent sales near you. |  -->
+<div class="wrap page">
+  <div class="detail">
+    <div>
+      <p class="kicker">Home value</p>
+      <h1 style="font-size:clamp(30px,5vw,50px)">What's my home worth?</h1>
+      <p class="lead">Get a free, personal estimate from a local real estate associate, not a computer guess. You'll get a price range, the homes it's based on, and what would raise the value.</p>
+      <ul class="prose"><li>Based on today's listings near you and recent sales.</li><li>Usually within one business day.</li><li>No cost and no obligation.</li></ul>
+      <p class="note">Already listed with a brokerage? This isn't meant to solicit sellers under contract; please talk to your own agent.</p>
+    </div>
+    <form class="panel form" data-send="Home value request" data-done="Thanks. Brahm will send your estimate, usually within one business day.">
+      <div class="field"><label for="v-addr">Home address</label><input id="v-addr" name="address" data-label="Address" autocomplete="street-address" required data-need="Please add the address."></div>
+      <div class="row2">
+        <div class="field"><label for="v-type">Type</label><select id="v-type" name="type" data-label="Type"><option>House</option><option>Townhouse or duplex</option><option>Condo</option><option>Acreage</option></select></div>
+        <div class="field"><label for="v-when">Thinking of selling</label><select id="v-when" name="timing" data-label="Timing"><option>Just curious</option><option>In the next 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option></select></div>
+      </div>
+      <div class="field"><label for="v-name">Name</label><input id="v-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+      <div class="row2">
+        <div class="field"><label for="v-email">Email</label><input id="v-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div>
+        <div class="field"><label for="v-phone">Phone (optional)</label><input id="v-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="v-notes">Updates or notes (optional)</label><textarea id="v-notes" name="notes" data-label="Notes" placeholder="New roof, finished basement, garage…"></textarea></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Get my free estimate</button>
+      <p class="status" role="status"></p>
+      <p class="note">Sent to Brahm Josan, real estate associate with LPT Realty. <a href="/legal.html#privacy">Privacy policy</a>.</p>
+    </form>
+  </div>
+</div>

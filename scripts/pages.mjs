@@ -1,0 +1,97 @@
+// Builds the site's pages from src/*.html, so the header, footer, brokerage line and
+// legal notices are the same on every page. Run: node scripts/pages.mjs
+// Each src file starts with one line: <!-- title | description | script1,script2 | options -->
+import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
+const root = new URL("../", import.meta.url).pathname;
+const V = "202612242130";
+const esc = s => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+const header = `<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="HouseHop home"><span>House<b>Hop</b></span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="/search.html">Search</a><a href="/#areas">Areas</a><a href="/report.html">Hop Report</a>
+    <a href="/calculator.html">Calculator</a><a href="/value.html">Home value</a><a class="me" href="/me.html">My homes</a>
+  </nav>
+</div></header>`;
+
+const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
+  <div class="panel"><div class="slabline"></div>
+    <h2 id="gate-t">Keep hopping: it's free</h2>
+    <p>Create your free HouseHop account to keep viewing homes, save favourites and get new listings first.</p>
+    <form class="form" data-send="Free account" data-done="You're in. Enjoy the hunt.">
+      <div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+      <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div>
+      <div class="field"><label for="g-phone">Phone (optional)</label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Create my free account</button>
+      <p class="status" role="status"></p>
+      <p class="note">HouseHop is run by Brahm Josan, real estate associate with ${"{{brokerage}}"}. See the <a href="/legal.html#privacy">privacy policy</a>.</p>
+      <button class="btn ghost small" type="button" data-gate-back>Back to the search</button>
+    </form>
+  </div>
+</div>`;
+
+const footer = `<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div>
+      <p class="op">HouseHop is operated by Brahm Josan, real estate associate with {{brokerage}}.</p>
+      <p><a href="tel:+15879870803">587-987-0803</a> · <a href="mailto:brahmsells@gmail.com">brahmsells@gmail.com</a> · <a href="https://brahmsells.com">brahmsells.com</a></p>
+    </div>
+    <div class="brokerage"><img src="/assets/lpt-realty-logo.png" alt="LPT Realty" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'LPT Realty'}))"></div>
+  </div>
+  <ul>
+    <li><a href="/search.html">Search homes</a></li><li><a href="/#areas">Areas</a></li><li><a href="/report.html">Hop Report</a></li>
+    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/about.html">Who runs HouseHop</a></li>
+    <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
+  </ul>
+  <p class="fine" style="margin-top:18px">Listing data comes from REALTOR.ca through CREA's Data Distribution Facility (DDF®). It is deemed reliable but is not guaranteed and should be confirmed independently. Each listing shows the brokerage that listed it. Brahm Josan and {{brokerage}} are not the listing brokerage unless stated. Not intended to solicit buyers or sellers currently under contract with a brokerage.</p>
+  <p class="fine">The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by The Canadian Real Estate Association (CREA) and identify the quality of services provided by real estate professionals who are members of CREA. The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by CREA and identify real estate professionals who are members of CREA.</p>
+  <p class="fine">© 2026 Josan Realty Group Ltd. All rights reserved. HouseHop™ is a trademark of Josan Realty Group Ltd. Josan Realty Group Ltd. is not a brokerage. <a href="/legal.html">Terms of use</a></p>
+</div></footer>`;
+
+function page(meta, body, path) {
+  const [title, desc, scripts = "", opts = ""] = meta.split("|").map(s => s.trim());
+  const canon = path === "index.html" ? "" : path === "area" ? "area/{{slug}}/" : path;
+  const js = ["core", ...scripts.split(",").map(s => s.trim()).filter(Boolean)];
+  const leaflet = /leaflet/.test(opts);
+  return `<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${title}</title>
+<meta name="description" content="${esc(desc)}">
+${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="https://househop.ca/${canon}">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
+<meta property="og:url" content="https://househop.ca/${canon}"><meta property="og:image" content="https://househop.ca/assets/og.png">
+<meta name="theme-color" content="#2B2C2D">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/css/hop.css?v=${V}">
+${leaflet ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n' : ""}</head>
+<body>
+${header}
+<main id="main">
+${body.trim()}
+</main>
+${/gate/.test(opts) ? gate + "\n" : ""}${footer}
+${leaflet ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\n' : ""}${js.map(s => `<script src="/js/${s}.js?v=${V}"></script>`).join("\n")}
+<script data-goatcounter="https://househop.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
+`.replaceAll("{{brokerage}}", "LPT Realty");
+}
+
+const files = (await readdir(root + "src")).filter(f => f.endsWith(".html"));
+await mkdir(root + "templates", { recursive: true });
+for (const f of files) {
+  const src = await readFile(root + "src/" + f, "utf8");
+  const m = src.match(/^<!--([\s\S]*?)-->\n/);
+  const out = page(m[1], src.slice(m[0].length), f === "area.html" ? "area" : f);
+  await writeFile(f === "area.html" ? root + "templates/area.html" : root + f, out);
+}
+console.log("Built", files.length, "pages");

@@ -1,0 +1,30 @@
+<!-- Mortgage calculator for Edmonton home buyers · HouseHop | Work out a monthly mortgage payment with Canadian rules: minimum down payment, CMHC insurance and semi-annual compounding. Then see homes in your budget. | calc -->
+<div class="wrap page">
+  <p class="kicker">Mortgage calculator</p>
+  <h1 style="font-size:clamp(30px,5vw,50px)">What would I pay a month?</h1>
+  <p class="lead">Canadian rules built in: minimum down payment, CMHC insurance under 20% down, and semi-annual compounding.</p>
+  <div class="detail" style="margin-top:24px">
+    <form class="panel form" id="calc" onsubmit="return false">
+      <div class="row2">
+        <div class="field"><label for="c-price">Home price</label><input id="c-price" inputmode="numeric" value="450,000"></div>
+        <div class="field"><label for="c-down">Down payment</label><input id="c-down" inputmode="numeric" placeholder="Minimum"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-rate">Interest rate (%)</label><input id="c-rate" inputmode="decimal" value="4.5"></div>
+        <div class="field"><label for="c-years">Amortization</label><select id="c-years"><option value="25">25 years</option><option value="30" selected>30 years (first-time buyers and new builds)</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="c-fee">Condo fee / month</label><input id="c-fee" inputmode="numeric" value="0"></div>
+        <div class="field"><label for="c-tax">Property tax / year</label><input id="c-tax" inputmode="numeric" placeholder="Estimate"></div>
+      </div>
+      <p class="note" id="c-down-note"></p>
+    </form>
+    <aside class="side"><div class="panel">
+      <p class="kicker">Estimated monthly total</p>
+      <p class="price num" id="c-total" style="font-size:46px;font-weight:800;margin:0"></p>
+      <dl class="facts-table" id="c-break"></dl>
+      <a class="btn" id="c-homes" href="/search.html">See homes in this budget</a>
+      <p class="note" style="margin-top:12px">An estimate, not a quote or mortgage advice. Rates change daily; ask a mortgage professional for your real numbers.</p>
+    </div></aside>
+  </div>
+</div>

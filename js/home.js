@@ -1,0 +1,82 @@
+/* One home: data/home/<id>.json. Full remarks, all photos, brokerage and REALTOR.ca link,
+   showing picker, monthly cost (added info, off until turned on), similar homes. */
+(async function () {
+  const id = new URLSearchParams(location.search).get("id") || "";
+  const fail = msg => { $("#loading").innerHTML = msg; };
+  if (!/^[\w-]+$/.test(id)) return fail(`That home wasn't found. <a href="/search.html">Search all homes</a>.`);
+  let l;
+  try { l = await getJSON(`/data/home/${encodeURIComponent(id)}.json`); } catch { l = null; }
+  if (!l || !fresh(l)) return fail(`This home is no longer on the market, or listings are being refreshed. <a href="/search.html">Search all homes</a>.`);
+  const h = { i: l.id, u: l.url, p: l.price, w: l.was, a: l.address, c: l.city, n: l.area, pl: l.place, b: l.beds, ba: l.baths, s: l.size, k: l.kind, t: l.type, y: l.year, f: l.fee, fl: l.flags, ph: l.photos[0] || "", o: l.office, la: l.lat, ln: l.lng, d: l.listed };
+  remember([h]);
+
+  const show = () => {
+    viewed(h); logView(l.id);
+    $("#loading").hidden = true; $("#home").hidden = false;
+  };
+  document.title = `${l.address}, ${l.place}: ${money(l.price)} · HouseHop`;
+  $('meta[name=description]').content = `${money(l.price)} · ${facts(h)} · ${l.address}, ${l.place}. Listed by ${l.office}.`;
+
+  // Photos
+  const P = l.photos;
+  $("#gallery").innerHTML = P.length ? P.slice(0, 3).map((src, i) => `<img src="${esc(src)}" alt="Photo ${i + 1} of ${esc(l.address)}" data-i="${i}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join("") +
+    (P.length > 1 ? `<div class="all"><button class="btn small" type="button" data-i="0">See all ${P.length} photos</button></div>` : "") : `<div class="empty">No photos yet.</div>`;
+  if (P.length === 2) $("#gallery").style.gridTemplateRows = "1fr";
+  let vi = 0;
+  const view = i => { vi = (i + P.length) % P.length; $("#v-img").src = P[vi]; $("#v-img").alt = `Photo ${vi + 1} of ${l.address}`; $("#v-count").textContent = `${vi + 1} / ${P.length}`; };
+  $("#gallery").addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (!t) return; view(+t.dataset.i); $("#viewer").hidden = false; $("#v-close").focus(); });
+  $("#v-close").onclick = () => { $("#viewer").hidden = true; };
+  $("#v-prev").onclick = () => view(vi - 1); $("#v-next").onclick = () => view(vi + 1);
+  document.addEventListener("keydown", e => { if ($("#viewer").hidden) return; if (e.key === "Escape") $("#viewer").hidden = true; if (e.key === "ArrowLeft") view(vi - 1); if (e.key === "ArrowRight") view(vi + 1); });
+
+  // Facts
+  $("#h-price").innerHTML = money(l.price) + (l.was ? ` <span style="font-size:18px;color:var(--soft);text-decoration:line-through">${money(l.was)}</span>` : "");
+  $("#h-addr").textContent = l.address;
+  $("#h-place").textContent = l.place + (l.postal ? ` · ${l.postal}` : "");
+  $("#h-facts").innerHTML = [l.beds != null && `${l.beds} <span>beds</span>`, l.baths && `${l.baths} <span>baths</span>`, l.size && `${l.size.toLocaleString("en-CA")} <span>sq ft</span>`, KIND[l.kind] && `<span>${KIND[l.kind]}</span>`].filter(Boolean).join("");
+  $("#h-office").textContent = `Listed by ${l.office}`;
+  $("#h-badge").innerHTML = badge(l.url);
+  $("#h-remarks").textContent = l.remarks || "The listing has no description.";
+  const rows = [["Type", l.type], ["Built", l.year], ["Condo fee", l.fee ? money(l.fee) + "/mo" : ""], ["Listed", l.listed ? new Date(l.listed + "T12:00").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" }) : ""],
+    ["Days on HouseHop", l.listed ? age(h) : ""], ["MLS® number", l.mls], ["Mentioned in the listing", [...(l.flags || "")].map(k => FLAG[k]).filter(Boolean).join(", ")]];
+  $("#h-table").innerHTML = rows.filter(r => r[1] !== "" && r[1] != null).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const down = minimumDown(l.price), pay = payment(l.price);
+  $("#h-cost").innerHTML = `<dl class="facts-table" style="margin-bottom:0"><div><dt>Mortgage (est.)</dt><dd>${money(pay)}/mo</dd></div><div><dt>Minimum down</dt><dd>${money(down)}</dd></div>${l.fee ? `<div><dt>Condo fee</dt><dd>${money(l.fee)}/mo</dd></div>` : ""}<div><dt>Total (est.)</dt><dd>${money(pay + (l.fee || 0))}/mo</dd></div></dl>
+    <p class="note" style="margin-top:8px">Minimum down payment, CMHC insurance where needed, 4.5% over 30 years. Property tax and utilities not included. Not a quote. <a href="/calculator.html?price=${l.price}">Change the numbers</a></p>`;
+  const css = document.createElement("style"); css.textContent = ".monthly-box{display:none}.show-monthly .monthly-box{display:block}"; document.head.append(css);
+
+  // Save, compare, share, showing form
+  const sv = $("#h-save"); sv.dataset.save = h.i;
+  const on = savedIds().includes(h.i); sv.setAttribute("aria-pressed", on); sv.textContent = on ? "♥ Saved" : "♡ Save";
+  $("#h-compare").onclick = () => {
+    const c = store.get("hhCompare", []).filter(x => x !== h.i); c.unshift(h.i); store.set("hhCompare", c.slice(0, 3));
+    const d = store.get("hhSavedData", {}); d[h.i] ||= h; store.set("hhSavedData", d);
+    $("#h-compare").textContent = "Added ✓ (see My homes)";
+  };
+  $("#h-share").onclick = async () => {
+    const data = { title: `${l.address} on HouseHop`, url: location.href };
+    try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("#h-share").textContent = "Link copied"; } } catch {}
+  };
+  $("#b-home").value = `${l.address}, ${l.place} · ${money(l.price)} · MLS® ${l.mls} · https://househop.ca/home.html?id=${l.id}`;
+  $("#h-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I saw ${l.address} on HouseHop. `)}`;
+  const days = []; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() + i * DAY); days.push(d); }
+  $("#b-days").innerHTML = days.map((d, i) => `<label><input type="checkbox" name="days" value="${d.toLocaleDateString("en-CA", { weekday: "long", month: "short", day: "numeric" })}"${i ? "" : ' data-label="Days"'}>${d.toLocaleDateString("en-CA", { weekday: "short" })}<b>${d.getDate()}</b></label>`).join("");
+
+  // Map
+  if (window.L && l.lat && l.lng) {
+    const m = L.map("minimap", { scrollWheelZoom: false }).setView([l.lat, l.lng], 15);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" }).addTo(m);
+    L.circleMarker([l.lat, l.lng], { radius: 9, weight: 3, color: "#fff", fillColor: "#2B2C2D", fillOpacity: 1 }).addTo(m);
+  } else $("#minimap").outerHTML = `<p class="note">No map position in this listing.</p>`;
+
+  // Similar homes: same area or city, same type, price within 15%
+  getJSON("/data/index.json").then(d => {
+    const sim = d.homes.filter(x => x.i !== h.i && x.k === h.k && (h.n ? x.n === h.n : x.c === h.c) && Math.abs(x.p - h.p) <= h.p * .15).slice(0, 6);
+    remember(sim);
+    $("#similar").innerHTML = sim.length ? sim.map(card).join("") : `<p class="note">No close matches right now. <a href="/search.html?city=${encodeURIComponent(h.c)}">See all homes in ${esc(h.c)}</a>.</p>`;
+  }).catch(() => {});
+
+  // The free account: after 2 homes, the 3rd needs a free account
+  if (mustJoin(h.i)) { $("#loading").textContent = "Create your free account to see this home."; openGate(show); }
+  else show();
+})();

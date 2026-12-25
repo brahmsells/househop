@@ -1,0 +1,62 @@
+<!-- HouseHop: every home for sale in Edmonton, updated every hour | Search every home for sale in Edmonton and nearby towns, updated every hour. Type what you want in plain words, see it on a map, and get new homes first. | index -->
+<section class="hero"><div class="wrap">
+  <p class="kicker">Greater Edmonton home search</p>
+  <h1>Every home for sale in Edmonton.</h1>
+  <p class="lead">Updated every hour. Type what you want in plain words and hop straight to it.</p>
+  <form class="ask" action="/search.html" role="search">
+    <label class="sr" for="q">Describe the home you want</label>
+    <input id="q" name="say" placeholder="Try: 3 bed with a garage under $450k in Leduc" autocomplete="off" enterkeyhint="search">
+    <button class="btn" type="submit">Hop in</button>
+  </form>
+  <ul class="chips" id="hop-chips" aria-label="Hop collections"></ul>
+  <div class="stats" aria-live="polite">
+    <div><b id="s-count">–</b><span>homes for sale</span></div>
+    <div><b id="s-new">–</b><span>new in the last 7 days</span></div>
+    <div><b id="s-median">–</b><span>median asking price</span></div>
+    <div><b id="s-areas">–</b><span>neighbourhoods and towns</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head-row"><h2>Newest homes</h2><a href="/search.html?sort=new">See all new listings</a></div>
+  <div class="rail" id="newest"><p class="empty">Loading the newest homes…</p></div>
+</div></section>
+
+<section class="band" id="areas"><div class="wrap">
+  <div class="head-row"><h2>Browse by area</h2><a href="/search.html">Search the map</a></div>
+  <div class="tiles" id="area-tiles"></div>
+</div></section>
+
+<section class="band" id="incentives"><div class="wrap">
+  <p class="kicker">Government incentives</p>
+  <div class="head-row"><h2>Money that helps first-time buyers in Alberta</h2></div>
+  <ul class="tiles incent" style="list-style:none;padding:0;margin:0">
+    <li class="tile"><b class="num" style="font-size:30px">$50,000</b><b>First-time buyer GST rebate</b><span>Up to the full 5% GST back on a brand-new home up to $1 million, and a partial rebate up to $1.5 million. Builder agreements signed from March 20, 2025 to the end of 2030. <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate.html" target="_blank" rel="noopener">Official details</a></span></li>
+    <li class="tile"><b class="num" style="font-size:30px">$40,000</b><b>First Home Savings Account</b><span>Save up to $8,000 a year, $40,000 in total. Tax-deductible going in, tax-free coming out for your first home.</span></li>
+    <li class="tile"><b class="num" style="font-size:30px">$60,000</b><b>RRSP Home Buyers' Plan</b><span>Borrow up to $60,000 from your own RRSP, tax-free, and pay it back over 15 years. Works with the FHSA. <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/repay-funds-withdrawn-rrsp-s-under-home-buyers-plan.html" target="_blank" rel="noopener">Official details</a></span></li>
+    <li class="tile"><b class="num" style="font-size:30px">$1,400</b><b>Home Buyers' Amount</b><span>Claim $10,000 on your tax return for the year you buy: up to $1,400 off your federal tax at the 2026 rate of 14%.</span></li>
+    <li class="tile"><b class="num" style="font-size:30px">30 years</b><b>Longer insured mortgage</b><span>First-time buyers, and anyone buying a new build, can choose 30 years instead of 25. Minimum down is 5% on the first $500,000.</span></li>
+    <li class="tile"><b class="num" style="font-size:30px">$0</b><b>No land transfer tax in Alberta</b><span>Alberta charges a small land title registration fee instead. The calculator shows it.</span></li>
+  </ul>
+  <p class="note" style="margin-top:12px">General information as of December 2026, not tax, legal or mortgage advice. Eligibility rules apply and programs can change. Confirm with a tax professional, a licensed mortgage professional or the Government of Canada.</p>
+  <div class="panel" style="margin-top:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start">
+    <div><h3 style="font-size:22px">Free: the 2026 Home Buying Playbook</h3><p class="note" style="font-size:15px">16 pages on budgets, incentives, offers and closing in Alberta. Download it right away.</p></div>
+    <form class="form" data-send="Home Buying Playbook" data-file="/assets/guides/home-buying-playbook.pdf" data-file-name="Home Buying Playbook" data-done="Sent. Your download is below.">
+      <div class="row2"><div class="field"><label for="pb-name">Name</label><input id="pb-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+      <div class="field"><label for="pb-email">Email</label><input id="pb-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me new homes and market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Get the playbook</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="tiles">
+    <a class="tile dark" href="/report.html"><b>The Edmonton Hop Report</b><span>Asking prices, new listings and days on market, from today's listings.</span></a>
+    <a class="tile" href="/calculator.html"><b>What would I pay a month?</b><span>Mortgage calculator with Canadian rules.</span></a>
+    <a class="tile" href="/value.html"><b>What's my home worth?</b><span>A free, personal estimate from a local real estate associate.</span></a>
+    <a class="tile" href="/me.html"><b>My homes</b><span>Saved homes, saved searches and showings.</span></a>
+  </div>
+</div></section>
