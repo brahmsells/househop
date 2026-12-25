@@ -21,6 +21,13 @@
   countUp($("#s-median"), s.median, n => moneyShort(Math.max(n, 1000)));
   countUp($("#s-areas"), s.areas.length);
   remember(s.newest);
+  // Returning visitors: homes they viewed or saved that are still for sale (kept in their own browser)
+  getJSON("/data/index.json").then(d => {
+    const live = new Map(d.homes.map(h => [h.i, h]));
+    const ids = [...new Set([...savedIds(), ...store.get("hhViewed", []).map(x => x.i)])];
+    const back = ids.map(i => live.get(i)).filter(Boolean).slice(0, 10);
+    if (back.length >= 2) { remember(back); $("#resume-rail").innerHTML = back.map(card).join(""); $("#resume").hidden = false; }
+  }).catch(() => {});
   $("#newest").innerHTML = s.newest.map(card).join("");
   countUp($("#n-median"), s.median, n => moneyShort(Math.max(n, 1000)));
   countUp($("#n-new"), s.newWeek);

@@ -22,6 +22,14 @@
   $("#gallery").innerHTML = P.length ? P.slice(0, 3).map((src, i) => `<img src="${esc(src)}" alt="Photo ${i + 1} of ${esc(l.address)}" data-i="${i}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join("") +
     (P.length > 1 ? `<div class="all"><button class="btn small" type="button" data-i="0">See all ${P.length} photos</button></div>` : "") : `<div class="empty">No photos yet.</div>`;
   if (P.length === 2) $("#gallery").style.gridTemplateRows = "1fr";
+  if (P.length > 1) {
+    const strip = document.createElement("div"); strip.className = "swipe"; strip.setAttribute("aria-label", "Photos, swipe to see more");
+    strip.innerHTML = P.slice(0, 20).map((src, i) => `<img src="${esc(src)}" alt="Photo ${i + 1} of ${esc(l.address)}" data-i="${i}" ${i > 1 ? 'loading="lazy"' : ""}>`).join("") ;
+    const count = document.createElement("span"); count.className = "swipe-count"; count.textContent = `1 / ${Math.min(P.length, 20)}`;
+    $("#gallery").after(strip); strip.after(count);
+    strip.addEventListener("scroll", () => { count.textContent = `${Math.round(strip.scrollLeft / strip.clientWidth) + 1} / ${Math.min(P.length, 20)}`; }, { passive: true });
+    strip.addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (t) { view(+t.dataset.i); $("#viewer").hidden = false; } });
+  }
   let vi = 0;
   const view = i => { vi = (i + P.length) % P.length; $("#v-img").src = P[vi]; $("#v-img").alt = `Photo ${vi + 1} of ${l.address}`; $("#v-count").textContent = `${vi + 1} / ${P.length}`; };
   $("#gallery").addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (!t) return; view(+t.dataset.i); $("#viewer").hidden = false; $("#v-close").focus(); });
@@ -78,6 +86,10 @@
   };
   $("#b-home").value = `${l.address}, ${l.place} · ${money(l.price)} · MLS® ${l.mls} · https://househop.ca/home.html?id=${l.id}`;
   document.body.classList.add("has-dock");
+  const mini = document.createElement("div"); mini.className = "mini-head"; mini.setAttribute("aria-hidden", "true");
+  mini.innerHTML = `<div class="wrap"><b>${money(l.price)}</b><span>${esc(l.address)} · ${esc(facts(h))}</span><a class="btn go small" href="#book" tabindex="-1">Book a showing</a></div>`;
+  document.body.append(mini);
+  addEventListener("scroll", () => mini.classList.toggle("on", scrollY > ($("#h-price")?.getBoundingClientRect().top + scrollY || 600)), { passive: true });
   $("#dock-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I'm interested in ${l.address}. `)}`;
   $("#h-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I saw ${l.address} on HouseHop. `)}`;
   const days = []; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() + i * DAY); days.push(d); }

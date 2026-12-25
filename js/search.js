@@ -4,6 +4,15 @@
   const form = $("#filters"), F = form.elements;
   const PAGE = 30;
   let all = [], shown = [], limit = PAGE, map, layer, hasDrops = false, areaNames = [];
+  const pins = new Map();
+  let litPin = null;
+  const light = id => {
+    if (litPin) { litPin.setStyle({ radius: 6, weight: 2 }); litPin = null; }
+    const m = id && pins.get(id); if (!m) return;
+    m.setStyle({ radius: 11, weight: 4 }); m.bringToFront(); litPin = m;
+  };
+  document.addEventListener("pointerover", e => { const c = e.target.closest("#results .card"); if (c) light(c.dataset.id); });
+  document.addEventListener("pointerout", e => { const c = e.target.closest("#results .card"); if (c && !c.contains(e.relatedTarget)) light(null); });
   const state = { hop: "", city: "", area: "" };
 
   // Price choices
@@ -151,8 +160,12 @@
     layer.clearLayers();
     const pts = shown.filter(h => h.la && h.ln);
     const dot = getComputedStyle(document.documentElement).getPropertyValue("--slab").trim() || "#2B2C2D";
+    pins.clear();
     pts.forEach(h => {
-      L.circleMarker([h.la, h.ln], { radius: 6, weight: 2, color: "#fff", fillColor: h.w > h.p ? "#46604F" : dot, fillOpacity: 1 })
+      const m = L.circleMarker([h.la, h.ln], { radius: 6, weight: 2, color: "#fff", fillColor: h.w > h.p ? "#46604F" : dot, fillOpacity: 1 });
+      pins.set(h.i, m);
+      m.on("click", () => { const c = $(`.card[data-id="${CSS.escape(h.i)}"]`); if (c) { $$(".card.lit").forEach(x => x.classList.remove("lit")); c.classList.add("lit"); } });
+      m
         .bindPopup(() => `<div class="pop"><a href="/home.html?id=${encodeURIComponent(h.i)}">${h.ph ? `<img src="${esc(h.ph)}" alt="">` : ""}<b>${money(h.p)}</b></a><br>${esc(facts(h))}<br>${esc(h.a)}<br><small>Listed by ${esc(h.o)}</small><br>${badge(h.u)}</div>`)
         .addTo(layer);
     });
