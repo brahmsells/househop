@@ -131,7 +131,7 @@
       : `<div class="empty"><p><b>No homes match all of that.</b></p><p>Try removing a filter above, or widen the price.</p></div>`;
     $("#show-more").hidden = shown.length <= limit;
     chipsUnderstood();
-    const sum = describeFilters(f).map(x => x[1]).join(", ") || "All homes in Greater Edmonton";
+    const sum = describeFilters(f).map(x => x[1]).join(", ") || "Homes in Greater Edmonton";
     $("#alert-sum").textContent = "Search: " + sum;
     $("#alert-search").value = `${sum} · https://househop.ca/search.html?${q}`;
     if (map) drawMap();

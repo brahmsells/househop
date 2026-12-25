@@ -684,3 +684,18 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 .glance, .glance li { background: rgb(255 255 255 / .7); }
 .slab-copy, .slab-grid > * { min-width: 0; }
 .finder { max-width: 100%; }
+
+/* Compliance: brokerage in the banner (RECA), readable "Listed by" (CREA 6(a)(ii)), 90 px badge (6(a)(i)) */
+.brk { order: 3; margin-left: 10px; padding-left: 12px; border-left: 1px solid rgb(0 0 0 / .15); font-size: 12px; line-height: 1.25; color: #4A525B; white-space: nowrap; }
+.brk b { font-size: 14px; color: #12161C; }
+.top .wrap { flex-wrap: nowrap; }
+.nav { order: 2; }
+.menu-btn { order: 4; }
+@media (max-width: 820px) { .brk { margin-left: auto; } .menu-btn { margin-left: 10px; } }
+@media (max-width: 380px) { .logo-svg { height: 28px; } .brk { font-size: 11px; } .brk b { font-size: 12px; } }
+.card .by { font-size: 13px; color: #2F353C; font-weight: 600; }
+.rca img { height: 28px; width: 90px; object-fit: contain; }
+.terms-ask { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 85; max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #D9DEE3; border-radius: 16px; padding: 16px 18px; box-shadow: 0 18px 50px rgb(20 30 40 / .22); font-size: 14px; color: #12161C; }
+.terms-ask p { margin: 0 0 10px; }
+.terms-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+@media (max-width: 560px) { .brk { font-size: 0; padding-left: 10px; margin-left: auto; } .brk br { display: none; } .brk b { font-size: 13px; } .logo-svg { height: 30px; } .top .wrap { gap: 8px; } .menu-btn { padding: 8px 10px; } }

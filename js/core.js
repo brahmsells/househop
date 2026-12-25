@@ -104,7 +104,7 @@ function describeFilters(f) {
 /* Listing card. The brokerage and the REALTOR.ca logo (linked to the listing) are on every card. */
 const BADGE = "https://www.realtor.ca/images/en-ca/powered_by_realtor.svg";
 function badge(url) {
-  return `<a class="rca" href="${esc(url)}" target="_blank" rel="noopener" aria-label="See this listing on REALTOR.ca"><img src="${BADGE}" alt="Powered by REALTOR.ca" width="70" height="22" loading="lazy" onerror="this.replaceWith('REALTOR.ca')"></a>`;
+  return `<a class="rca" href="${esc(url)}" target="_blank" rel="noopener" aria-label="See this listing on REALTOR.ca"><img src="${BADGE}" alt="Powered by REALTOR.ca" width="90" height="28" loading="lazy" onerror="this.replaceWith('REALTOR.ca')"></a>`;
 }
 function facts(h) {
   return [h.b != null && `${h.b} bd`, h.ba && `${h.ba} ba`, h.s && `${h.s.toLocaleString("en-CA")} sq ft`, KIND[h.k] && h.k !== "house" ? KIND[h.k].split(" ")[0] : ""].filter(Boolean).join(" · ");
@@ -388,3 +388,19 @@ document.addEventListener("click", e => {
   document.body.append(t);
 });
 addEventListener("pageshow", () => $(".hop-toast")?.remove());
+
+/* Listing terms of use (CREA DDF® rule 6(d), enhanced browse-wrap): on the first visit a notice
+   links to the terms and asks the visitor to agree or dismiss before carrying on. */
+(function () {
+  if (store.get("hhTerms", false)) return;
+  const show = () => {
+    if ($(".terms-ask")) return;
+    const box = document.createElement("div");
+    box.className = "terms-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Terms of use");
+    box.innerHTML = `<p><b>Before you hop in.</b> HouseHop shows listings from REALTOR.ca under CREA's rules. They're for your personal, non-commercial use, and copying or scraping them isn't allowed. By using this site you agree to the <a href="/legal.html#listings">Terms of Use</a>.</p>
+      <div class="terms-actions"><a class="btn small ghost" href="/legal.html#listings">Read the terms</a><button class="btn small" type="button">I agree</button></div>`;
+    box.querySelector("button").onclick = () => { store.set("hhTerms", true); box.remove(); };
+    document.body.append(box);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();
+})();
