@@ -7,7 +7,12 @@
   if (!(s && s.hasDrops)) { $('[data-hop="price-drops"]')?.remove(); $("#tab-drops")?.remove(); }
   if (s?.hopCounts) $$("[data-count]").forEach(el => { const n = s.hopCounts[el.dataset.count]; if (n != null) el.textContent = `${n.toLocaleString("en-CA")} homes`; });
   if (!ok) {
-    $("#newest").innerHTML = `<p class="empty">Listings are being refreshed. Please check back in a few minutes.</p>`;
+    $("#newest").innerHTML = `<p class="empty">Homes are on their way. Listings from REALTOR.ca are being connected, so check back soon.</p>`;
+    $(".pulse")?.setAttribute("hidden", "");
+    $(".window-card")?.setAttribute("hidden", "");
+    $(".night .nums")?.setAttribute("hidden", "");
+    $("#trend").closest(".wrap").querySelector(".head-row").setAttribute("hidden", "");
+    $("#trend").setAttribute("hidden", "");
     return;
   }
   countUp($("#s-count"), s.count);
