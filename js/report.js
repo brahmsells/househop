@@ -51,7 +51,7 @@
   g.fillStyle = "#ECEAE6"; g.font = "600 30px Inter, sans-serif"; g.fillText("househop.ca", 80, 930);
   g.fillStyle = "#A9A6A0"; g.font = "400 24px Inter, sans-serif";
   g.fillText("Brahm Josan, real estate associate with LPT Realty · 587-987-0803", 80, 975);
-  g.fillText("Asking prices of active listings from REALTOR.ca (CREA DDF®). Not sold prices.", 80, 1012);
+  g.fillText("Asking prices of active listings. Not sold prices.", 80, 1012);
   const blob = () => new Promise(r => c.toBlob(r, "image/png"));
   $("#r-dl").onclick = async () => { const a = document.createElement("a"); a.href = URL.createObjectURL(await blob()); a.download = `edmonton-hop-report-${d.updated.slice(0, 10)}.png`; a.click(); };
   $("#r-share").onclick = async () => {

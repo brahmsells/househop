@@ -238,7 +238,7 @@ function wireForm(form, onDone) {
       store.set("hhProfile", prof);
       const alertSignup = /alert/i.test(form.dataset.send || "") && SITE.alertsForm;
       if (alertSignup) sendToAlerts(form, data);
-      say((form.dataset.done || "Sent. Brahm will be in touch soon.") + (alertSignup ? " Check your inbox and tap the confirm link. Your alerts start the next morning." : ""));
+      say((form.dataset.done || "Sent. We'll be in touch soon.") + (alertSignup ? " Check your inbox and tap the confirm link. Your alerts start the next morning." : ""));
       adEvent(form.hasAttribute("data-newsletter") ? "CompleteRegistration" : "Lead", data); stat("lead/" + (form.dataset.send || "form").toLowerCase().replace(/\W+/g, "-"));
       if (form.dataset.file) {
         $(".ready", form)?.remove();
@@ -500,7 +500,7 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
   const show = () => {
     if (shown || $("#gate:not([hidden])") || $(".terms-ask")) return; shown = true; store.set("hhNudged", Date.now());
     const n = document.createElement("div"); n.className = "nudge welcome panel"; n.setAttribute("role", "dialog"); n.setAttribute("aria-label", "New listing alerts");
-    n.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><div class="inner"><b>Want the next great home first?</b><p>Brahm sends new listings that match what you're after. Free, stop anytime.</p>
+    n.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><div class="inner"><b>Want the next great home first?</b><p>We send new listings that match what you're after. Free, stop anytime.</p>
       <form class="form" data-send="Home alert (pop-up)" data-done="You're set. Matching homes will come to your inbox."><input type="hidden" name="search" data-label="Search" value="${esc(location.pathname + location.search)}">
       <div class="oneline"><input name="email" type="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email" data-need="Please add an email address."><button class="btn go" type="submit">Send me homes</button></div>
       <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Also send the Hop Notes newsletter from Brahm Josan (LPT Realty). Optional.</label>

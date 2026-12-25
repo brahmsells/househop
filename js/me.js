@@ -48,7 +48,7 @@
   $("#me-clear").onclick = () => {
     if (!confirm("Clear your saved homes, searches, account details and choices from this device?")) return;
     Object.keys(localStorage).filter(k => k.startsWith("hh")).forEach(k => localStorage.removeItem(k));
-    $("#me-status").textContent = "Cleared. To have Brahm delete anything you sent through a form, email brahmsells@gmail.com.";
+    $("#me-status").textContent = "Cleared. To have us delete anything you sent through a form, email brahmsells@gmail.com.";
     renderSaved(); renderCompare(); renderSearches(); $("#me-recent").innerHTML = "";
   };
 })();
