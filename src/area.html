@@ -15,13 +15,14 @@
   </section>
   <div class="panel">
     <h2 style="font-size:22px">Get new {{name}} homes first</h2>
-    <form class="form" data-send="Home alert" data-done="Done. New {{name}} homes will come to your inbox.">
+    <form class="form" data-send="Home alert" data-done="Almost there.">
       <input type="hidden" name="search" value="{{name}}" data-label="Search">
       <div class="row2"><div class="field"><label for="a-name">Name</label><input id="a-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
       <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div></div>
       <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Email me new homes</button>
+          <p class="note alert-promise">One short email each morning, only when new homes match. Stop anytime.</p>
       <p class="status" role="status"></p>
     </form>
   </div>

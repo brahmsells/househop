@@ -7,7 +7,7 @@ const SITE = {
   brokerage: "LPT Realty",           // change on the day the licence moves to eXp Realty (logo, legal page too)
   phone: "587-987-0803",
   email: "brahmsells@gmail.com",
-  alertsForm: "",                    // Brevo sign-up form address for automatic alert emails; empty = alerts go to Brahm by email only
+  alertsForm: "https://ac36601b.sibforms.com/serve/MUIFADREUGMi0Jidw7oUvo0vW_1N-4B4TWog6z0_4rFUYh-7YhECjz2on0b66aPbpMbrsMdS4gQWCLesW4JmatHQIJ3TAfHDW5zavtOVZUHcr9bB-KNeVylyB0OlNes9G4RX3RKC_51b1nP3UVsXHSyyQvQTRtsOaYiJBh0vPOxjhHj9zUbcf73xQ8YqXrRFrqyXcWspYzaGKDw2GQ",                    // Brevo sign-up form address for automatic alert emails; empty = alerts go to Brahm by email only
   formEndpoint: "https://formspree.io/f/xeakrwbl",   // same inbox as brahmsells.com
   metaPixel: "",                     // Meta Pixel ID (numbers only); empty = no ad cookies, no banner
   googleAds: "",                     // "AW-123456789"
@@ -235,7 +235,7 @@ function wireForm(form, onDone) {
       store.set("hhProfile", prof);
       const alertSignup = /alert/i.test(form.dataset.send || "") && SITE.alertsForm;
       if (alertSignup) sendToAlerts(form, data);
-      say((form.dataset.done || "Sent. Brahm will be in touch soon.") + (alertSignup ? " Check your inbox and confirm your email to switch them on." : ""));
+      say((form.dataset.done || "Sent. Brahm will be in touch soon.") + (alertSignup ? " Check your inbox and tap the confirm link. Your alerts start the next morning." : ""));
       adEvent(form.hasAttribute("data-newsletter") ? "CompleteRegistration" : "Lead", data); stat("lead/" + (form.dataset.send || "form").toLowerCase().replace(/\W+/g, "-"));
       if (form.dataset.file) {
         $(".ready", form)?.remove();
@@ -268,9 +268,19 @@ function alertQuery(form, data) {
 function sendToAlerts(form, data) {
   const b = new FormData();
   b.append("EMAIL", data.get("email") || ""); b.append("FIRSTNAME", String(data.get("name") || "").split(" ")[0]);
-  b.append("SEARCH", alertQuery(form, data)); b.append("SITE", "househop"); b.append("email_address_check", ""); b.append("locale", "en");
+  b.append("SEARCH", alertQuery(form, data)); b.append("SITE", "househop"); b.append("email_address_check", ""); b.append("locale", "en"); b.append("html_type", "simple");
   fetch(SITE.alertsForm, { method: "POST", body: b, mode: "no-cors" }).catch(() => {});
 }
+
+/* After someone confirms their alert email, Brevo sends them to househop.ca/?alerts=confirmed */
+document.addEventListener("DOMContentLoaded", () => {
+  if (new URLSearchParams(location.search).get("alerts") !== "confirmed") return;
+  const t = document.createElement("div"); t.className = "saved-toast"; t.setAttribute("role", "status");
+  t.innerHTML = `✓ You're confirmed. New matching homes will come to your inbox each morning. <a href="/search.html">Keep hopping</a>`;
+  document.body.append(t); setTimeout(() => t.remove(), 9000);
+  history.replaceState(null, "", location.pathname);
+  stat("alerts/confirmed");
+});
 
 /* Free account dialog */
 function openGate(after) {
