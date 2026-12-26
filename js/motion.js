@@ -24,6 +24,26 @@
     else new MutationObserver((m, o) => { if (el.children.length) { o.disconnect(); stagger(el); } }).observe(el, { childList: true });
   });
   $$(".hoptile[data-reveal]").forEach((t, i) => t.style.setProperty("--d", (i % 4) * .05 + "s"));
+  /* Section headlines arrive word by word, once */
+  $$(".h-xl").forEach(h => {
+    if (h.closest(".slab") || h.querySelector("*")) return;
+    const words = h.textContent.trim().split(/\s+/);
+    h.setAttribute("aria-label", h.textContent.trim());
+    h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${Math.min(i, 8)}">${w.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join(" ");
+    h.classList.add("words"); io.observe(h);
+  });
+  if (fine) {
+    /* Tiles and cards lean a touch toward the pointer, with a soft light that follows it */
+    const TILT = ".hoptile, .trend a, .town, .card";
+    document.addEventListener("pointermove", e => {
+      const t = e.target.closest(TILT); if (!t) return;
+      const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      t.style.setProperty("--tx", ((.5 - y) * 3).toFixed(2) + "deg"); t.style.setProperty("--ty", ((x - .5) * 3).toFixed(2) + "deg");
+      t.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); t.style.setProperty("--my", (y * 100).toFixed(1) + "%");
+      t.classList.add("lean");
+    }, { passive: true });
+    document.addEventListener("pointerout", e => { const t = e.target.closest(TILT); if (t && !t.contains(e.relatedTarget)) t.classList.remove("lean"); });
+  }
   /* The House Guide teaser draws its house when it's on screen */
   $$(".guide-art").forEach(a => io.observe(a));
 })();

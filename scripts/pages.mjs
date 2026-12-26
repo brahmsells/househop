@@ -57,7 +57,7 @@ const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true"
   </div>
 </div>`;
 
-const footer = `<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a class="go" href="/search.html" data-hop-to>Start the hunt</a></nav>
+const footer = `<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a class="go" href="/search.html" data-hop-to data-hunt>Start the hunt</a></nav>
 <footer class="foot"><div class="wrap">
   <div class="newsletter">
     <div><b>The Home Notes newsletter</b><span>New listings worth seeing, Edmonton market numbers and buying tips from Brahm Josan, real estate associate with {{brokerage}}. Free, about twice a month.</span></div>

@@ -216,6 +216,12 @@ html[data-theme="dark"] .card { border-color: #22314F; }
 html[data-theme="dark"] .top { background-color: rgb(11 20 36 / .9) !important; }
 html[data-theme="dark"] #tell .what { background: #13203A; border-color: #2A3A57; }
 html[data-theme="dark"] .doors i { background: #101B2E !important; }
+html[data-theme="dark"] .hunt-sheet { background: radial-gradient(120% 60% at 50% 0%, #1D2E4A 0%, #0E1A2F 45%, #0B1424 100%); }
+html[data-theme="dark"] .hunt-head { background: linear-gradient(#0E1A2F 78%, rgb(14 26 47 / 0)); }
+html[data-theme="dark"] .hunt-x { background: #13203A; border-color: #3A4B6A; }
+html[data-theme="dark"] .hunt-x span::before, html[data-theme="dark"] .hunt-x span::after { background: var(--ink); }
+html[data-theme="dark"] .ghost-card .ph, html[data-theme="dark"] .ghost-card .body i { background: #172642; }
+html[data-theme="dark"] .hunt .chip[aria-pressed="true"] { background: #F3EDE2 !important; color: #14233B !important; }
 html[data-theme="dark"] body { background: radial-gradient(120% 60% at 50% 0%, #1D2E4A 0%, #0E1A2F 45%, #0B1424 100%) fixed; }
 html[data-theme="dark"] .theme-disc { background: #172642; }
 """
