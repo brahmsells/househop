@@ -540,7 +540,7 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
   document.addEventListener("DOMContentLoaded", () => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "theme-disc";
-    const label = () => { const d = root.dataset.theme === "dark"; b.setAttribute("aria-label", d ? "Switch to light granite" : "Switch to dark granite"); b.setAttribute("aria-pressed", String(d)); b.title = d ? "Light granite" : "Dark granite"; };
+    const label = () => { const d = root.dataset.theme === "dark"; b.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); b.setAttribute("aria-pressed", String(d)); b.title = d ? "Light mode" : "Dark mode"; };
     label();
     b.addEventListener("click", () => {
       const dark = root.dataset.theme !== "dark";
@@ -554,7 +554,7 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
     if (!get() && matchMedia("(prefers-color-scheme: dark)").matches) {
       let seen = false; try { seen = !!localStorage.getItem("hhThemeHint"); } catch {}
       if (!seen) {
-        const h = document.createElement("div"); h.className = "theme-hint"; h.setAttribute("role", "status"); h.textContent = "Dark granite is here";
+        const h = document.createElement("div"); h.className = "theme-hint"; h.setAttribute("role", "status"); h.textContent = "Dark mode is here";
         document.body.append(h);
         setTimeout(() => h.classList.add("on"), 2200);
         setTimeout(() => { h.classList.remove("on"); setTimeout(() => h.remove(), 500); }, 7800);

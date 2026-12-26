@@ -1120,3 +1120,29 @@ html[data-theme="dark"] .hero-guide span { background: #F2EAD8; color: #1E1E1C; 
 @media (min-width: 821px) and (max-width: 1180px) { .top .logo-svg { height: 32px; } }
 @media (max-width: 560px) { .top .logo-svg { height: 27px; } }
 @media (max-width: 380px) { .top .logo-svg { height: 23px; } }
+
+/* ===== Timeless ivory: Home Sweet YEG's identity (replaces the granite texture) =====
+   Warm ivory paper, deep navy ink, one gold accent. No photo textures, so it never dates and loads instantly. */
+:root { --granite: none; --sheen: none;
+  --stone: #F6F1E8; --carve: #14233B; --bg: #FBF8F3; --surface: #F4EEE4; --raised: #FFFFFF; --ink: #14233B; --soft: #59616E; --line: #E3DACB;
+  --gold: #B9842A; --sky-top: #E9EEF2; --sky-mid: #F3F1EC; --sky-low: #FBF8F3; }
+body { background: var(--bg); color: var(--ink); }
+.top { background-color: rgb(251 248 243 / .92) !important; backdrop-filter: blur(14px); box-shadow: 0 1px 0 #E3DACB, 0 6px 20px rgb(20 35 59 / .04) !important; }
+.foot, .stone, .slab, .welcome .plate, .gate-sheet, .gate-done, .hg-intro { background-color: var(--stone) !important; }
+.carved, .engraved, .hoptile b { background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  color: var(--ink) !important; -webkit-text-fill-color: currentColor; filter: none !important; }
+.btn, .btn.go { background-color: #14233B !important; border-color: #14233B !important; box-shadow: 0 8px 20px rgb(20 35 59 / .18) !important; }
+.btn:hover, .btn.go:hover { background-color: #22375A !important; }
+.btn.ghost { background-color: #FFFFFF !important; color: #14233B !important; border-color: #D8CDBB !important; }
+.chip[aria-pressed=true], .days label:has(:checked), .times label:has(:checked) { background-color: #14233B !important; color: #fff !important; border-color: #14233B !important; }
+.eyebrow, .kicker { color: var(--gold); }
+.nav a { color: #4B5463; } .nav a:hover, .nav a[aria-current] { color: #14233B; background: #F1EADF; }
+.nav .join { color: #14233B; border-color: #CDBFA8; background: #FFFFFF; }
+.tile.dark, .hoptile, .t1, .t2, .t3, .t4, .t5, .t6, .t7 { background-color: #FFFFFF !important; border: 1px solid #E3DACB !important; }
+.tile.dark:hover, .hoptile:hover { border-color: #14233B !important; }
+.side-card::before { background: var(--gold) !important; }
+.doors i, .veil { background-color: #F6F1E8 !important; }
+/* The logo: flat navy with the gold heart, like the brand mark */
+.logo-svg [filter] { filter: none; }
+.logo-svg path[fill^="url(#floor"] { fill: #14233B; }
+.logo-svg path[fill^="url(#gold"] { fill: #C9973A; }
