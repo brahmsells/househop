@@ -34,7 +34,9 @@
   const drops = homes.filter(h => h.w && h.w > h.p).length;
   const q = (arr, p) => { if (!arr.length) return null; const s = [...arr].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.max(0, Math.round((s.length - 1) * p)))]; };
   const days = homes.filter(h => h.d).map(h => Math.max(0, Math.round((now - Date.parse(h.d)) / DAY)));
-  countUp($("#st-count"), n); countUp($("#st-new"), newWeek); countUp($("#st-drops"), drops);
+  countUp($("#st-count"), n); countUp($("#st-new"), newWeek);
+  if (d.homes.some(h => h.w)) countUp($("#st-drops"), drops);
+  else { $("#st-drops").previousElementSibling.textContent = "Neighbourhoods"; countUp($("#st-drops"), new Set(homes.map(h => h.n).filter(Boolean)).size); }
   $("#st-median").textContent = n ? moneyShort(q(homes.map(h => h.p), .5)) : "–";
   $("#st-days").textContent = days.length ? `${q(days, .5)} days` : "–";
   $("#sh-see").textContent = `See ${n.toLocaleString("en-CA")} homes in ${name}`;
