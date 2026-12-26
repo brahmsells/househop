@@ -30,6 +30,7 @@ const header = `<a class="skip" href="#main">Skip to content</a>
 
 const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gate-sheet gate2">
+    <button class="gate-x pop-x" type="button" aria-label="Close"></button>
     <div class="gate-art" aria-hidden="true">
       <div class="gate-art-in"><p class="gate-art-k">Edmonton's house-hunting engine</p>
         <p class="gate-art-big"><b data-gl="count">5,000+</b> homes for sale</p><p class="gate-art-s"><b data-gl="new">Hundreds</b> new this week · updated every hour</p></div>

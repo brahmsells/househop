@@ -1633,3 +1633,25 @@ html[data-theme="dark"] .acct-card, html[data-theme="dark"] .auth-card { backgro
 body:has(.auth-page) .sky-in, body:has(.side-hero) .sky-in { display: none; }
 .code-in::placeholder { font: 500 16px/1 var(--sans, -apple-system, sans-serif); letter-spacing: 0; }
 @media (max-width: 1400px) and (min-width: 821px) { .nav > a[href^="https://brahmsells.com"] { display: none; } .nav a { padding: 9px 8px; font-size: 14px; } .nav .join, .nav .signin { padding: 9px 12px; } }
+
+/* One close button for every pop-up: a round × in the top right corner */
+.pop-x { position: absolute; top: 10px; right: 10px; z-index: 5; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--raised); cursor: pointer; display: grid; place-items: center; padding: 0; transition: transform .25s var(--ease-out), border-color .2s; }
+.pop-x::before, .pop-x::after { content: ""; position: absolute; width: 16px; height: 1.8px; border-radius: 1px; background: var(--ink); transform: rotate(45deg); }
+.pop-x::after { transform: rotate(-45deg); }
+.pop-x:hover { transform: rotate(90deg); border-color: var(--ink); }
+.pop-x:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.terms-ask, .cookie-ask { position: fixed; } .terms-ask { padding-right: 56px !important; } .cookie-ask { padding-right: 56px !important; }
+.terms-ask .pop-x, .cookie-ask .pop-x { width: 34px; height: 34px; top: 8px; right: 8px; }
+.gate2 .gate-x { top: 14px; right: 14px; background: rgb(255 255 255 / .9); }
+.gate2 .gate-top { padding-right: 52px; }
+@media (max-width: 760px) { .gate2 .gate-x { top: 10px; right: 10px; } }
+.nudge .x { width: 40px; height: 40px; top: 8px; right: 8px; border-radius: 50%; border: 1px solid var(--line) !important; background: var(--raised) !important; font-size: 0 !important; }
+.nudge .x::before, .nudge .x::after { content: ""; position: absolute; left: 11px; top: 18.5px; width: 16px; height: 1.8px; background: var(--ink); transform: rotate(45deg); }
+.nudge .x::after { transform: rotate(-45deg); }
+/* Phone menu: Menu becomes × while open */
+.menu-btn.is-x { width: 46px; min-width: 46px; height: 42px; padding: 0 !important; position: relative; font-size: 0; }
+.menu-btn.is-x::before, .menu-btn.is-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 2px; margin: -1px 0 0 -9px; border-radius: 1px; background: var(--ink); transform: rotate(45deg); }
+.menu-btn.is-x::after { transform: rotate(-45deg); }
+@media (max-width: 820px) { html.menu-on { overflow: hidden; } html.menu-on .nav.open { max-height: calc(100dvh - 72px); overflow: auto; box-shadow: 0 30px 60px rgb(10 20 35 / .18); } }
+html[data-theme="dark"] .pop-x, html[data-theme="dark"] .nudge .x { background: #172642 !important; border-color: #22314F !important; }
+html[data-theme="dark"] .gate2 .gate-x { background: rgb(23 38 66 / .92) !important; }

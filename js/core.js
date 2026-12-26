@@ -339,7 +339,7 @@ function wireGate() {
     try {
       const r = await ACCT.api("/verify", { email, code: code.value });
       if (r.need2fa) { location.href = "/login.html?next=" + encodeURIComponent(location.pathname + location.search); return; }
-      await ACCT.signedIn(r.token, r.user); stat("account/created"); finish();
+      await ACCT.signedIn(r.token, r.user); stat("account/created"); if (r.isNew) adEvent("CompleteRegistration", null); finish();
     } catch (err) { st.textContent = err.message; st.dataset.tone = "err"; code.select(); }
   });
   $("[data-gate-skip]", g).onclick = finish;
@@ -357,6 +357,7 @@ function openGate(after, mode = "hard") {
   stat("gate/" + mode);
   setTimeout(() => $("input[name=email]", g)?.focus({ preventScroll: true }), 420);
   g.onkeydown = e => { if (e.key === "Escape" && g.dataset.mode === "soft") $("[data-gate-back]", g).click(); };
+  const gx = $(".gate-x", g); if (gx) gx.onclick = () => $("[data-gate-back]", g).click();
   $("[data-gate-back]", g).onclick = () => { if (g.dataset.mode === "soft") { store.set("hhSkipped", true); stat("gate/skip"); close(); after && after(); } else location.href = "/search.html"; };
 }
 
@@ -415,7 +416,7 @@ function adSignal(name, category) {
         <label class="cookie-row"><span><b>Advertising</b>Google and Meta. Off unless you turn it on.</span><input type="checkbox" class="cookie-ads"></label>
       </div>
       <div class="cookie-actions"><button type="button" class="cookie-manage">Manage choices</button><button type="button" class="cookie-save" hidden>Save choices</button>
-        <button type="button" class="cookie-no">Essential only</button><button type="button" class="cookie-yes">Accept all</button></div>`;
+        <button type="button" class="cookie-no">Essential only</button><button type="button" class="cookie-yes">Accept all</button></div><button class="pop-x" type="button" aria-label="Close: essential cookies only"></button>`;
     const decide = v => { const had = consent() === "yes"; store.set("hhAds", v); box.remove(); if (v === "yes") load(); else if (had) location.reload(); };
     const prefs = $(".cookie-prefs", box), chk = $(".cookie-ads", box);
     chk.checked = consent() === "yes";
@@ -424,6 +425,7 @@ function adSignal(name, category) {
     $(".cookie-save", box).onclick = () => decide(chk.checked ? "yes" : "no");
     $(".cookie-yes", box).onclick = () => decide("yes");
     $(".cookie-no", box).onclick = () => decide("no");
+    $(".pop-x", box).onclick = () => decide("no");
     document.body.append(box); if (manage) open();
   }
   window.cookieChoices = () => (id || gid) ? ask(true) : alert("Home Sweet YEG uses no advertising cookies right now. Only essential storage and cookie-free visit counts.");
@@ -434,7 +436,14 @@ function adSignal(name, category) {
 /* Page chrome: menu, footer cookie button, forms on the page */
 document.addEventListener("DOMContentLoaded", () => {
   const btn = $(".menu-btn"), nav = $(".nav");
-  btn?.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+  // Phone menu: the Menu button turns into an × in the top right corner while it's open; Esc, a tap outside or a link closes it
+  const setMenu = o => { nav.classList.toggle("open", o); btn.setAttribute("aria-expanded", o); btn.classList.toggle("is-x", o); btn.setAttribute("aria-label", o ? "Close menu" : "Open menu"); btn.textContent = o ? "" : "Menu"; document.documentElement.classList.toggle("menu-on", o); };
+  btn?.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  if (btn && nav) {
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); btn.focus(); } });
+    document.addEventListener("click", e => { if (nav.classList.contains("open") && !e.target.closest(".nav, .menu-btn")) setMenu(false); });
+    nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  }
   $$("[data-cookies]").forEach(b => b.addEventListener("click", () => window.cookieChoices()));
   $$("form[data-send]").forEach(f => { if (!f.closest("#gate")) wireForm(f); });
   monthlyToggle();
@@ -526,8 +535,9 @@ addEventListener("pageshow", () => $(".hop-toast")?.remove());
     const box = document.createElement("div");
     box.className = "terms-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Terms of use");
     box.innerHTML = `<p><b>Before you start.</b> Home Sweet YEG shows listings from REALTOR.ca under CREA's rules. They're for your personal, non-commercial use, and copying or scraping them isn't allowed. By using this site you agree to the <a href="/legal.html#listings">Terms of Use</a>.</p>
-      <div class="terms-actions"><a class="btn small ghost" href="/legal.html#listings">Read the terms</a><button class="btn small" type="button">I agree</button></div>`;
-    box.querySelector("button").onclick = () => { store.set("hhTerms", true); box.remove(); };
+      <div class="terms-actions"><a class="btn small ghost" href="/legal.html#listings">Read the terms</a><button class="btn small" type="button" data-ok>I agree</button></div><button class="pop-x" type="button" aria-label="Close"></button>`;
+    box.querySelector("[data-ok]").onclick = () => { store.set("hhTerms", true); box.remove(); };
+    box.querySelector(".pop-x").onclick = () => { store.set("hhTerms", true); box.remove(); };
     document.body.append(box);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", show); else show();

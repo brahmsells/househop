@@ -53,6 +53,7 @@
     $("#a-done-h").textContent = isNew ? "Your account is ready." : `Welcome back${user.name ? ", " + user.name.split(" ")[0] : ""}.`;
     if (user.twofa) $("#a-tip").textContent = "Two-step sign-in is on for this account.";
     if (typeof stat === "function") stat(isNew ? "account/created" : "account/signed-in");
+    if (isNew && typeof adEvent === "function") adEvent("CompleteRegistration", null);
     if (next) $("#a-next").href = next;
     if (user.admin) {
       $("#a-done-p").textContent = "You're signed in as the admin.";
