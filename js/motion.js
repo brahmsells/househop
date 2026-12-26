@@ -57,17 +57,11 @@
   document.addEventListener("pointermove", e => {
     const t = e.target.closest(TILT); if (!t) return;
     const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    const max = t.classList.contains("window") ? 3 : 7;
+    const max = t.classList.contains("window") ? 1.5 : 2.5;
     t.style.setProperty("--rx", ((.5 - y) * max).toFixed(2) + "deg"); t.style.setProperty("--ry", ((x - .5) * max).toFixed(2) + "deg");
     t.style.setProperty("--mx", (x * 100).toFixed(1) + "%"); t.style.setProperty("--my", (y * 100).toFixed(1) + "%");
     t.classList.add("tilting");
   });
   document.addEventListener("pointerout", e => { const t = e.target.closest(TILT); if (t && !t.contains(e.relatedTarget)) { t.classList.remove("tilting"); t.style.removeProperty("--rx"); t.style.removeProperty("--ry"); } });
-  /* Primary buttons lean gently toward the cursor */
-  document.addEventListener("pointermove", e => {
-    $$(".btn.go").forEach(b => {
-      const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), d = Math.hypot(dx, dy);
-      b.style.translate = d < 120 ? `${(dx * .12).toFixed(1)}px ${(dy * .18).toFixed(1)}px` : "";
-    });
-  }, { passive: true });
+
 })();
