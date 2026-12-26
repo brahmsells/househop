@@ -280,7 +280,7 @@ function alertQuery(form, data) {
 function sendToAlerts(form, data) {
   const b = new FormData();
   b.append("EMAIL", data.get("email") || ""); b.append("FIRSTNAME", String(data.get("name") || "").split(" ")[0]);
-  b.append("SEARCH", alertQuery(form, data)); b.append("SITE", "househop"); b.append("email_address_check", ""); b.append("locale", "en"); b.append("html_type", "simple");
+  b.append("SEARCH", alertQuery(form, data)); b.append("SITE", "homesweetyeg"); b.append("email_address_check", ""); b.append("locale", "en"); b.append("html_type", "simple");
   fetch(SITE.alertsForm, { method: "POST", body: b, mode: "no-cors" }).catch(() => {});
 }
 

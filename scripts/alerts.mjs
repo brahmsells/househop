@@ -99,7 +99,7 @@ for (const c of contacts) {
   const q = new URLSearchParams(String(c.attributes.SEARCH || ""));
   const count = fresh.filter(h => match(h, q)).length;
   if (!count) continue;
-  const { subject, html } = email(String(c.attributes.FIRSTNAME || "").trim(), count, q, String(c.attributes.SITE || "househop"));
+  const { subject, html } = email(String(c.attributes.FIRSTNAME || "").trim(), count, q, String(c.attributes.SITE || "homesweetyeg"));
   try {
     await api("/smtp/email", { method: "POST", body: JSON.stringify({ sender: FROM, to: [{ email: c.email }], replyTo: { email: REPLY, name: "Brahm Josan" }, subject, htmlContent: html, tags: ["home-alert"] }) });
     sent++;
