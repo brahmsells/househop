@@ -58,16 +58,16 @@ jobs:
       - name: Add the photos for the sides of Edmonton (Unsplash License; credits on legal.html)
         run: |
           side() {  # never fails the publish: if a photo can't be fetched, the card shows a plain navy panel
-            curl -fsSL --retry 2 "https://unsplash.com/photos/$1/download?force=true&w=1600" -o "_site/assets/photos/$2" || rm -f "_site/assets/photos/$2"
+            curl -fsSL --retry 2 "https://images.unsplash.com/$1?w=1600&h=1000&fit=crop&q=80&fm=jpg&auto=format" -o "_site/assets/photos/$2" || rm -f "_site/assets/photos/$2"
             if [ -f "_site/assets/photos/$2" ] && [ "$(stat -c%s "_site/assets/photos/$2")" -lt 15000 ]; then rm -f "_site/assets/photos/$2"; fi
             true
           }
-          side PrmS75_I2QI side-central.jpg     # Derek Otway: skyline with trees and grass
-          side J5DMODTpAZc side-southwest.jpg   # Sachin Sandhu: aerial view of suburbs
-          side YfSdlU7Wmqo side-southeast.jpg   # Farnaz Kohankhaki: grass beside the water
-          side tir1BnM4BPM side-west.jpg        # G E O X D E M: people walking on a sidewalk
-          side CV9d_5H5KLc side-north.jpg       # Fred Amini: yellow autumn leaves
-          side m6fH9xcb3Og side-northeast.jpg   # Fred Amini: a river with a bridge
+          side photo-1656638706997-11ec84e134d9 side-central.jpg     # Derek Otway: downtown from the Strathearn lookout
+          side photo-1743630237434-b35596ae44b4 side-southwest.jpg   # Sachin Sandhu: aerial view of Edmonton suburbs
+          side photo-1603729758540-a4aab5cf1bbc side-southeast.jpg   # Farnaz Kohankhaki: golf course in the river valley
+          side photo-1601909508153-6a760ce8e965 side-west.jpg        # GEOXDEM: two people walking by a blue house
+          side photo-1667405068828-56ba5fd75755 side-north.jpg       # Fred Amini: yellow autumn leaves
+          side photo-1667405070574-dcfb1b9cd411 side-northeast.jpg   # Fred Amini: boat on the river at golden hour
           ls -la _site/assets/photos | grep side- || true
       - name: Add the LPT Realty logo (brokerage logo on every page, CREA DDF rule 6(c))
         run: |
