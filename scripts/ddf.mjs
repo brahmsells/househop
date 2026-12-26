@@ -225,6 +225,25 @@ for (const l of full) {
 if (PRICE_CACHE) { await mkdir(path.dirname(PRICE_CACHE), { recursive: true }); await writeFile(PRICE_CACHE, JSON.stringify(nextBook)); }
 console.log(`Price history: ${Object.values(nextBook).filter(h => h.prices.length > 1).length} homes with a price change.`);
 
+/* Open houses from the DDF® OpenHouse resource, the next 14 days only. If this feed has none, nothing changes. */
+try {
+  const ids = new Set(full.map(l => l.id)), byKey = {};
+  const todayISO = new Date().toISOString().slice(0, 10), until = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+  let url = `${API}/OpenHouse?$filter=${encodeURIComponent(`OpenHouseDate ge ${todayISO}`)}&$top=100`, n = 0, pages = 0;
+  while (url && pages++ < 60) {
+    const page = await get(url, bearer);
+    for (const o of page.value || []) {
+      const key = String(o.ListingKey || ""); if (!ids.has(key)) continue;
+      const day = String(o.OpenHouseDate || o.OpenHouseStartTime || "").slice(0, 10);
+      if (!day || day < todayISO || day > until || /cancel/i.test(o.OpenHouseStatus || "")) continue;
+      (byKey[key] ||= []).push([day, o.OpenHouseStartTime || "", o.OpenHouseEndTime || ""]); n++;
+    }
+    url = page["@odata.nextLink"] || null;
+  }
+  for (const l of full) if (byKey[l.id]) l.openHouses = byKey[l.id].sort((a, b) => (a[1] || a[0]).localeCompare(b[1] || b[0])).slice(0, 4);
+  console.log(`Open houses: ${n} in the next 14 days.`);
+} catch (e) { console.log("Open houses not available from this feed:", String(e.message).slice(0, 200)); }
+
 /* How each home's asking price per square foot compares with similar homes in the same place (added information) */
 const ppsfGroups = {};
 const keyOf = l => `${l.city === "Edmonton" && l.area ? l.area + ", Edmonton" : l.city}|${l.kind}`;
@@ -237,7 +256,8 @@ const placeOf = l => l.city === "Edmonton" && l.area ? `${l.area}, Edmonton` : l
 const short = l => ({
   i: l.id, m: l.mls, u: l.url, p: l.price, w: l.was, a: l.address, c: l.city, n: l.area, pl: placeOf(l), b: l.beds, ba: l.baths, s: l.size,
   k: l.kind, t: l.type, y: l.year, f: l.fee, fl: l.flags, ph: l.photos[0] || "", np: l.photos.length, o: l.office,
-  la: l.lat != null ? +(+l.lat).toFixed(5) : null, ln: l.lng != null ? +(+l.lng).toFixed(5) : null, d: l.listed
+  la: l.lat != null ? +(+l.lat).toFixed(5) : null, ln: l.lng != null ? +(+l.lng).toFixed(5) : null, d: l.listed,
+  ...(l.openHouses ? { oh: l.openHouses.slice(0, 2) } : {})
 });
 const homes = full.map(short);
 
@@ -268,14 +288,14 @@ const dayAge = h => h.d ? Math.floor((now - Date.parse(h.d)) / DAY) : 999;
 const HOP_RULES = {
   "under-350k": h => h.p <= 350000, "new-this-week": h => dayAge(h) <= 7, "price-drops": h => h.w > h.p,
   "big-yards": h => (h.fl || "").includes("y"), "suites": h => (h.fl || "").includes("s"), "walkouts": h => (h.fl || "").includes("w"),
-  "new-builds": h => (h.fl || "").includes("n"), "first-home": h => h.p <= 450000 && (h.b || 0) >= 2 && (!h.s || h.s >= 750)
+  "new-builds": h => (h.fl || "").includes("n"), "open-houses": h => !!(h.oh && h.oh.length), "first-home": h => h.p <= 450000 && (h.b || 0) >= 2 && (!h.s || h.s >= 750)
 };
 const hopCounts = Object.fromEntries(Object.entries(HOP_RULES).map(([k, f]) => [k, homes.filter(f).length]));
 const newest = [...homes].filter(h => h.ph).sort((a, b) => (b.d || "").localeCompare(a.d || "")).slice(0, 12);
 await write(path.join(DATA, "summary.json"), JSON.stringify({
   updated: stamp, count: homes.length, median: median(homes.map(h => h.p)),
   newWeek: homes.filter(h => daysOn(h) != null && daysOn(h) <= 7).length,
-  drops: homes.filter(h => h.w).length, hasDrops: homes.some(h => h.w), newest, hopCounts,
+  drops: homes.filter(h => h.w).length, hasDrops: homes.some(h => h.w), hasOpen: homes.some(h => h.oh), newest, hopCounts,
   dom: median(homes.map(daysOn).filter(x => x != null)),
   areas: areas.map(({ homes, ...a }) => a)
 }));

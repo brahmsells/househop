@@ -23,12 +23,15 @@
         <label>Built after<select name="built"><option value="">Any</option><option>1980</option><option>2000</option><option>2010</option><option>2015</option><option>2020</option></select></label>
         <label>Listed within<select name="days"><option value="">Any time</option><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days</option></select></label>
         <label>Street or keyword<input name="q" placeholder="e.g. 50 Street"></label>
+        <label>Close to work<select name="work" id="f-work"><option value="">Anywhere</option></select></label>
+        <label>Within<select name="wkm"><option value="5">5 km</option><option value="10" selected>10 km</option><option value="15">15 km</option><option value="20">20 km</option><option value="30">30 km</option></select></label>
+        <label>Near a school<select name="school"><option value="">No preference</option><option value="500">Within 500 m</option><option value="1000">Within 1 km</option><option value="2000">Within 2 km</option></select></label>
         <div class="checks">
           <label><input type="checkbox" name="fl" value="g"> Garage</label><label><input type="checkbox" name="fl" value="s"> Suite</label>
           <label><input type="checkbox" name="fl" value="w"> Walkout</label><label><input type="checkbox" name="fl" value="y"> Big yard</label>
           <label><input type="checkbox" name="fl" value="f"> Fireplace</label><label><input type="checkbox" name="fl" value="n"> New build</label>
         </div>
-        <p class="note" style="grid-column:1/-1;margin:0">Garage, suite, walkout, yard and fireplace come from the words in each listing. Always confirm with the listing.</p>
+        <p class="note" style="grid-column:1/-1;margin:0">Garage, suite, walkout, yard and fireplace come from the words in each listing. Always confirm with the listing. Distances are straight-line and approximate; school locations are from OpenStreetMap, so check each home's designated schools with Edmonton Public Schools or Edmonton Catholic Schools.</p>
       </div>
     </form>
   </div>
@@ -62,6 +65,8 @@
         </form>
       </div>
     </div>
-    <div id="map" role="region" aria-label="Map of the homes"></div>
+    <div class="map-wrap"><div id="map" role="region" aria-label="Map of the homes"></div>
+      <div class="map-tools"><button class="btn small" type="button" id="draw-btn" aria-pressed="false">Draw an area</button><button class="btn small ghost" type="button" id="draw-clear" hidden>Clear area</button><button class="btn small ghost" type="button" id="school-btn" aria-pressed="false">Schools</button></div>
+      <p class="map-hint" id="draw-hint" hidden>Press and drag around the area you want. Let go to search inside it.</p></div>
   </div>
 </div>

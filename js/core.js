@@ -12,6 +12,8 @@ const SITE = {
   accountsApi: "https://homesweetyeg-admin.brahmsells.workers.dev",   // sign-in codes, two-step sign-in and synced saved homes
   metaPixel: "",                     // Meta Pixel ID (numbers only); empty = no ad cookies, no banner
   googleAds: "",                     // "AW-123456789"
+  ga4: "",                           // Google Analytics 4 ID, "G-XXXXXXX": loads only after statistics consent
+  clarity: "",                       // Microsoft Clarity project ID (heatmaps): loads only after statistics consent
   googleAdsLeadLabel: "",            // the conversion label for "Lead"
   creaDestinationId: null,           // homesweetyeg.ca's own DDF destination ID, for CREA analytics (rule 5(c))
   rate: 0.045, years: 30             // example used for monthly costs
@@ -50,6 +52,7 @@ const HOPS = [
   { key: "suites", name: "Suites", test: h => (h.fl || "").includes("s") },
   { key: "walkouts", name: "Walkouts", test: h => (h.fl || "").includes("w") },
   { key: "new-builds", name: "New builds", test: h => (h.fl || "").includes("n") },
+  { key: "open-houses", name: "Open houses", test: h => !!(h.oh && h.oh.length), needsOpen: true },
   { key: "first-home", name: "First-home ready", test: h => h.p <= 450000 && (h.b || 0) >= 2 && (!h.s || h.s >= 750) }
 ];
 
@@ -99,6 +102,30 @@ function sideOf(h) {
   const b = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
   return b < 20 || b >= 312 ? "north" : b < 105 ? "northeast" : b < 180 ? "southeast" : b < 238 ? "southwest" : "west";
 }
+/* Open house times, shown in Edmonton time: "Sun 2–4 PM" */
+function ohParts(o) {
+  const [day, st, en] = o, tz = { timeZone: "America/Edmonton" };
+  const d = st && st.includes("T") ? new Date(st) : new Date(day + "T12:00:00-07:00");
+  const wd = d.toLocaleDateString("en-CA", { weekday: "short", ...tz }), date = d.toLocaleDateString("en-CA", { month: "short", day: "numeric", ...tz });
+  const t = x => x && x.includes("T") ? new Date(x).toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit", ...tz }).replace(":00", "").replace(/\s?([ap])\.?m\.?/i, (m, a) => " " + a.toUpperCase() + "M") : "";
+  return { wd, date, from: t(st), to: t(en) };
+}
+function ohShort(o) { const p = ohParts(o); return `${p.wd}${p.from ? " " + p.from.replace(/ [AP]M$/, "") + (p.to ? "–" + p.to : "") : ""}`; }
+/* Distances (straight line, km) and the main places people commute to. Approximate points. */
+function km(la1, ln1, la2, ln2) { const r = Math.PI / 180, a = Math.sin((la2 - la1) * r / 2) ** 2 + Math.cos(la1 * r) * Math.cos(la2 * r) * Math.sin((ln2 - ln1) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(a)); }
+const WORKPLACES = {
+  downtown: ["Downtown Edmonton", 53.5444, -113.4909], uofa: ["University of Alberta", 53.5232, -113.5263], nait: ["NAIT", 53.5687, -113.5045],
+  royalalex: ["Royal Alexandra Hospital", 53.5590, -113.4975], greynuns: ["Grey Nuns Hospital", 53.4625, -113.4300], misericordia: ["Misericordia Hospital", 53.5195, -113.6115],
+  wem: ["West Edmonton Mall", 53.5225, -113.6242], airport: ["Edmonton International Airport", 53.3097, -113.5800], nisku: ["Nisku", 53.3370, -113.5260],
+  refinery: ["Refinery Row (Strathcona)", 53.5310, -113.3640], acheson: ["Acheson", 53.5490, -113.7650], sherwood: ["Sherwood Park", 53.5412, -113.2957],
+  heartland: ["Industrial Heartland (Fort Sask.)", 53.7400, -113.1500], cfb: ["CFB Edmonton (Namao)", 53.6650, -113.4700]
+};
+const SCHOOL_KM = { "500": 0.5, "1000": 1, "2000": 2 };
+let SCHOOLS = null;
+const loadSchools = () => SCHOOLS || (SCHOOLS = getJSON("/data/schools.json").then(d => d.schools || []).catch(() => []));
+function nearestSchools(la, ln, list, n = 6) { return list.map(s => ({ ...s, d: km(la, ln, s.la, s.ln) })).sort((a, b) => a.d - b.d).slice(0, n); }
+function inPoly(la, ln, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [ai, bi] = poly[i], [aj, bj] = poly[j]; if ((bi > ln) !== (bj > ln) && la < (aj - ai) * (ln - bi) / (bj - bi) + ai) c = !c; } return c; }
+let CARD_EXTRA = null;   // a page can add a line to each card (the search page adds distance to work)
 function describeFilters(f) {
   const bits = [];
   if (f.min && f.max) bits.push(["min,max", `${moneyShort(f.min)} to ${moneyShort(f.max)}`]);
@@ -108,6 +135,9 @@ function describeFilters(f) {
   if (f.baths) bits.push(["baths", `${f.baths}+ baths`]);
   if (f.kind) bits.push(["kind", KIND[f.kind]]);
   if (f.side && SIDE_NAMES[f.side]) bits.push(["side", SIDE_NAMES[f.side] + " Edmonton"]);
+  if (f.poly) bits.push(["poly", "Area you drew"]);
+  if (f.work && WORKPLACES[f.work]) bits.push(["work", `Within ${f.wkm || 10} km of ${WORKPLACES[f.work][0]}`]);
+  if (f.school && SCHOOL_KM[f.school]) bits.push(["school", `School within ${f.school === "500" ? "500 m" : SCHOOL_KM[f.school] + " km"}`]);
   if (f.area) bits.push(["area", f.area]);
   else if (f.city) bits.push(["city", f.city]);
   (f.flags || []).forEach(k => bits.push(["flag:" + k, FLAG[k]]));
@@ -125,13 +155,13 @@ function facts(h) {
 }
 function card(h) {
   const saved = savedIds().includes(h.i);
-  const tags = [age(h) <= 7 && `<span class="tag new">New</span>`, h.w > h.p && `<span class="tag drop">Price drop</span>`].filter(Boolean).join("");
+  const tags = [age(h) <= 7 && `<span class="tag new">New</span>`, h.w > h.p && `<span class="tag drop">Price drop</span>`, h.oh && h.oh[0] && `<span class="tag open">Open ${esc(ohShort(h.oh[0]))}</span>`].filter(Boolean).join("");
   return `<article class="card" data-id="${esc(h.i)}">
     <a href="/home.html?id=${encodeURIComponent(h.i)}">
       <div class="ph">${h.ph ? `<img src="${esc(h.ph)}" alt="" loading="lazy" decoding="async">` : ""}<div class="tags">${tags}</div></div>
       <div class="body"><p class="price">${money(h.p)}${h.w > h.p ? `<span class="was">${money(h.w)}</span>` : ""}</p>
         <p class="facts">${esc(facts(h))}</p><p class="addr">${esc([h.a, h.pl || h.c || (h.n ? h.n + ", Edmonton" : "")].filter(Boolean).join(", ") || "Greater Edmonton")}</p>
-        <p class="monthly">About ${money(monthly(h))}/mo* est.</p></div>
+        <p class="monthly">About ${money(monthly(h))}/mo* est.</p>${CARD_EXTRA ? CARD_EXTRA(h) : ""}</div>
     </a>
     <button class="save" type="button" data-save="${esc(h.i)}" aria-pressed="${saved}" aria-label="Save ${esc(h.a)}">${saved ? "♥" : "♡"}</button>
     <p class="by"><span>Listed by ${esc(h.o)}</span>${badge(h.u)}</p>
@@ -387,6 +417,7 @@ function adSignal(name, category) {
   if (window.gtag) window.gtag("event", name === "Search" ? "search" : name === "Contact" ? "contact" : "view_item_list", category ? { item_list_name: category } : {});
 }
 (function ads() {
+  return;   // replaced by js/consent.js (statistics and advertising choices)
   const id = String(SITE.metaPixel || "").replace(/\D/g, ""), gid = /^AW-\d+$/.test(SITE.googleAds.trim()) ? SITE.googleAds.trim() : "";
   const load = () => {
     if (id && !window.fbq) {
@@ -687,5 +718,31 @@ const ACCT = {
       if (JSON.stringify(d) !== JSON.stringify(user.data || {})) ACCT.api("/data", { data: d }, "PUT").catch(() => {});
       document.dispatchEvent(new CustomEvent("acct", { detail: user }));
     } catch {}
+  });
+})();
+
+/* ===== The app: install Home Sweet YEG on a phone's home screen ===== */
+(function () {
+  if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) { document.documentElement.classList.add("in-app"); if (!sessionStorage.getItem("hhAppSeen")) { sessionStorage.setItem("hhAppSeen", 1); stat("app/open"); } return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+  let prompt = null;
+  const show = () => $$("[data-app]").forEach(b => b.hidden = false);
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); prompt = e; show(); });
+  addEventListener("appinstalled", () => { stat("app/installed"); $$("[data-app]").forEach(b => b.hidden = true); });
+  document.addEventListener("DOMContentLoaded", () => {
+    const nav = $("#nav"); if (!nav) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "nav-app"; b.dataset.app = ""; b.hidden = true; b.textContent = "Get the app";
+    nav.append(b);
+    if (ios) show();
+    b.addEventListener("click", async () => {
+      stat("app/tap");
+      if (prompt) { prompt.prompt(); const r = await prompt.userChoice.catch(() => null); prompt = null; if (r && r.outcome === "accepted") b.hidden = true; return; }
+      const box = document.createElement("div"); box.className = "app-how"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Add Home Sweet YEG to your home screen");
+      box.innerHTML = `<button class="pop-x" type="button" aria-label="Close"></button><b>Add Home Sweet YEG to your home screen</b>
+        <ol><li>Tap the <b>Share</b> button at the bottom of Safari (the square with an arrow).</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. It opens like an app, full screen.</li></ol>`;
+      document.body.append(box); $(".pop-x", box).onclick = () => box.remove();
+    });
   });
 })();

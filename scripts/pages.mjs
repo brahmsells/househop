@@ -105,7 +105,7 @@ const footer = `<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879
 function page(meta, body, path) {
   const [title, desc, scripts = "", opts = ""] = meta.split("|").map(s => s.trim());
   const canon = path === "index.html" ? "" : path === "area" ? "area/{{slug}}/" : path;
-  const js = ["core", "notes", "motion", ...scripts.split(",").map(s => s.trim()).filter(Boolean)];
+  const js = ["core", "consent", "notes", "motion",...scripts.split(",").map(s => s.trim()).filter(Boolean)];
   const leaflet = /leaflet/.test(opts);
   return `<!doctype html>
 <html lang="en-CA">

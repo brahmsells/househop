@@ -17,6 +17,7 @@
           <button class="btn ghost small" type="button" id="h-share">Share</button>
         </div>
         <div class="listed-by"><span id="h-office"></span><span id="h-badge"></span></div>
+        <div class="oh-box" id="h-open" hidden></div>
         <h2 style="font-size:22px">About this home</h2>
         <p class="remarks" id="h-remarks"></p>
         <dl class="facts-table" id="h-table"></dl>
@@ -26,6 +27,13 @@
           <p class="note" style="margin:0 0 12px">Added by Home Sweet YEG from today's asking prices. Not part of the listing, and not an appraisal.</p>
           <div id="h-compare-bar"></div>
           <div id="h-history"></div>
+        </div>
+        <div class="panel" id="h-near">
+          <p class="hh-tag">Home Sweet YEG insight</p>
+          <h2 style="font-size:20px;margin-bottom:4px">Schools and your commute</h2>
+          <p class="note" style="margin:0 0 12px">Straight-line distances, added by Home Sweet YEG. School locations are from OpenStreetMap. Check this home's designated schools with <a href="https://www.epsb.ca/schools/findaschool/" target="_blank" rel="noopener">Edmonton Public Schools</a> or <a href="https://www.ecsd.net/" target="_blank" rel="noopener">Edmonton Catholic Schools</a>.</p>
+          <div class="near-grid"><div><h3 class="near-h">Closest schools</h3><ol class="school-list" id="h-schools"><li class="note">Finding schools…</li></ol></div>
+          <div><h3 class="near-h">How far to work</h3><label class="lbl" for="h-work">Where do you work?</label><select id="h-work"><option value="">Choose a place</option></select><p class="commute-out" id="h-work-out"></p></div></div>
         </div>
         <div class="panel" id="h-monthly">
           <h2 style="font-size:20px;margin-bottom:6px">Estimated monthly cost</h2>

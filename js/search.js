@@ -13,7 +13,7 @@
   };
   document.addEventListener("pointerover", e => { const c = e.target.closest("#results .card"); if (c) light(c.dataset.id); });
   document.addEventListener("pointerout", e => { const c = e.target.closest("#results .card"); if (c && !c.contains(e.relatedTarget)) light(null); });
-  const state = { hop: "", city: "", area: "", side: "" };
+  const state = { hop: "", city: "", area: "", side: "", poly: null };
 
   // Price choices
   const prices = [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 800, 900, 1000, 1250, 1500, 2000, 3000].map(k => k * 1000);
@@ -37,14 +37,15 @@
   areaNames.filter(a => count["a:" + a] >= 3).sort().forEach(a => gA.append(new Option(`${a} (${count["a:" + a]})`, "a:" + a)));
   F.place.append(gT, gA);
 
-  $("#hops").innerHTML = HOPS.filter(h => !h.needsDrops || hasDrops).map(h => `<li><button class="chip" type="button" data-hop="${h.key}" aria-pressed="false">${esc(h.name)}</button></li>`).join("");
+  $("#hops").innerHTML = HOPS.filter(h => (!h.needsDrops || hasDrops) && (!h.needsOpen || all.some(x => x.oh))).map(h => `<li><button class="chip" type="button" data-hop="${h.key}" aria-pressed="false">${esc(h.name)}</button></li>`).join("");
   if (!hasDrops) F.sort.querySelector("[value=drop]").remove();
 
   /* Read filters from the address bar */
   function fromURL() {
     const q = new URLSearchParams(location.search);
     form.reset();
-    ["min", "max", "beds", "kind", "sort", "baths", "size", "fee", "built", "days", "q"].forEach(k => { if (q.get(k) != null && F[k]) setVal(F[k], q.get(k)); });
+    ["min", "max", "beds", "kind", "sort", "baths", "size", "fee", "built", "days", "q", "work", "wkm", "school"].forEach(k => { if (q.get(k) != null && F[k]) setVal(F[k], q.get(k)); });
+    state.poly = null; try { const pp = q.get("poly"); if (pp) { const pts = pp.split("~").map(x => x.split("_").map(Number)); if (pts.length >= 3 && pts.every(p => p.length === 2 && p.every(isFinite))) state.poly = pts; } } catch {}
     $$("[name=fl]", form).forEach(c => c.checked = (q.get("fl") || "").includes(c.value));
     state.city = q.get("city") || ""; state.area = q.get("area") || ""; state.hop = q.get("hop") || ""; state.side = SIDE_NAMES[q.get("side")] ? q.get("side") : "";
     if (q.get("say")) { $("#say").value = q.get("say"); applyWords(q.get("say"), false); }
@@ -63,7 +64,9 @@
   function toURL() {
     const q = new URLSearchParams();
     if (state.area) { q.set("area", state.area); q.set("city", "Edmonton"); } else if (state.city) q.set("city", state.city);
-    ["min", "max", "beds", "kind", "baths", "size", "fee", "built", "days", "q"].forEach(k => { if (F[k].value) q.set(k, F[k].value); });
+    ["min", "max", "beds", "kind", "baths", "size", "fee", "built", "days", "q", "work", "school"].forEach(k => { if (F[k].value) q.set(k, F[k].value); });
+    if (F.work.value && F.wkm.value !== "10") q.set("wkm", F.wkm.value);
+    if (state.poly) q.set("poly", state.poly.map(p => p.map(v => v.toFixed(4)).join("_")).join("~"));
     if (F.sort.value !== "new") q.set("sort", F.sort.value);
     const fl = $$("[name=fl]:checked", form).map(c => c.value).join(""); if (fl) q.set("fl", fl);
     if (state.hop) q.set("hop", state.hop);
@@ -74,7 +77,8 @@
   }
   const current = () => ({
     city: state.city, area: state.area, min: +F.min.value || 0, max: +F.max.value || 0, beds: +F.beds.value || 0, kind: F.kind.value,
-    baths: +F.baths.value || 0, flags: $$("[name=fl]:checked", form).map(c => c.value), hop: state.hop, side: state.side
+    baths: +F.baths.value || 0, flags: $$("[name=fl]:checked", form).map(c => c.value), hop: state.hop, side: state.side,
+    poly: state.poly, work: F.work.value, wkm: +F.wkm.value || 10, school: F.school.value
   });
 
   /* Plain words → filters, shown as chips that can be removed */
@@ -107,6 +111,9 @@
     else if (k === "area" || k === "city") { state.area = ""; state.city = ""; syncPlace(); }
     else if (k === "hop") state.hop = "";
     else if (k === "side") state.side = "";
+    else if (k === "poly") { state.poly = null; drawPoly(); }
+    else if (k === "work") F.work.value = "";
+    else if (k === "school") F.school.value = "";
     else F[k].value = "";
     update(true);
   });
@@ -114,6 +121,9 @@
   /* Filter and sort */
   function match(h, f) {
     if (f.side && sideOf(h) !== f.side) return false;
+    if (f.poly && !(h.la != null && inPoly(h.la, h.ln, f.poly))) return false;
+    if (f.work && WORKPLACES[f.work]) { const w = WORKPLACES[f.work]; if (h.la == null || km(h.la, h.ln, w[1], w[2]) > f.wkm) return false; }
+    if (f.school && SCHOOL_KM[f.school] && schoolList) { if (h.la == null || !nearSchool(h, SCHOOL_KM[f.school])) return false; }
     if (f.area && h.n !== f.area) return false;
     if (!f.area && f.city && h.c !== f.city) return false;
     if (f.min && h.p < f.min) return false;
@@ -161,6 +171,7 @@
     map = L.map("map", { preferCanvas: true, scrollWheelZoom: true, dragging: !L.Browser.mobile, tap: !L.Browser.mobile }).setView([53.5461, -113.4938], 10);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     layer = L.layerGroup().addTo(map);
+    hookDraw(); setTimeout(drawPoly, 0);
   }
   function drawMap() {
     ensureMap(); if (!map) return;
@@ -191,6 +202,7 @@
     $("#map-toggle").textContent = on ? "List" : "Map";
     if (on) drawMap();
   }
+  const _ensure = ensureMap;
 
   /* Events */
   form.addEventListener("change", e => {
@@ -216,8 +228,83 @@
     $("#save-search").textContent = "Saved ✓ (see My homes)";
   });
 
+  /* Close to work */
+  Object.entries(WORKPLACES).forEach(([k, w]) => F.work.add(new Option(w[0], k)));
+  CARD_EXTRA = h => {
+    const w = WORKPLACES[F.work.value]; if (!w || h.la == null) return "";
+    return `<p class="commute">${km(h.la, h.ln, w[1], w[2]).toFixed(1)} km to ${esc(w[0])}</p>`;
+  };
+  /* Schools: a coarse grid so thousands of homes can be checked against hundreds of schools quickly */
+  let schoolList = null, grid = null;
+  const cell = (la, ln) => Math.floor(la / .02) + ":" + Math.floor(ln / .03);
+  function nearSchool(h, r) {
+    const cla = Math.floor(h.la / .02), cln = Math.floor(h.ln / .03);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const s of grid[(cla + a) + ":" + (cln + b)] || []) if (km(h.la, h.ln, s.la, s.ln) <= r) return true;
+    return false;
+  }
+  async function needSchools() {
+    if (schoolList) return schoolList;
+    schoolList = await loadSchools(); grid = {};
+    schoolList.forEach(s => (grid[cell(s.la, s.ln)] ||= []).push(s));
+    return schoolList;
+  }
+  F.school.addEventListener("change", async () => { if (F.school.value) { await needSchools(); update(true); } });
+  F.wkm.addEventListener("change", () => { if (!F.work.value) return; });
+
+  /* Draw an area on the map */
+  let polyLayer = null, drawing = false, path = [], trace = null, schoolLayer = null;
+  function drawPoly() {
+    if (!map) return;
+    if (polyLayer) { polyLayer.remove(); polyLayer = null; }
+    if (state.poly) polyLayer = L.polygon(state.poly, { color: "#B8975A", weight: 2, fillColor: "#B8975A", fillOpacity: .08, interactive: false }).addTo(map);
+    $("#draw-clear").hidden = !state.poly;
+  }
+  function setDraw(on) {
+    drawing = on; $("#draw-btn").setAttribute("aria-pressed", on); $("#draw-btn").textContent = on ? "Cancel drawing" : "Draw an area";
+    $("#draw-hint").hidden = !on; $("#map").classList.toggle("drawing", on);
+    if (!map) return;
+    on ? (map.dragging.disable(), map.boxZoom && map.boxZoom.disable()) : (!L.Browser.mobile && map.dragging.enable());
+  }
+  function hookDraw() {
+    const el = map.getContainer();
+    el.addEventListener("pointerdown", e => {
+      if (!drawing) return; e.preventDefault(); el.setPointerCapture(e.pointerId);
+      path = [map.mouseEventToLatLng(e)];
+      trace = L.polyline(path, { color: "#B8975A", weight: 3 }).addTo(map);
+    });
+    el.addEventListener("pointermove", e => {
+      if (!drawing || !trace) return;
+      const p = map.mouseEventToLatLng(e), last = path[path.length - 1];
+      if (map.latLngToContainerPoint(p).distanceTo(map.latLngToContainerPoint(last)) > 6) { path.push(p); trace.setLatLngs(path); }
+    });
+    const finish = () => {
+      if (!drawing || !trace) return;
+      trace.remove(); trace = null;
+      if (path.length >= 3) {
+        const step = Math.max(1, Math.ceil(path.length / 40));
+        state.poly = path.filter((_, i) => i % step === 0).map(p => [p.lat, p.lng]);
+        stat("tool/draw");
+      }
+      path = []; setDraw(false); drawPoly(); update(true);
+    };
+    el.addEventListener("pointerup", finish); el.addEventListener("pointercancel", finish);
+  }
+  $("#draw-btn").addEventListener("click", () => { if (!$("#split").classList.contains("map-on") && !matchMedia("(min-width: 961px)").matches) setMap(true); setDraw(!drawing); });
+  $("#draw-clear").addEventListener("click", () => { state.poly = null; drawPoly(); update(true); });
+  $("#school-btn").addEventListener("click", async () => {
+    const on = $("#school-btn").getAttribute("aria-pressed") !== "true";
+    $("#school-btn").setAttribute("aria-pressed", on);
+    if (schoolLayer) { schoolLayer.remove(); schoolLayer = null; }
+    if (!on || !map) return;
+    const list = await needSchools();
+    schoolLayer = L.layerGroup(list.map(sc => L.circleMarker([sc.la, sc.ln], { radius: 5, weight: 1.5, color: "#fff", fillColor: "#3B6EA8", fillOpacity: 1 })
+      .bindPopup(`<b>${esc(sc.n)}</b>${sc.g ? `<br>${esc(sc.g)}` : ""}${sc.o ? `<br><small>${esc(sc.o)}</small>` : ""}`))).addTo(map);
+    stat("tool/schools");
+  });
+
   fromURL();
-  if ([...form.querySelectorAll(".more-f select, .more-f input:not([type=checkbox])")].some(x => x.value) || $$("[name=fl]:checked", form).length) $("#more").click();
+  if ([...form.querySelectorAll(".more-f select:not([name=wkm]), .more-f input:not([type=checkbox])")].some(x => x.value) || $$("[name=fl]:checked", form).length) $("#more").click();
+  if (F.school.value) await needSchools();
   update(true);
   if (matchMedia("(min-width: 961px)").matches) drawMap();
 })();

@@ -57,6 +57,24 @@
   $("#h-office").textContent = `Listed by ${l.office}`;
   $("#h-badge").innerHTML = badge(l.url);
   $("#h-remarks").textContent = l.remarks || "The listing has no description.";
+  // Open houses (from the listing feed), in Edmonton time
+  if (l.openHouses && l.openHouses.length) {
+    $("#h-open").hidden = false;
+    $("#h-open").innerHTML = `<b>Open house</b>` + l.openHouses.map(o => { const p = ohParts(o); return `<span>${esc(p.wd)} ${esc(p.date)}${p.from ? `, ${esc(p.from)}${p.to ? "–" + esc(p.to) : ""}` : ""}</span>`; }).join("") +
+      `<a class="btn small ghost" href="#book">Go with Brahm</a>`;
+  }
+  // Schools nearby and distance to work
+  if (l.lat != null) {
+    loadSchools().then(list => {
+      const near = nearestSchools(+l.lat, +l.lng, list, 6);
+      $("#h-schools").innerHTML = near.length ? near.map(sc => `<li><b>${esc(sc.n)}</b><span>${sc.d < 1 ? Math.round(sc.d * 1000 / 10) * 10 + " m" : sc.d.toFixed(1) + " km"}${sc.g ? " · " + esc(sc.g) : ""}${sc.o ? " · " + esc(sc.o) : ""}</span></li>`).join("") : `<li class="note">No school data for this spot yet.</li>`;
+    });
+    Object.entries(WORKPLACES).forEach(([k, w]) => $("#h-work").add(new Option(w[0], k)));
+    const saved = store.get("hhWork", ""); if (WORKPLACES[saved]) $("#h-work").value = saved;
+    const showWork = () => { const w = WORKPLACES[$("#h-work").value]; $("#h-work-out").innerHTML = w ? `<b>${km(+l.lat, +l.lng, w[1], w[2]).toFixed(1)} km</b> straight-line to ${esc(w[0])}. <a href="https://www.google.com/maps/dir/?api=1&origin=${+l.lat},${+l.lng}&destination=${w[1]},${w[2]}" target="_blank" rel="noopener">See drive and transit times</a>` : ""; };
+    $("#h-work").addEventListener("change", () => { store.set("hhWork", $("#h-work").value); showWork(); stat("tool/commute"); });
+    showWork();
+  } else $("#h-near").hidden = true;
   const rows = [["Type", l.type], ["Built", l.year], ["Condo fee", l.fee ? money(l.fee) + "/mo" : ""], ["Listed", l.listed ? new Date(l.listed + "T12:00").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" }) : ""],
     ["Days on Home Sweet YEG", l.listed ? age(h) : ""], ["MLS® number", l.mls], ["Mentioned in the listing", [...(l.flags || "")].map(k => FLAG[k]).filter(Boolean).join(", ")]];
   $("#h-table").innerHTML = rows.filter(r => r[1] !== "" && r[1] != null).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");

@@ -42,7 +42,7 @@
 (function () {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let box, data, last, filter = "", opening = false;
-  const CHIPS = [["", "All homes"], ...HOPS.filter(h => !h.needsDrops).map(h => [h.key, h.name])];
+  const CHIPS = [["", "All homes"], ...HOPS.filter(h => !h.needsDrops && !h.needsOpen).map(h => [h.key, h.name])];
   const homes = () => data || (data = getJSON("/data/index.json").then(d => [...d.homes].sort((a, b) => (b.d || "").localeCompare(a.d || ""))));
   function build() {
     box = document.createElement("div");
