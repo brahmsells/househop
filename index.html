@@ -13,8 +13,8 @@
 <link rel="icon" href="/assets/icon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png?v=4">
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/stone.jpg" as="image">
-<link rel="stylesheet" href="/css/hop.css?v=202612260711">
-<link rel="stylesheet" href="/css/dark.css?v=202612260711">
+<link rel="stylesheet" href="/css/hop.css?v=202612260736">
+<link rel="stylesheet" href="/css/dark.css?v=202612260736">
 <script>try{if(localStorage.getItem("hhTheme2")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]')?.setAttribute("content","#0B1424")}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Home Sweet YEG","description":"Edmonton's house-hunting engine: homes for sale across Greater Edmonton, updated every hour.","url":"https://homesweetyeg.ca/","potentialAction":{"@type":"SearchAction","target":"https://homesweetyeg.ca/search.html?say={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"RealEstateAgent","name":"Brahm Josan, LPT Realty","url":"https://homesweetyeg.ca/","telephone":"+1-587-987-0803","email":"brahmsells@gmail.com","parentOrganization":{"@type":"Organization","name":"LPT Realty"},"areaServed":[{"@type":"City","name":"Edmonton"},{"@type":"City","name":"St. Albert"},{"@type":"City","name":"Sherwood Park"},{"@type":"City","name":"Spruce Grove"},{"@type":"City","name":"Stony Plain"},{"@type":"City","name":"Leduc"},{"@type":"City","name":"Beaumont"},{"@type":"City","name":"Fort Saskatchewan"},{"@type":"City","name":"Devon"},{"@type":"City","name":"Morinville"}],"sameAs":["https://brahmsells.com"]}]}</script>
 </head>
@@ -35,17 +35,19 @@
 </div></header>
 <main id="main">
 <section class="slab">
+  <figure class="window" role="img" aria-label="Downtown Edmonton and the Walterdale Bridge"><div class="window-photo"></div></figure>
   <div class="wrap slab-grid">
     <div class="slab-copy">
       <h1 class="carved">Find your place in&nbsp;Edmonton.</h1>
       <p class="lead">Edmonton&rsquo;s house-hunting engine. Updated every hour. Free to&nbsp;use.</p>
+      <div class="hero-ctas"><a class="btn primary" href="/search.html" data-hunt>See homes now</a><a class="btn ghost" href="#tell">Tell me what you&rsquo;re looking for</a></div>
       <form class="say" action="/search.html" role="search" data-hop-to>
-        <label class="say-label" for="q">Describe the home you want</label>
+        <label class="say-label" for="q">Or describe the home you want</label>
         <div class="say-row"><input id="q" name="say" placeholder="3 bed with a garage under $450k in Leduc" autocomplete="off" enterkeyhint="search"><button class="btn go" type="submit">Search</button></div>
       </form>
-      <p class="hero-links"><a href="/search.html" data-hunt>See homes now</a><a href="#tell">Tell me what you&rsquo;re looking for</a></p>
     </div>
     <div class="hero-stats" aria-live="polite">
+      <span class="live">Live</span>
       <dl class="figs">
         <div><dt>Homes live</dt><dd id="s-count">–</dd></div>
         <div><dt>New in 7 days</dt><dd id="s-new">–</dd></div>
@@ -56,6 +58,7 @@
     </div>
   </div>
 </section>
+<div class="to-sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
 <div class="sky">
 
 <section class="band" id="resume" hidden style="padding-bottom:0"><div class="wrap">
@@ -66,14 +69,14 @@
 <section class="band"><div class="wrap">
   <div class="head-row" data-reveal><div><span class="eyebrow">Start the hunt</span><h2 class="h-xl">What are you hunting for?</h2></div></div>
   <div class="hopgrid" id="hopgrid">
-    <a class="hoptile t1" data-reveal data-hop-to data-hop="first-home" href="/search.html?hop=first-home"><div><b>First-home ready</b><span class="go-count" data-count="first-home">See homes</span></div></a>
-    <a class="hoptile t2" data-reveal data-hop-to data-hop="new-this-week" href="/search.html?hop=new-this-week"><div><b>New this week</b><span class="go-count" data-count="new-this-week">See homes</span></div></a>
-    <a class="hoptile t3" data-reveal data-hop-to data-hop="price-drops" href="/search.html?hop=price-drops"><div><b>Price drops</b><span class="go-count" data-count="price-drops">See homes</span></div></a>
-    <a class="hoptile t4" data-reveal data-hop-to data-hop="big-yards" href="/search.html?hop=big-yards"><div><b>Big yards</b><span class="go-count" data-count="big-yards">See homes</span></div></a>
-    <a class="hoptile t5" data-reveal data-hop-to data-hop="suites" href="/search.html?hop=suites"><div><b>Suites</b><span class="go-count" data-count="suites">See homes</span></div></a>
-    <a class="hoptile t6" data-reveal data-hop-to data-hop="walkouts" href="/search.html?hop=walkouts"><div><b>Walkouts</b><span class="go-count" data-count="walkouts">See homes</span></div></a>
-    <a class="hoptile t7" data-reveal data-hop-to data-hop="new-builds" href="/search.html?hop=new-builds"><div><b>New builds</b><span class="go-count" data-count="new-builds">See homes</span></div></a>
-    <a class="hoptile t8" data-reveal data-hop-to data-hop="under-350k" href="/search.html?hop=under-350k"><div><b>Under $350K</b><span class="go-count" data-count="under-350k">See homes</span></div></a>
+    <a class="hoptile t1" data-reveal data-hop-to data-hop="first-home" href="/search.html?hop=first-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>First-home ready</b><span class="go-count" data-count="first-home">See homes</span></div></a>
+    <a class="hoptile t2" data-reveal data-hop-to data-hop="new-this-week" href="/search.html?hop=new-this-week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><div><b>New this week</b><span class="go-count" data-count="new-this-week">See homes</span></div></a>
+    <a class="hoptile t3" data-reveal data-hop-to data-hop="price-drops" href="/search.html?hop=price-drops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg><div><b>Price drops</b><span class="go-count" data-count="price-drops">See homes</span></div></a>
+    <a class="hoptile t4" data-reveal data-hop-to data-hop="big-yards" href="/search.html?hop=big-yards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-5M7 16h10l-5-12z"/></svg><div><b>Big yards</b><span class="go-count" data-count="big-yards">See homes</span></div></a>
+    <a class="hoptile t5" data-reveal data-hop-to data-hop="suites" href="/search.html?hop=suites"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><div><b>Suites</b><span class="go-count" data-count="suites">See homes</span></div></a>
+    <a class="hoptile t6" data-reveal data-hop-to data-hop="walkouts" href="/search.html?hop=walkouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-4h5v-4h5V8h3"/></svg><div><b>Walkouts</b><span class="go-count" data-count="walkouts">See homes</span></div></a>
+    <a class="hoptile t7" data-reveal data-hop-to data-hop="new-builds" href="/search.html?hop=new-builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h12M4 5l12 0-6 6M16 5v6M14 11h4v3h-4z"/></svg><div><b>New builds</b><span class="go-count" data-count="new-builds">See homes</span></div></a>
+    <a class="hoptile t8" data-reveal data-hop-to data-hop="under-350k" href="/search.html?hop=under-350k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><div><b>Under $350K</b><span class="go-count" data-count="under-350k">See homes</span></div></a>
   </div>
 </div></section>
 
@@ -281,11 +284,11 @@
   <p class="fine">The information contained on this site is based in whole or in part on information that is provided by members of The Canadian Real Estate Association (CREA), who are responsible for its accuracy. CREA reproduces and distributes this information as a service for its members and assumes no responsibility for its accuracy. Data is deemed reliable but is not guaranteed accurate by the REALTORS® Association of Edmonton.</p>
   <p class="fine">© 2026 Josan Realty Group Ltd. All rights reserved. Home Sweet YEG™ is a trademark of Josan Realty Group Ltd. Josan Realty Group Ltd. is not a brokerage. <a href="/legal.html">Terms of use</a></p>
 </div></footer>
-<script src="/js/core.js?v=202612260711"></script>
-<script src="/js/notes.js?v=202612260711"></script>
-<script src="/js/motion.js?v=202612260711"></script>
-<script src="/js/city.js?v=202612260711"></script>
-<script src="/js/index.js?v=202612260711"></script>
+<script src="/js/core.js?v=202612260736"></script>
+<script src="/js/notes.js?v=202612260736"></script>
+<script src="/js/motion.js?v=202612260736"></script>
+<script src="/js/city.js?v=202612260736"></script>
+<script src="/js/index.js?v=202612260736"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://homesweetyeg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

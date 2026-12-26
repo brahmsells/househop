@@ -1,4 +1,4 @@
-/* Motion: a thin scroll line, groups that rise in once, the guide drawing itself. No parallax, no tilt.
+/* Motion: the city drifts behind the hero, a thin scroll line, groups that rise in once, the guide drawing itself.
    Everything here is skipped for people who prefer reduced motion, and on touch where it doesn't apply. */
 (function () {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -12,6 +12,13 @@
     requestAnimationFrame(() => {
       const h = document.documentElement.scrollHeight - innerHeight;
       bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      // the hero: the city drifts and slowly pushes in as you scroll, the words lift away
+      const y = scrollY, vh = innerHeight;
+      if (y < vh * 1.3) {
+        const w = $(".slab .window"), c = $(".slab .slab-copy"), k = Math.min(1, y / vh);
+        if (w) w.style.transform = `translate3d(0, ${(y * .3).toFixed(1)}px, 0) scale(${(1 + k * .06).toFixed(4)})`;
+        if (c) { c.style.transform = `translate3d(0, ${(y * -.08).toFixed(1)}px, 0)`; c.style.opacity = String(Math.max(0, 1 - Math.max(0, k - .3) * 1.4)); }
+      }
       ticking = false;
     });
   };
@@ -34,7 +41,7 @@
   });
   if (fine) {
     /* Tiles and cards lean a touch toward the pointer, with a soft light that follows it */
-    const TILT = ".hoptile, .trend a, .town, .card";
+    const TILT = ".hoptile, .trend a, .town, .card, .hero-stats";
     document.addEventListener("pointermove", e => {
       const t = e.target.closest(TILT); if (!t) return;
       const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;

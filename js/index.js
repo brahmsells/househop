@@ -95,8 +95,8 @@
     requestAnimationFrame(() => {
       box.classList.add(calm ? "shown" : "closing");
       if (calm) { done(); return; }
-      setTimeout(() => { box.classList.add("shown"); box.classList.remove("closing"); box.classList.add("parting"); }, 520);
-      setTimeout(done, 1350);
+      setTimeout(() => { box.classList.add("shown"); box.classList.remove("closing"); box.classList.add("parting"); }, 1050);
+      setTimeout(done, 2150);
     });
     function done() { opening = false; box.classList.remove("parting"); $(".hunt-x", box).focus({ preventScroll: true }); }
     if (typeof stat === "function") stat("hunt/open");

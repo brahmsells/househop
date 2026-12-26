@@ -426,13 +426,13 @@ function doors(state) {
   try { if (sessionStorage.getItem("hhRise")) { sessionStorage.removeItem("hhRise"); arriving = !calm; document.documentElement.classList.add("rise"); } } catch {}
   if (arriving) document.addEventListener("DOMContentLoaded", () => {
     const d = doors(); d.classList.add("shut");
-    requestAnimationFrame(() => setTimeout(() => { d.classList.add("opening"); d.classList.remove("shut"); setTimeout(() => d.remove(), 1000); }, 260));
+    requestAnimationFrame(() => setTimeout(() => { d.classList.add("opening"); d.classList.remove("shut"); setTimeout(() => d.remove(), 1500); }, 560));
   });
   function hop(url) {
     if (calm) { location.href = url; return; }
     try { sessionStorage.setItem("hhRise", "1"); } catch {}
     const d = doors(); void d.offsetWidth; d.classList.add("shut");
-    setTimeout(() => { location.href = url; }, 640);
+    setTimeout(() => { location.href = url; }, 980);
   }
   document.addEventListener("click", e => {
     const a = e.target.closest("a[data-hop-to]");

@@ -112,6 +112,10 @@ html[data-theme="dark"] .card:hover { border-color: var(--line); }
 html[data-theme="dark"] .hunt-panels i { background: var(--card); }
 html[data-theme="dark"] .hunt-x { border: 1px solid var(--line); }
 html[data-theme="dark"] .ghost-card .body i { background: var(--card); }
+html[data-theme="dark"] .slab .hero-stats { border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 82%, transparent); }
+html[data-theme="dark"] .hero-stats .live { color: var(--soft); }
+html[data-theme="dark"][data-theme="dark"] .slab .hero-stats { border-color: var(--line); }
+html[data-theme="dark"] .cloud { background: color-mix(in srgb, var(--card) 0%, transparent) !important; }
 
 /* ===== Dark granite: the same stone under evening light ===== */
 html[data-theme="dark"] {
