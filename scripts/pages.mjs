@@ -119,7 +119,7 @@ ${body.trim()}
 ${gate}
 ${footer}
 ${leaflet ? '<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>\n' : ""}${js.map(s => `<script src="/js/${s}.js?v=${V}"></script>`).join("\n")}
-<script data-goatcounter="https://househop.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://homesweetyeg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `.replaceAll("{{brokerage}}", "LPT Realty");
