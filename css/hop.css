@@ -1424,3 +1424,4 @@ html.hunt-on { overflow: hidden; }
   .words .w { opacity: 1 !important; transform: none !important; }
   .lean { transform: none !important; }
 }
+.card .save { width: 46px !important; height: 46px !important; }
