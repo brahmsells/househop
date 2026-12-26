@@ -1327,3 +1327,6 @@ html.loaded [data-reveal].seen { opacity: 1; transform: none; }
 }
 .doors .mark { transition: opacity .3s var(--ease) .36s !important; }
 .doors.opening .mark { transition: opacity .18s var(--ease) !important; }
+/* The headline keeps its own reveal: a soft left-to-right unveil with a lift (never left hidden) */
+.slab .slab-copy > h1, .slab .slab-copy > h1.carve-in { clip-path: none; animation: head-in .9s var(--ease-out) .05s both !important; }
+@keyframes head-in { from { opacity: 0; transform: translateY(18px); clip-path: inset(-10% 100% -10% 0); } 60% { clip-path: inset(-10% -3% -10% 0); } to { opacity: 1; transform: none; clip-path: inset(-10% -3% -10% 0); } }
