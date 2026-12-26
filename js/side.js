@@ -76,7 +76,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     const gold = getComputedStyle(document.documentElement).getPropertyValue("--gold").trim() || "#B8975A";
     pts.forEach(h => L.circleMarker([h.la, h.ln], { radius: 5, weight: 1, color: "#1A2A3A", fillColor: gold, fillOpacity: .9 })
-      .bindPopup(`<a href="/home.html?id=${encodeURIComponent(h.i)}"><b>${money(h.p)}</b><br>${esc(h.a)}</a><br>${h.b ?? "–"} bd · ${h.ba ?? "–"} ba`).addTo(map));
+      .bindPopup(() => `<div class="pop"><a href="/home.html?id=${encodeURIComponent(h.i)}"><b>${money(h.p)}</b><br>${esc(h.a)}</a><br>${esc(facts(h))}<br><small>Listed by ${esc(h.o)}</small> ${badge(h.u)}</div>`).addTo(map));
     if (pts.length) map.fitBounds(L.latLngBounds(pts.map(h => [h.la, h.ln])), { padding: [20, 20] }); else map.setView([53.5461, -113.4938], 11);
   }
 })();

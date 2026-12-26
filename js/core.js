@@ -23,7 +23,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} if (SYNC_KEYS.includes(k) && window.acctChanged) window.acctChanged(); }
 };
-const SYNC_KEYS = ["hhSaved", "hhSavedData", "hhSearches", "hhCompare"];
+const SYNC_KEYS = ["hhSaved", "hhSearches", "hhCompare"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = n => n == null ? "" : "$" + Math.round(n).toLocaleString("en-CA");
 const moneyShort = n => n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e7 ? 0 : 2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(n / 1e3) + "K";
@@ -655,17 +655,17 @@ const ACCT = {
     $$("[data-signin]").forEach(a => { a.textContent = u ? (u.name ? u.name.split(" ")[0] : "Account") : "Sign in"; a.href = u ? "/account.html" : "/login.html"; a.classList.toggle("is-in", !!u); });
     if (u) { $$("a.join").forEach(a => a.hidden = true); store.set("hhJoined", true); }
   },
-  local() { return { saved: store.get("hhSaved", []), savedData: store.get("hhSavedData", {}), searches: store.get("hhSearches", []), compare: store.get("hhCompare", []) }; },
+  // Only listing numbers, saved searches and the compare list go to the account; listing details stay in this browser (CREA DDF rules)
+  local() { return { saved: store.get("hhSaved", []), searches: store.get("hhSearches", []), compare: store.get("hhCompare", []) }; },
   merge(server) {
     const l = ACCT.local(), s = server || {};
     const saved = [...new Set([...(s.saved || []), ...l.saved])].slice(0, 300);
-    const savedData = { ...(s.savedData || {}), ...l.savedData };
-    Object.keys(savedData).forEach(k => { if (!saved.includes(k)) delete savedData[k]; });
+
     const seen = new Set(), searches = [...l.searches, ...(s.searches || [])].filter(x => x && !seen.has(x.q) && seen.add(x.q)).slice(0, 30);
     const compare = [...new Set([...l.compare, ...(s.compare || [])])].slice(0, 3);
-    return { saved, savedData, searches, compare };
+    return { saved, searches, compare };
   },
-  apply(d) { const was = window.acctChanged; window.acctChanged = null; store.set("hhSaved", d.saved); store.set("hhSavedData", d.savedData); store.set("hhSearches", d.searches); store.set("hhCompare", d.compare); window.acctChanged = was; },
+  apply(d) { const was = window.acctChanged; window.acctChanged = null; store.set("hhSaved", d.saved); store.set("hhSearches", d.searches); store.set("hhCompare", d.compare); window.acctChanged = was; },
   async signedIn(token, user) {
     ACCT.setToken(token); ACCT.user = user; ACCT.header(user);
     const d = ACCT.merge(user.data); ACCT.apply(d);

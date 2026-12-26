@@ -35,6 +35,14 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude .git --exclude .github --exclude scripts --exclude src --exclude templates --exclude README.md --exclude _site ./ _site/
+      - name: Compress the site's code (smaller, faster pages; no notes or comments in what visitors download)
+        run: |
+          BANNER="/* (c) 2026 Josan Realty Group Ltd. All rights reserved. Home Sweet YEG proprietary code. See homesweetyeg.ca/legal.html#copyright */"
+          for f in _site/js/*.js _site/css/*.css; do
+            npx --yes esbuild@0.25.0 "$f" --minify --target=es2020 --legal-comments=none --log-level=error --banner:${f##*.}="$BANNER" --outfile="$f.min" && mv "$f.min" "$f" || rm -f "$f.min"
+          done
+          # drop HTML comments from the pages
+          find _site -name "*.html" -print0 | xargs -0 perl -0pi -e 's/<!--(?!\[if).*?-->//gs'
       - name: Add licensed Edmonton photos (Unsplash License; credits on legal.html)
         run: |
           set -e

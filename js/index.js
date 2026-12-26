@@ -54,7 +54,7 @@
           <button class="hunt-x" type="button" aria-label="Close and go back"><span aria-hidden="true"></span></button></div>
         <div class="wrap"><div class="hunt-chips" role="group" aria-label="Collections">${CHIPS.map(([k, n]) => `<button class="chip" type="button" data-hunt-k="${k}" aria-pressed="${k === ""}">${esc(n)}</button>`).join("")}</div>
           <div class="hunt-grid" aria-live="polite"></div>
-          <div class="hunt-foot"><a class="btn" href="/search.html" data-more>See every home, with filters and the map</a><a class="btn ghost" href="#tell" data-tell>Get these by email</a></div>
+          <div class="hunt-foot"><a class="btn" href="/search.html" data-more>Open the full search, with filters and the map</a><a class="btn ghost" href="#tell" data-tell>Get these by email</a></div>
           <p class="hunt-fine">Listings from REALTOR.ca, shown under CREA's rules. Monthly figures are estimates added by Home Sweet YEG.</p></div>
       </div>`;
     document.body.append(box);

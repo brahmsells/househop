@@ -42,7 +42,7 @@ const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true"
       <ul class="gate-perks">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Saved on every device</b><span>Heart a home on your phone, find it on your laptop.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><b>New matches each morning</b><span>Only if you want them. Stop anytime.</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7l2-3h4l2 3M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><b>Every home, every photo</b><span>No limits, plus compare 3 side by side.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7l2-3h4l2 3M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><b>Full photo galleries</b><span>No viewing limits, plus compare 3 side by side.</span></li>
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z M9 12l2 2 4-4"/></svg><b>Private and secure</b><span>Never sold. Optional two-step sign-in.</span></li>
       </ul>
       <form class="form gate-step1" method="post" action="#" data-send="Free account" data-done="Almost there.">
