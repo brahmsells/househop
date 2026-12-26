@@ -502,8 +502,13 @@ addEventListener("pageshow", () => $(".hop-toast")?.remove());
 
 /* Cookie-free statistics (GoatCounter events): which searches, collections and buttons people use.
    Counts only: no cookies, no names, no emails, no listing details. Always on, disclosed in the cookie policy. */
-function stat(path) {
-  try { if (window.goatcounter?.count) window.goatcounter.count({ path: "event/" + path, title: path, event: true }); } catch {}
+function stat(path, title) {
+  try { if (window.goatcounter?.count) window.goatcounter.count({ path: "event/" + path, title: title || path, event: true }); } catch {}
+}
+/* Which homes people open: one event per listing, titled with its public address */
+if (/\/home\.html$/.test(location.pathname)) {
+  const id = new URLSearchParams(location.search).get("id");
+  if (id) { const go = () => { const t = (document.title || "").split(" · ")[0]; stat("home/" + id.replace(/[^\w-]/g, "").slice(0, 40), t); }; addEventListener("load", () => setTimeout(go, 1500)); }
 }
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-hop], .chip[data-hop], a.btn, button.btn, .hoptile, .finder .tabs a, [data-save], a[href^='tel:'], a[href^='sms:'], .note-card, .town, .trend a");
@@ -514,7 +519,7 @@ document.addEventListener("click", e => {
 });
 let statSearch = 0;
 document.addEventListener("change", e => { if (e.target.closest("#filters") && statSearch++ < 5) stat("filter/" + (e.target.name || "x")); });
-document.addEventListener("submit", e => { if (e.target.closest("#ask, .finder form, .ask")) stat("search/plain-words"); });
+document.addEventListener("submit", e => { if (e.target.closest("#ask, .finder form, .ask, form.say")) stat("search/plain-words"); });
 document.addEventListener("focusin", e => { const f = e.target.closest("form[data-send]"); if (f && !f.dataset.started) { f.dataset.started = 1; stat("form-start/" + (f.dataset.send || "form").toLowerCase().replace(/\W+/g, "-")); } });
 
 /* A gentle nudge: only on listings, search and area pages, after real interest (60% of the page), offer new-listing alerts once a week.
