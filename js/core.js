@@ -1,8 +1,8 @@
-/* HouseHop core: settings, storage, formatting, plain-words search, listing cards,
+/* Home Sweet YEG core: settings, storage, formatting, plain-words search, listing cards,
    saved homes, the free-account gate, lead forms, cookie choices and CREA analytics.
    Every page loads this file. */
 const SITE = {
-  name: "HouseHop",
+  name: "Home Sweet YEG",
   agent: "Brahm Josan",
   brokerage: "LPT Realty",           // change on the day the licence moves to eXp Realty (logo, legal page too)
   phone: "587-987-0803",
@@ -39,7 +39,7 @@ function payment(v, rate = SITE.rate, years = SITE.years, down = minimumDown(v))
 }
 const monthly = h => payment(h.p) + (h.f || 0);
 
-/* Hop collections */
+/* Quick collections */
 const HOPS = [
   { key: "under-350k", name: "Under $350K", test: h => h.p <= 350000 },
   { key: "new-this-week", name: "New this week", test: h => age(h) <= 7 },
@@ -215,10 +215,10 @@ const leadSource = (() => {
     saved.utm_term && `keyword ${saved.utm_term}`, !ad && !saved.utm_source && saved.ref && `from ${saved.ref}`, `first page ${saved.page}`].filter(Boolean).join(", ");
 })();
 
-/* Forms: every form[data-send] goes to the same inbox as brahmsells.com, marked "Source: HouseHop" */
+/* Forms: every form[data-send] goes to the same inbox as brahmsells.com, marked "Source: Home Sweet YEG" */
 function wireForm(form, onDone) {
   if (form.dataset.wired) return; form.dataset.wired = "1";
-  for (const [name, label, value] of [["site", "Source", "HouseHop (househop.ca)"], ["lead_source", "Lead source", leadSource], ["page", "Page", location.pathname + location.search]]) {
+  for (const [name, label, value] of [["site", "Source", "Home Sweet YEG (househop.ca)"], ["lead_source", "Lead source", leadSource], ["page", "Page", location.pathname + location.search]]) {
     const i = document.createElement("input"); i.type = "hidden"; i.name = name; i.dataset.label = label; i.value = value; form.append(i);
   }
   const p = store.get("hhProfile", {});
@@ -238,7 +238,7 @@ function wireForm(form, onDone) {
     try {
       const who = [data.get("name"), data.get("phone") || data.get("email")].filter(Boolean).join(" · ");
       const via = { tiktok: "TikTok", "facebook-marketplace": "Marketplace", facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", google: "Google" }[(store.get("hhSrc", {}) || {}).utm_source] || ((store.get("hhSrc", {}) || {}).gclid ? "Google Ads" : "");
-      const subj = `${form.dataset.send}${who ? " · " + who : ""} (HouseHop${via ? " · via " + via : ""})`;
+      const subj = `${form.dataset.send}${who ? " · " + who : ""} (Home Sweet YEG${via ? " · via " + via : ""})`;
       data.append("subject", subj); data.append("_subject", subj);
       const r = await fetch(SITE.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!r.ok) throw new Error(r.status);
@@ -288,7 +288,7 @@ function sendToAlerts(form, data) {
 document.addEventListener("DOMContentLoaded", () => {
   if (new URLSearchParams(location.search).get("alerts") !== "confirmed") return;
   const t = document.createElement("div"); t.className = "saved-toast"; t.setAttribute("role", "status");
-  t.innerHTML = `✓ You're confirmed. New matching homes will come to your inbox each morning. <a href="/search.html">Keep hopping</a>`;
+  t.innerHTML = `✓ You're confirmed. New matching homes will come to your inbox each morning. <a href="/search.html">Keep searching</a>`;
   document.body.append(t); setTimeout(() => t.remove(), 9000);
   history.replaceState(null, "", location.pathname);
   stat("alerts/confirmed");
@@ -330,7 +330,7 @@ function adEvent(name, data) {
   const id = String(SITE.metaPixel || "").replace(/\D/g, "");
   if (window.fbq) {
     if (id && (em || phone)) window.fbq("init", id, { ...(em && { em }), ...(phone && { ph: phone }) });
-    window.fbq("track", name, { content_category: "HouseHop" });
+    window.fbq("track", name, { content_category: "Home Sweet YEG" });
   }
   const g = SITE.googleAds.trim(), label = SITE.googleAdsLeadLabel.trim();
   if (window.gtag) {
@@ -358,15 +358,15 @@ function adSignal(name, category) {
       window.gtag("consent", "default", { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "denied" });
       window.gtag("js", new Date()); window.gtag("config", gid, { allow_enhanced_conversions: true });
     }
-    if (/search|area/.test(location.pathname)) adSignal("ViewContent", "HouseHop search");
-    document.addEventListener("click", e => { if (e.target.closest('a[href^="tel:"], a[href^="sms:"]')) adSignal("Contact", "HouseHop"); });
+    if (/search|area/.test(location.pathname)) adSignal("ViewContent", "Home Sweet YEG search");
+    document.addEventListener("click", e => { if (e.target.closest('a[href^="tel:"], a[href^="sms:"]')) adSignal("Contact", "Home Sweet YEG"); });
   };
   function ask(manage) {
     $(".cookie-ask")?.remove();
     const box = document.createElement("div");
     box.className = "cookie-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Cookie choices");
     box.innerHTML = `<p class="cookie-t">Your privacy, your choice</p>
-      <p>Essential storage keeps HouseHop working, and we count visits without cookies. With your OK, Google and Meta advertising cookies let us show you homes and tips you'd actually want on Google, Facebook and Instagram, and see which ads help. You can change this anytime. <a href="/legal.html#cookies">Cookie policy</a></p>
+      <p>Essential storage keeps Home Sweet YEG working, and we count visits without cookies. With your OK, Google and Meta advertising cookies let us show you homes and tips you'd actually want on Google, Facebook and Instagram, and see which ads help. You can change this anytime. <a href="/legal.html#cookies">Cookie policy</a></p>
       <div class="cookie-prefs" hidden>
         <label class="cookie-row"><span><b>Essential</b>Saved homes, your account and this choice. Always on.</span><input type="checkbox" checked disabled aria-label="Essential, always on"></label>
         <label class="cookie-row"><span><b>Statistics</b>Visit counts by GoatCounter, with no cookies and no profile of you. Always on.</span><input type="checkbox" checked disabled aria-label="Statistics, always on"></label>
@@ -384,7 +384,7 @@ function adSignal(name, category) {
     $(".cookie-no", box).onclick = () => decide("no");
     document.body.append(box); if (manage) open();
   }
-  window.cookieChoices = () => (id || gid) ? ask(true) : alert("HouseHop uses no advertising cookies right now. Only essential storage and cookie-free visit counts.");
+  window.cookieChoices = () => (id || gid) ? ask(true) : alert("Home Sweet YEG uses no advertising cookies right now. Only essential storage and cookie-free visit counts.");
   if (!id && !gid) return;
   const c = consent(); if (c === "yes") load(); else if (c !== "no") ask();
 })();
@@ -458,13 +458,9 @@ function countUp(el, to, fmt = n => Math.round(n).toLocaleString("en-CA")) {
 }
 document.addEventListener("DOMContentLoaded", () => { reveal(); document.documentElement.classList.add("loaded"); });
 
-/* The HouseHop bunny: an original silhouette that hops while things load. */
-const BUNNY = `<svg class="bunny" viewBox="0 -4 64 52" aria-hidden="true"><g fill="currentColor">
-  <ellipse cx="44.5" cy="9" rx="3.4" ry="10.5" transform="rotate(-18 44.5 9)"/><ellipse cx="51" cy="8.5" rx="3.2" ry="10" transform="rotate(12 51 8.5)"/>
-  <ellipse cx="30" cy="31" rx="17.5" ry="12.5"/><circle cx="47" cy="23" r="9.5"/><circle cx="12.5" cy="27" r="5"/>
-  <ellipse cx="22" cy="41" rx="9" ry="4.3"/><ellipse cx="43" cy="42.5" rx="4.6" ry="2.6"/></g>
-  <circle cx="50.5" cy="21" r="1.4" fill="#fff" opacity=".9"/></svg>`;
-const hopLoader = (text = "Hopping…") => `<div class="hop-loader" role="status"><div class="hop-ring"><span class="hop-spin">${BUNNY}</span></div><p>${esc(text)}</p></div>`;
+/* The Home Sweet YEG house: the logo mark, bobbing gently while things load. */
+const BUNNY = `<svg class="bunny" viewBox="0 4 100 86" aria-hidden="true"><path fill="currentColor" d="M6 42 L50 10 L94 42 L89 48 L50 20 L11 48 Z M29 38.1 L38 31.6 V84 H29 Z M62 31.6 L71 38.1 V84 H62 Z M38 52.5 H44 V58.5 H38Z M56 52.5 H62 V58.5 H56Z"/><path fill="#C9973A" d="M50.00 53.34C50.00 48.78 42.02 48.02 42.02 53.72C42.02 57.90 46.58 60.56 50.00 63.60C53.42 60.56 57.98 57.90 57.98 53.72C57.98 48.02 50.00 48.78 50.00 53.34Z"/></svg>`;
+const hopLoader = (text = "Searching Edmonton listings…") => `<div class="hop-loader" role="status"><div class="hop-ring"><span class="hop-spin">${BUNNY}</span></div><p>${esc(text)}</p></div>`;
 document.addEventListener("DOMContentLoaded", () => {
   $$("[data-loader]").forEach(el => { el.innerHTML = hopLoader(el.dataset.loader); });
 });
@@ -474,7 +470,7 @@ document.addEventListener("click", e => {
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button || e.target.closest("[data-save]")) return;
   $(".hop-toast")?.remove();
   const t = document.createElement("div"); t.className = "hop-toast"; t.setAttribute("role", "status");
-  t.innerHTML = `<span class="hop-ring small"><span class="hop-spin">${BUNNY}</span></span> Hopping over…`;
+  t.innerHTML = `<span class="hop-ring small"><span class="hop-spin">${BUNNY}</span></span> Opening…`;
   document.body.append(t);
 });
 addEventListener("pageshow", () => $(".hop-toast")?.remove());
@@ -487,7 +483,7 @@ addEventListener("pageshow", () => $(".hop-toast")?.remove());
     if ($(".terms-ask")) return;
     const box = document.createElement("div");
     box.className = "terms-ask"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Terms of use");
-    box.innerHTML = `<p><b>Before you hop in.</b> HouseHop shows listings from REALTOR.ca under CREA's rules. They're for your personal, non-commercial use, and copying or scraping them isn't allowed. By using this site you agree to the <a href="/legal.html#listings">Terms of Use</a>.</p>
+    box.innerHTML = `<p><b>Before you start.</b> Home Sweet YEG shows listings from REALTOR.ca under CREA's rules. They're for your personal, non-commercial use, and copying or scraping them isn't allowed. By using this site you agree to the <a href="/legal.html#listings">Terms of Use</a>.</p>
       <div class="terms-actions"><a class="btn small ghost" href="/legal.html#listings">Read the terms</a><button class="btn small" type="button">I agree</button></div>`;
     box.querySelector("button").onclick = () => { store.set("hhTerms", true); box.remove(); };
     document.body.append(box);
@@ -523,7 +519,7 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
     n.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><div class="inner"><b>Want the next great home first?</b><p>We send new listings that match what you're after. Free, stop anytime.</p>
       <form class="form" data-send="Home alert (pop-up)" data-done="You're set. Matching homes will come to your inbox."><input type="hidden" name="search" data-label="Search" value="${esc(location.pathname + location.search)}">
       <div class="oneline"><input name="email" type="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email" data-need="Please add an email address."><button class="btn go" type="submit">Send me homes</button></div>
-      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Also send the Hop Notes newsletter from Brahm Josan (LPT Realty). Optional.</label>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Also send the Home Notes newsletter from Brahm Josan (LPT Realty). Optional.</label>
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="status" role="status"></p></form></div>`;
     document.body.append(n); wireForm($("form", n)); $(".x", n).onclick = () => n.remove(); stat("nudge/shown");
   };

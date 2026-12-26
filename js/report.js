@@ -1,4 +1,4 @@
-/* The Edmonton Hop Report: numbers from today's listings, plus a shareable image */
+/* The Edmonton Market Report: numbers from today's listings, plus a shareable image */
 (async function () {
   let d;
   try { d = await getJSON("/data/index.json"); } catch { d = null; }
@@ -6,7 +6,7 @@
   const H = d.homes;
   const median = v => { v = v.filter(x => x != null).sort((a, b) => a - b); const m = v.length >> 1; return !v.length ? null : v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
   const date = new Date(d.updated).toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" });
-  $("#r-asof").textContent = `As of ${date}. Worked out from all ${H.length.toLocaleString("en-CA")} homes for sale on HouseHop.`;
+  $("#r-asof").textContent = `As of ${date}. Worked out from all ${H.length.toLocaleString("en-CA")} homes for sale on Home Sweet YEG.`;
   const stats = [
     [H.length.toLocaleString("en-CA"), "homes for sale"],
     [moneyShort(median(H.map(h => h.p))), "median asking price"],
@@ -27,7 +27,7 @@
     .map(([a, b, label]) => ({ label, n: H.filter(h => h.p >= a && h.p < b).length }));
   bars("#r-price", bands, r => r.n.toLocaleString("en-CA"));
 
-  // Share image: granite slab, four numbers, who runs HouseHop (RECA: brokerage on every ad)
+  // Share image: granite slab, four numbers, who runs Home Sweet YEG (RECA: brokerage on every ad)
   const c = $("#r-card"), g = c.getContext("2d");
   await document.fonts.ready;
   const grad = g.createLinearGradient(0, 0, 1080, 1080); grad.addColorStop(0, "#3C3E40"); grad.addColorStop(.6, "#2B2C2D"); grad.addColorStop(1, "#1E1F20");
@@ -40,8 +40,8 @@
     g.fillStyle = "rgba(0,0,0,.65)"; g.fillText(text, x, y - 2);
     g.fillStyle = "#1A1B1C"; g.fillText(text, x, y);
   };
-  carve("HOUSEHOP", 80, 150, 64);
-  g.fillStyle = "#ECEAE6"; g.font = "700 46px Inter, sans-serif"; g.fillText("Edmonton Hop Report", 80, 250);
+  carve("HOME SWEET YEG", 80, 150, 64);
+  g.fillStyle = "#ECEAE6"; g.font = "700 46px Inter, sans-serif"; g.fillText("Edmonton Market Report", 80, 250);
   g.fillStyle = "#B9B6B0"; g.font = "400 32px Inter, sans-serif"; g.fillText(date, 80, 300);
   stats.forEach(([b, s], i) => {
     const x = 80 + (i % 2) * 470, y = 440 + Math.floor(i / 2) * 230;
@@ -53,9 +53,9 @@
   g.fillText("Brahm Josan, real estate associate with LPT Realty · 587-987-0803", 80, 975);
   g.fillText("Asking prices of active listings. Not sold prices.", 80, 1012);
   const blob = () => new Promise(r => c.toBlob(r, "image/png"));
-  $("#r-dl").onclick = async () => { const a = document.createElement("a"); a.href = URL.createObjectURL(await blob()); a.download = `edmonton-hop-report-${d.updated.slice(0, 10)}.png`; a.click(); };
+  $("#r-dl").onclick = async () => { const a = document.createElement("a"); a.href = URL.createObjectURL(await blob()); a.download = `edmonton-market-report-${d.updated.slice(0, 10)}.png`; a.click(); };
   $("#r-share").onclick = async () => {
-    const file = new File([await blob()], "edmonton-hop-report.png", { type: "image/png" });
-    try { if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Edmonton Hop Report", url: "https://househop.ca/report.html" }); else await navigator.clipboard.writeText("https://househop.ca/report.html"), $("#r-share").textContent = "Link copied"; } catch {}
+    const file = new File([await blob()], "edmonton-market-report.png", { type: "image/png" });
+    try { if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Edmonton Market Report", url: "https://househop.ca/report.html" }); else await navigator.clipboard.writeText("https://househop.ca/report.html"), $("#r-share").textContent = "Link copied"; } catch {}
   };
 })();

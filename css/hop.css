@@ -1,4 +1,4 @@
-/* HouseHop: granite theme. Charcoal and light stone, a fine speckle, quiet like a furniture showroom. */
+/* Home Sweet YEG: granite theme. Charcoal and light stone, a fine speckle, quiet like a furniture showroom. */
 @font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(../fonts/inter-regular.woff) format("woff"); }
 @font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(../fonts/inter-semibold.woff) format("woff"); }
 @font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(../fonts/inter-bold.woff) format("woff"); }
@@ -252,6 +252,8 @@ table.cmp th { color: var(--soft); font-weight: 600; width: 140px; }
 .foot { background: var(--slab); color: #C9C6C0; padding: 44px 0 28px; margin-top: 0; font-size: 14px; }
 .foot a { color: #ECEAE6; }
 .foot .op { color: #ECEAE6; font-size: 16px; font-weight: 600; }
+.foot .tagline { margin: 0 0 10px; font-size: 15px; color: inherit; max-width: 560px; }
+.foot .tagline b { font-size: 19px; display: block; margin-bottom: 4px; color: inherit; letter-spacing: -.01em; }
 .foot .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; margin-bottom: 18px; }
 .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .foot button { background: none; border: 0; padding: 0; color: #ECEAE6; text-decoration: underline; cursor: pointer; font-size: 14px; }
@@ -274,7 +276,7 @@ table.cmp th { color: var(--soft); font-weight: 600; width: 140px; }
 }
 
 /* ===== Granite and sky =====
-   The top of every page is polished granite with HouseHop engraved into it.
+   The top of every page is polished granite with Home Sweet YEG engraved into it.
    Scrolling down, the granite gives way to open sky, where the listings are. */
 .stone { background: var(--sheen), var(--granite) #1C1D1F; color: #E6E8EA; }
 .top { background: var(--sheen), var(--granite) #1C1D1F; backdrop-filter: none; border-bottom: 0; }
@@ -475,7 +477,7 @@ html.loaded .tile.glass.seen:hover, html.loaded .town.seen:hover { transform: tr
 /* Section heads */
 .eyebrow { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cobalt-2); margin-bottom: 8px; }
 .h-xl { font-size: clamp(30px, 4.6vw, 52px); font-weight: 800; letter-spacing: -.035em; line-height: 1.02; margin: 0; }
-/* Hop collections: bold tiles with live counts */
+/* Quick collections: bold tiles with live counts */
 .hopgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 @media (max-width: 900px) { .hopgrid { grid-template-columns: 1fr 1fr; } }
 .hoptile { position: relative; display: grid; align-content: space-between; min-height: 150px; padding: 18px; border-radius: 18px; text-decoration: none; color: #fff; overflow: hidden; isolation: isolate; transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
@@ -497,7 +499,7 @@ html.loaded .tile.glass.seen:hover, html.loaded .town.seen:hover { transform: tr
 .cityphoto .chip-f b { display: block; font-size: 16px; }
 .cityphoto .f1 { left: 16px; bottom: 16px; } .cityphoto .f2 { right: 16px; top: 16px; }
 .credit { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: rgb(255 255 255 / .85); text-shadow: 0 1px 4px rgb(0 0 0 / .6); }
-/* Night-sky Hop Report band */
+/* Night-sky Market Report band */
 .night { position: relative; color: #fff; border-radius: 28px; overflow: hidden; isolation: isolate; padding: clamp(28px, 5vw, 56px); }
 .night::before { content: ""; position: absolute; inset: 0; z-index: -2; background: #0B1A2C url(../assets/photos/aurora.jpg) center / cover; }
 .night::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(5 12 24 / .88), rgb(5 12 24 / .45) 70%, rgb(5 12 24 / .2)); }
@@ -524,7 +526,7 @@ html.loaded .tile.glass.seen:hover, html.loaded .town.seen:hover { transform: tr
 
 @media (prefers-reduced-motion: reduce) { .flag .photo, .flag > .wrap > *, .flag h1 em::after, .pulse .live::before { animation: none !important; transform: none !important; } .flag h1 em::after { transform: scaleX(1) !important; } }
 
-/* ===== The HouseHop bunny ===== */
+/* ===== The Home Sweet YEG bunny ===== */
 .bunny { width: 100%; height: 100%; display: block; color: var(--ink); }
 .hop-loader { display: grid; justify-items: center; gap: 14px; padding: 46px 10px; color: var(--soft); font-weight: 600; }
 .hop-loader p { margin: 0; }
@@ -577,7 +579,7 @@ html.loaded .tile.glass.seen:hover, html.loaded .town.seen:hover { transform: tr
 .eyebrow { color: var(--soft); letter-spacing: .18em; font-weight: 700; }
 .h-xl { font-weight: 700; letter-spacing: -.03em; }
 .pulse .live { color: var(--soft); } .pulse .live::before { background: #2E9E5E; }
-/* Hop collections: granite plaques with the names cut into the stone */
+/* Quick collections: granite plaques with the names cut into the stone */
 .hoptile, .t1, .t2, .t3, .t4, .t5, .t6, .t7, .t8 { background: var(--sheen), var(--granite) #1C1D1F; color: #E8EAEC; min-height: 160px; border: 1px solid rgb(255 255 255 / .06); }
 .hoptile::after { display: none; }
 .hoptile b { font-size: 21px; font-weight: 800; letter-spacing: .02em; background: linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .05) 45%, rgb(0 0 0 / 0) 60%), url(../assets/engrave.png);
@@ -616,7 +618,7 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 .btn.ghost { border: 1px solid #C9D0D7; background: rgb(255 255 255 / .6); }
 
 
-/* ===== Light stone: HouseHop's own identity =====
+/* ===== Light stone: Home Sweet YEG's own identity =====
    Polished white granite, carved lettering, open sky. Bright and airy, the opposite of a dark luxury look. */
 :root { --granite: url(../assets/stone.jpg); --sheen: linear-gradient(115deg, rgb(255 255 255 / .35), rgb(255 255 255 / 0) 40%, rgb(255 255 255 / .18) 62%, rgb(255 255 255 / 0) 82%);
   --stone: #ECEBE8; --carve: #3A3F45; --sky-top: #D5E2EC; --sky-mid: #EDF2F6; --sky-low: #F7F9FA; }
@@ -713,7 +715,7 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
   background: radial-gradient(220px circle at var(--mx) var(--my), rgb(255 255 255 / .55), transparent 60%); mix-blend-mode: soft-light; }
 .tile, .town, .trend a, .note-card { position: relative; }
 .btn.go { transition: translate .35s cubic-bezier(.16, 1, .3, 1), background-color .2s; }
-/* Hop Notes cards */
+/* Home Notes cards */
 .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .note-card { display: grid; gap: 6px; padding: 22px; border-radius: 18px; text-decoration: none; }
 .note-card b { font-size: 21px; line-height: 1.2; letter-spacing: -.01em; }
@@ -827,7 +829,7 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 @media (min-width: 961px) { .to-top { bottom: 28px; } }
 
 
-/* HouseHop's own mark labels HouseHop's own information. Listing photos and listing content stay untouched. */
+/* Home Sweet YEG's own mark labels Home Sweet YEG's own information. Listing photos and listing content stay untouched. */
 .hh-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4B535C; margin: 0 0 6px; }
 .hh-tag::before { content: ""; width: 15px; height: 17px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2042%2048%22%3E%3Cpath%20d%3D%22M2%2021.5L21%205.5l19%2016v5.2L21%2010.9%202%2026.7z%20M6.5%2025.5h5v18.5h-5z%20M18.5%2018.2h5V44h-5z%20M30.5%2025.5h5v18.5h-5z%20M11.5%2031.5h7v4h-7z%20M23.5%2031.5h7v4h-7z%22/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2042%2048%22%3E%3Cpath%20d%3D%22M2%2021.5L21%205.5l19%2016v5.2L21%2010.9%202%2026.7z%20M6.5%2025.5h5v18.5h-5z%20M18.5%2018.2h5V44h-5z%20M30.5%2025.5h5v18.5h-5z%20M11.5%2031.5h7v4h-7z%20M23.5%2031.5h7v4h-7z%22/%3E%3C/svg%3E") center / contain no-repeat; }
 .card .ph img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
@@ -859,7 +861,7 @@ html.loaded [data-reveal] { transition-duration: 1s; transition-timing-function:
 .cityphoto > .chip-f { position: absolute; }
 html[data-theme="dark"] .window-photo::before, html[data-theme="dark"] .cityphoto::before { opacity: 1; }
 html[data-theme="dark"] .window-photo { background-color: #0E1A3A; }
-/* The Hop Report band: a bright sky by day, the northern lights by night */
+/* The Market Report band: a bright sky by day, the northern lights by night */
 .night::before { background: #2F6FA8 url(../assets/photos/sky.jpg) center / cover; }
 .night::after { background: linear-gradient(90deg, rgb(12 38 72 / .82), rgb(12 38 72 / .45) 70%, rgb(12 38 72 / .15)); }
 html[data-theme="dark"] .night::before { background: #0B1A2C url(../assets/photos/aurora.jpg) center / cover; }
@@ -1113,3 +1115,8 @@ html[data-theme="dark"] .hero-guide span { background: #F2EAD8; color: #1E1E1C; 
 .hg-end { text-align: center; padding: clamp(40px, 8vw, 90px) 0 10px; }
 .hg-end .lead { max-width: 46ch; margin: 0 auto 22px; }
 .hg-end-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+/* Home Sweet YEG logo is wider than the old one: size it per screen so the header never spills */
+@media (min-width: 821px) and (max-width: 1600px) { .top .logo-svg { height: 38px; } }
+@media (min-width: 821px) and (max-width: 1180px) { .top .logo-svg { height: 32px; } }
+@media (max-width: 560px) { .top .logo-svg { height: 27px; } }
+@media (max-width: 380px) { .top .logo-svg { height: 23px; } }

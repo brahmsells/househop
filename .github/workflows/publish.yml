@@ -65,7 +65,7 @@ jobs:
           else
             echo "::warning::LPT Realty logo could not be fetched; the footer shows the brokerage name in words."
           fi
-      - name: Restore HouseHop's price history (private build cache, never committed)
+      - name: Restore Home Sweet YEG's price history (private build cache, never committed)
         uses: actions/cache/restore@v4
         with:
           path: .hhcache

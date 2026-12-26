@@ -1,12 +1,12 @@
-// HouseHop automatic alerts. Runs once a day (about 7 am Edmonton time) inside the hourly publish.
-// For each confirmed subscriber on the Brevo alert list, counts the homes that are NEW on HouseHop since the
+// Home Sweet YEG automatic alerts. Runs once a day (about 7 am Edmonton time) inside the hourly publish.
+// For each confirmed subscriber on the Brevo alert list, counts the homes that are NEW on Home Sweet YEG since the
 // last alert run and match their saved search, and emails them a short note with a link back to househop.ca.
 // The email holds only a count and the person's own search words: no listing photos, addresses or prices
-// leave HouseHop, and every home is seen on househop.ca with its listing brokerage and REALTOR.ca link.
+// leave Home Sweet YEG, and every home is seen on househop.ca with its listing brokerage and REALTOR.ca link.
 // Needs the repository secrets BREVO_API_KEY and BREVO_LIST_ID, and the settings below. Without them it does nothing.
 import fs from "node:fs";
 
-const FROM = { name: "Brahm Josan, HouseHop", email: process.env.ALERTS_FROM || "" }; // a sender verified in Brevo
+const FROM = { name: "Brahm Josan, Home Sweet YEG", email: process.env.ALERTS_FROM || "" }; // a sender verified in Brevo
 const REPLY = "brahmsells@gmail.com";
 const MAILING_ADDRESS = process.env.ALERTS_ADDRESS || "";  // CASL: the brokerage's mailing address (required)
 const BROKERAGE = "LPT Realty";
@@ -71,19 +71,19 @@ function link(q) {
   return "https://househop.ca/search.html?" + u.toString();
 }
 function email(first, count, q, site) {
-  const from = site === "brahmsells" ? `You signed up on brahmsells.com. These homes are on HouseHop, Brahm's Greater Edmonton home search.` : "";
+  const from = site === "brahmsells" ? `You signed up on brahmsells.com. These homes are on Home Sweet YEG, Brahm's Greater Edmonton home search.` : "";
   const what = words(q);
-  const subject = `${count} new ${count === 1 ? "home matches" : "homes match"} your HouseHop search`;
+  const subject = `${count} new ${count === 1 ? "home matches" : "homes match"} your Home Sweet YEG search`;
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#1A1E23">
-  <p style="font-size:13px;letter-spacing:.2em;font-weight:700;color:#4B535C">HOUSEHOP</p>
+  <p style="font-size:13px;letter-spacing:.2em;font-weight:700;color:#4B535C">HOME SWEET YEG</p>
   <h1 style="font-size:24px;margin:0 0 10px">${count} new ${count === 1 ? "home" : "homes"} for you${first ? ", " + esc(first) : ""}</h1>
-  <p style="font-size:16px;line-height:1.5">Since yesterday, ${count} ${count === 1 ? "home has" : "homes have"} come up on HouseHop that ${count === 1 ? "matches" : "match"} your search: <b>${esc(what)}</b>.</p>
+  <p style="font-size:16px;line-height:1.5">Since yesterday, ${count} ${count === 1 ? "home has" : "homes have"} come up on Home Sweet YEG that ${count === 1 ? "matches" : "match"} your search: <b>${esc(what)}</b>.</p>
   <p><a href="${esc(link(q))}" style="display:inline-block;background:#1A1E23;color:#fff;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:700">See the new homes</a></p>
   ${from ? `<p style="font-size:14px;line-height:1.5;color:#4B535C">${from}</p>` : ""}
   <p style="font-size:15px;line-height:1.5">Want to see one in person? Reply to this email or text Brahm at 587-987-0803.</p>
   <hr style="border:0;border-top:1px solid #D9DEE3;margin:24px 0">
   <p style="font-size:12px;line-height:1.5;color:#4B535C">You're getting this because you asked for home alerts on ${site === "brahmsells" ? "brahmsells.com" : "househop.ca"} and confirmed your email. To stop, reply "stop" or email ${REPLY}, and you'll be removed within 10 business days.<br>
-  Sent by Brahm Josan, real estate associate, ${BROKERAGE}. ${esc(MAILING_ADDRESS)}. Each home on HouseHop shows its listing brokerage. Listing data is provided under copyright by the Canadian Real Estate Association.</p></div>`;
+  Sent by Brahm Josan, real estate associate, ${BROKERAGE}. ${esc(MAILING_ADDRESS)}. Each home on Home Sweet YEG shows its listing brokerage. Listing data is provided under copyright by the Canadian Real Estate Association.</p></div>`;
   return { subject, html };
 }
 

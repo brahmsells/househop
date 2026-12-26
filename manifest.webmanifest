@@ -1,6 +1,6 @@
 {
-  "name": "HouseHop: Edmonton home search",
-  "short_name": "HouseHop",
+  "name": "Home Sweet YEG: Edmonton home search",
+  "short_name": "Home Sweet YEG",
   "start_url": "/?source=app",
   "display": "standalone",
   "background_color": "#ECEBE8",

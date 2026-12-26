@@ -14,7 +14,7 @@
     viewed(h); logView(l.id);
     $("#loading").hidden = true; $("#home").hidden = false;
   };
-  document.title = `${l.address}, ${l.place}: ${money(l.price)} · HouseHop`;
+  document.title = `${l.address}, ${l.place}: ${money(l.price)} · Home Sweet YEG`;
   $('meta[name=description]').content = `${money(l.price)} · ${facts(h)} · ${l.address}, ${l.place}. Listed by ${l.office}.`;
 
   // Photos
@@ -52,18 +52,18 @@
     const here = [l.lat, l.lng];
     const spots = [["Downtown Edmonton", [53.5444, -113.4909]], ["Edmonton International Airport", [53.3097, -113.5800]], ["University of Alberta", [53.5232, -113.5263]], ["West Edmonton Mall", [53.5225, -113.6242]]];
     const row = spots.map(([n, p]) => { const d = km(here, p); return `<li><b>${d < 10 ? d.toFixed(1) : Math.round(d)} km</b><span>${n}</span></li>`; }).join("");
-    $("#h-facts").insertAdjacentHTML("afterend", `<div class="around"><p class="hh-tag">HouseHop · Getting around</p><ul>${row}</ul><p class="note">Straight-line distance, not driving distance. <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Plan a route ↗</a></p></div>`);
+    $("#h-facts").insertAdjacentHTML("afterend", `<div class="around"><p class="hh-tag">Home Sweet YEG · Getting around</p><ul>${row}</ul><p class="note">Straight-line distance, not driving distance. <a href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}" target="_blank" rel="noopener">Plan a route ↗</a></p></div>`);
   }
   $("#h-office").textContent = `Listed by ${l.office}`;
   $("#h-badge").innerHTML = badge(l.url);
   $("#h-remarks").textContent = l.remarks || "The listing has no description.";
   const rows = [["Type", l.type], ["Built", l.year], ["Condo fee", l.fee ? money(l.fee) + "/mo" : ""], ["Listed", l.listed ? new Date(l.listed + "T12:00").toLocaleDateString("en-CA", { month: "long", day: "numeric", year: "numeric" }) : ""],
-    ["Days on HouseHop", l.listed ? age(h) : ""], ["MLS® number", l.mls], ["Mentioned in the listing", [...(l.flags || "")].map(k => FLAG[k]).filter(Boolean).join(", ")]];
+    ["Days on Home Sweet YEG", l.listed ? age(h) : ""], ["MLS® number", l.mls], ["Mentioned in the listing", [...(l.flags || "")].map(k => FLAG[k]).filter(Boolean).join(", ")]];
   $("#h-table").innerHTML = rows.filter(r => r[1] !== "" && r[1] != null).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
   const down = minimumDown(l.price), pay = payment(l.price);
   $("#h-cost").innerHTML = `<dl class="facts-table" style="margin-bottom:0"><div><dt>Mortgage (est.)</dt><dd>${money(pay)}/mo</dd></div><div><dt>Minimum down</dt><dd>${money(down)}</dd></div>${l.fee ? `<div><dt>Condo fee</dt><dd>${money(l.fee)}/mo</dd></div>` : ""}<div><dt>Total (est.)</dt><dd>${money(pay + (l.fee || 0))}/mo</dd></div></dl>
     <p class="note" style="margin-top:8px">Minimum down payment, CMHC insurance where needed, 4.5% over 30 years. Property tax and utilities not included. Not a quote. <a href="/calculator.html?price=${l.price}">Change the numbers</a></p>`;
-  // How this price compares (added information): price per sq ft vs similar homes nearby, and HouseHop's price history
+  // How this price compares (added information): price per sq ft vs similar homes nearby, and Home Sweet YEG's price history
   const kindWord = { house: "houses", attached: "townhouses and duplexes", condo: "condos" }[l.kind] || "homes";
   if (l.compare || (l.history && l.history.length > 1)) {
     $("#h-insight").hidden = false;
@@ -76,10 +76,10 @@
     }
     if (l.history && l.history.length > 1) {
       const d = x => new Date(x + "T12:00").toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" });
-      $("#h-history").innerHTML = `<h3 style="margin:6px 0 8px">Price history on HouseHop</h3><ol class="hist">${[...l.history].reverse().map(([day, p], i, a) => {
+      $("#h-history").innerHTML = `<h3 style="margin:6px 0 8px">Price history on Home Sweet YEG</h3><ol class="hist">${[...l.history].reverse().map(([day, p], i, a) => {
         const prev = a[i + 1]; const delta = prev ? p - prev[1] : 0;
-        return `<li><span>${d(day)}</span><b>${money(p)}</b><em>${prev ? (delta < 0 ? "Reduced " : "Raised ") + money(Math.abs(delta)) : "First seen on HouseHop"}</em></li>`; }).join("")}</ol>
-        <p class="note" style="margin:6px 0 0">Asking prices HouseHop has seen since ${d(l.tracked)}. Earlier changes may not show.</p>`;
+        return `<li><span>${d(day)}</span><b>${money(p)}</b><em>${prev ? (delta < 0 ? "Reduced " : "Raised ") + money(Math.abs(delta)) : "First seen on Home Sweet YEG"}</em></li>`; }).join("")}</ol>
+        <p class="note" style="margin:6px 0 0">Asking prices Home Sweet YEG has seen since ${d(l.tracked)}. Earlier changes may not show.</p>`;
     }
   }
   const css = document.createElement("style"); css.textContent = ".monthly-box{display:none}.show-monthly .monthly-box{display:block}"; document.head.append(css);
@@ -93,7 +93,7 @@
     $("#h-compare").textContent = "Added ✓ (see My homes)";
   };
   $("#h-share").onclick = async () => {
-    const data = { title: `${l.address} on HouseHop`, url: location.href };
+    const data = { title: `${l.address} on Home Sweet YEG`, url: location.href };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("#h-share").textContent = "Link copied"; } } catch {}
   };
   $("#b-home").value = `${l.address}, ${l.place} · ${money(l.price)} · MLS® ${l.mls} · https://househop.ca/home.html?id=${l.id}`;
@@ -103,7 +103,7 @@
   document.body.append(mini);
   addEventListener("scroll", () => mini.classList.toggle("on", scrollY > ($("#h-price")?.getBoundingClientRect().top + scrollY || 600)), { passive: true });
   $("#dock-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I'm interested in ${l.address}. `)}`;
-  $("#h-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I saw ${l.address} on HouseHop. `)}`;
+  $("#h-sms").href = `sms:+15879870803?&body=${encodeURIComponent(`Hi Brahm, I saw ${l.address} on Home Sweet YEG. `)}`;
   const days = []; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() + i * DAY); days.push(d); }
   $("#b-days").innerHTML = days.map((d, i) => `<label><input type="checkbox" name="days" value="${d.toLocaleDateString("en-CA", { weekday: "long", month: "short", day: "numeric" })}"${i ? "" : ' data-label="Days"'}>${d.toLocaleDateString("en-CA", { weekday: "short" })}<b>${d.getDate()}</b></label>`).join("");
 

@@ -1,4 +1,4 @@
-// HouseHop: pulls every Greater Edmonton listing from the REALTOR.ca DDF® Web API
+// Home Sweet YEG: pulls every Greater Edmonton listing from the REALTOR.ca DDF® Web API
 // (househop.ca's own National Shared Pool feed) and writes, into the published copy only:
 //   data/index.json      every home, short form, for search and the map
 //   data/home/<id>.json  one file per home, with all photos and the full remarks
@@ -199,7 +199,7 @@ if (!full.length) {
   process.exit(0);
 }
 
-/* Price history: HouseHop remembers each active listing's asking prices between hourly runs, in a private
+/* Price history: Home Sweet YEG remembers each active listing's asking prices between hourly runs, in a private
    build cache (PRICE_CACHE), never in git. Homes no longer in the feed are dropped from it at once. */
 const PRICE_CACHE = process.env.PRICE_CACHE || "";
 let book = {};
@@ -299,7 +299,7 @@ const TOWNS = {
 };
 for (const a of areas) {
   const mix = Object.entries(a.kinds).filter(([, n]) => n).sort((x, y) => y[1] - x[1]).map(([k, n]) => `${n} ${KIND[k]}`).join(", ");
-  const title = `${a.name} homes for sale: ${a.count} listings | HouseHop`;
+  const title = `${a.name} homes for sale: ${a.count} listings | Home Sweet YEG`;
   const desc = `${a.count} homes for sale in ${a.name}, updated every hour. Median asking price ${money(a.median)}. See photos, prices and maps.`;
   const note = a.name.includes(",") ? `A neighbourhood in Edmonton. ${TOWNS.Edmonton}` : TOWNS[a.name] || "";
   const blurb = `${note ? note + " " : ""}Right now ${a.name} has ${a.count} homes for sale: ${mix}. The median asking price is ${money(a.median)}` +

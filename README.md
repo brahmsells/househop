@@ -1,4 +1,4 @@
-# HouseHop
+# Home Sweet YEG
 
 househop.ca, operated by Brahm Josan, real estate associate, LPT Realty.
 
