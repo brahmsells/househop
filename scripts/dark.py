@@ -196,25 +196,25 @@ html[data-theme="dark"] body { background: var(--bg); }
 html[data-theme="dark"] .top { background-color: rgb(11 20 36 / .9) !important; box-shadow: 0 1px 0 #22324E !important; }
 html[data-theme="dark"] .foot, html[data-theme="dark"] .stone, html[data-theme="dark"] .slab, html[data-theme="dark"] .welcome .plate, html[data-theme="dark"] .gate-sheet, html[data-theme="dark"] .gate-done, html[data-theme="dark"] .hg-intro { background-color: var(--stone) !important; }
 html[data-theme="dark"] .carved, html[data-theme="dark"] .engraved, html[data-theme="dark"] .hoptile b { color: var(--head) !important; background: none !important; }
-html[data-theme="dark"] .btn, html[data-theme="dark"] .btn.go { background-color: #D9AE5C !important; border-color: #D9AE5C !important; color: #0B1424 !important; }
+html[data-theme="dark"] .btn, html[data-theme="dark"] .btn.go { background-color: #F3EDE2 !important; border-color: #F3EDE2 !important; color: #14233B !important; }
 html[data-theme="dark"] .btn.ghost { background-color: transparent !important; color: var(--ink) !important; border-color: #3A4B6A !important; }
 html[data-theme="dark"] .nav a { color: #C9C2B4; } html[data-theme="dark"] .nav a:hover, html[data-theme="dark"] .nav a[aria-current] { color: #fff; background: #172642; }
 html[data-theme="dark"] .tile.dark, html[data-theme="dark"] .hoptile, html[data-theme="dark"] .t1, html[data-theme="dark"] .t2, html[data-theme="dark"] .t3, html[data-theme="dark"] .t4, html[data-theme="dark"] .t5, html[data-theme="dark"] .t6, html[data-theme="dark"] .t7 { background-color: #172642 !important; border-color: #2A3A57 !important; }
 html[data-theme="dark"] .doors i, html[data-theme="dark"] .veil { background-color: #101B2E !important; }
-html[data-theme="dark"] { --cta: #D9AE5C; --cta-ink: #14233B; }
-html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .btn.go:hover, html[data-theme="dark"] .btn.primary:hover { background: #E6C27A !important; }
+html[data-theme="dark"] { --bg: #0B1424; --surface: #13203A; --raised: #172642; --ink: #F3EDE2; --soft: #A7B0BF; --line: #22314F; --cta: #F3EDE2; --cta-ink: #14233B; }
+html[data-theme="dark"] .btn:hover, html[data-theme="dark"] .btn.go:hover, html[data-theme="dark"] .btn.primary:hover { background: #FFFFFF !important; border-color: #FFFFFF !important; }
+html[data-theme="dark"] .chip[aria-pressed="true"], html[data-theme="dark"] .chip.on { background: #F3EDE2 !important; border-color: #F3EDE2 !important; color: #14233B !important; }
+html[data-theme="dark"] .say-row, html[data-theme="dark"] .hoptile, html[data-theme="dark"] .card { background: #13203A !important; border-color: #22314F !important; }
+html[data-theme="dark"] .slab { background: transparent !important; }
+html[data-theme="dark"] .hero-links a:hover { background-image: linear-gradient(#F3EDE2, #F3EDE2); }
+html[data-theme="dark"] .mbar a.go { background: #F3EDE2; color: #14233B; border-color: #F3EDE2; }
+html[data-theme="dark"] .chip:hover, html[data-theme="dark"] .hoptile:hover, html[data-theme="dark"] .btn.ghost:hover { border-color: #F3EDE2 !important; }
 html[data-theme="dark"] .btn.ghost { color: var(--ink) !important; border-color: #3A4B6A !important; }
 html[data-theme="dark"] .mbar { background: rgb(11 20 36 / .94); }
 html[data-theme="dark"] .mbar a { border-color: #3A4B6A; }
 html[data-theme="dark"] .card { border-color: #22314F; }
 html[data-theme="dark"] .top { background-color: rgb(11 20 36 / .9) !important; }
 html[data-theme="dark"] #tell .what { background: #13203A; border-color: #2A3A57; }
-html[data-theme="dark"] .hunt-panels i { background: #101B2E; }
-html[data-theme="dark"] .hunt-sheet { background: radial-gradient(120% 60% at 50% 0%, #1D2E4A 0%, #0E1A2F 45%, #0B1424 100%); }
-html[data-theme="dark"] .hunt-head { background: linear-gradient(#0E1A2F 78%, rgb(14 26 47 / 0)); }
-html[data-theme="dark"] .hunt-x { background: #13203A; border-color: #3A4B6A; }
-html[data-theme="dark"] .hunt-x span::before, html[data-theme="dark"] .hunt-x span::after { background: var(--ink); }
-html[data-theme="dark"] .ghost-card .ph, html[data-theme="dark"] .ghost-card .body i { background: #172642; }
 html[data-theme="dark"] .doors i { background: #101B2E !important; }
 html[data-theme="dark"] body { background: radial-gradient(120% 60% at 50% 0%, #1D2E4A 0%, #0E1A2F 45%, #0B1424 100%) fixed; }
 html[data-theme="dark"] .theme-disc { background: #172642; }

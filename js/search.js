@@ -155,7 +155,7 @@
   /* Map: every matching home as a dot (canvas, so thousands stay fast) */
   function ensureMap() {
     if (map || !window.L) return;
-    map = L.map("map", { preferCanvas: true, scrollWheelZoom: true }).setView([53.5461, -113.4938], 10);
+    map = L.map("map", { preferCanvas: true, scrollWheelZoom: true, dragging: !L.Browser.mobile, tap: !L.Browser.mobile }).setView([53.5461, -113.4938], 10);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     layer = L.layerGroup().addTo(map);
   }

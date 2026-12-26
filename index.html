@@ -13,8 +13,8 @@
 <link rel="icon" href="/assets/icon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png?v=4">
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/stone.jpg" as="image">
-<link rel="stylesheet" href="/css/hop.css?v=202612260635">
-<link rel="stylesheet" href="/css/dark.css?v=202612260635">
+<link rel="stylesheet" href="/css/hop.css?v=202612260641">
+<link rel="stylesheet" href="/css/dark.css?v=202612260641">
 <script>try{if(localStorage.getItem("hhTheme2")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]')?.setAttribute("content","#0B1424")}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Home Sweet YEG","description":"Edmonton's house-hunting engine: homes for sale across Greater Edmonton, updated every hour.","url":"https://homesweetyeg.ca/","potentialAction":{"@type":"SearchAction","target":"https://homesweetyeg.ca/search.html?say={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"RealEstateAgent","name":"Brahm Josan, LPT Realty","url":"https://homesweetyeg.ca/","telephone":"+1-587-987-0803","email":"brahmsells@gmail.com","parentOrganization":{"@type":"Organization","name":"LPT Realty"},"areaServed":[{"@type":"City","name":"Edmonton"},{"@type":"City","name":"St. Albert"},{"@type":"City","name":"Sherwood Park"},{"@type":"City","name":"Spruce Grove"},{"@type":"City","name":"Stony Plain"},{"@type":"City","name":"Leduc"},{"@type":"City","name":"Beaumont"},{"@type":"City","name":"Fort Saskatchewan"},{"@type":"City","name":"Devon"},{"@type":"City","name":"Morinville"}],"sameAs":["https://brahmsells.com"]}]}</script>
 </head>
@@ -39,31 +39,24 @@
     <div class="slab-copy">
       <h1 class="carved">Find your place in&nbsp;Edmonton.</h1>
       <p class="lead">Edmonton&rsquo;s house-hunting engine. Updated every hour. Free to&nbsp;use.</p>
-      <div class="hero-ctas"><a class="btn primary" href="/search.html" data-hunt>See homes now</a><a class="btn ghost" href="#tell">Tell me what you&rsquo;re looking for</a></div>
-      <div class="finder">
-        <nav class="tabs" aria-label="Quick searches"><a href="/search.html" aria-current="true" data-hop-to>Buy</a><a href="/search.html?hop=new-this-week" data-hop-to>New this week</a><a href="/search.html?hop=price-drops" data-hop-to id="tab-drops">Price drops</a><a href="/search.html?hop=new-builds" data-hop-to>New builds</a><a href="/value.html">Home value</a></nav>
-        <form action="/search.html" role="search" data-hop-to>
-          <label class="sr" for="q">Describe the home you want</label>
-          <input id="q" name="say" placeholder="3 bed with a garage under $450k in Leduc" autocomplete="off" enterkeyhint="search">
-          <button class="btn go" type="submit">Search</button>
-        </form>
-      </div>
-      <ul class="trust"><li><b id="h-count">5,800+</b> homes live</li><li>Updated every hour</li><li>Listings from REALTOR.ca</li></ul>
+      <form class="say" action="/search.html" role="search" data-hop-to>
+        <label class="say-label" for="q">Describe the home you want</label>
+        <div class="say-row"><input id="q" name="say" placeholder="3 bed with a garage under $450k in Leduc" autocomplete="off" enterkeyhint="search"><button class="btn go" type="submit">Search</button></div>
+      </form>
+      <p class="hero-links"><a href="/search.html" data-hop-to>See homes now</a><a href="#tell">Tell me what you&rsquo;re looking for</a></p>
     </div>
-    <figure class="window" role="img" aria-label="Downtown Edmonton and the Walterdale Bridge">
-      <div class="window-photo"></div>
-      <div class="window-card"><span class="live">Live</span><b id="w-count">–</b><span>homes for sale right now</span></div>
-    </figure>
+    <div class="hero-stats" aria-live="polite">
+      <dl class="figs">
+        <div><dt>Homes live</dt><dd id="s-count">–</dd></div>
+        <div><dt>New in 7 days</dt><dd id="s-new">–</dd></div>
+        <div><dt>Median ask</dt><dd id="s-median">–</dd></div>
+        <div><dt>Neighbourhoods</dt><dd id="s-areas">–</dd></div>
+      </dl>
+      <p class="figs-note">Listings from REALTOR.ca · Updated every hour</p>
+    </div>
   </div>
 </section>
-<div class="to-sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
 <div class="sky">
-<section class="pulse"><div class="wrap"><div class="card-w" aria-live="polite">
-  <div><span class="live">Live</span><b id="s-count">–</b><span>homes for sale</span></div>
-  <div><b id="s-new">–</b><span>new in the last 7 days</span></div>
-  <div><b id="s-median">–</b><span>median asking price</span></div>
-  <div><b id="s-areas">–</b><span>neighbourhoods and towns</span></div>
-</div></div></section>
 
 <section class="band" id="resume" hidden style="padding-bottom:0"><div class="wrap">
   <div class="head-row"><div><span class="eyebrow">Welcome back</span><h2 class="h-xl" style="font-size:clamp(26px,3.4vw,40px)">Pick up where you left off</h2></div><a href="/me.html">My homes</a></div>
@@ -73,14 +66,14 @@
 <section class="band"><div class="wrap">
   <div class="head-row" data-reveal><div><span class="eyebrow">Start the hunt</span><h2 class="h-xl">What are you hunting for?</h2></div></div>
   <div class="hopgrid" id="hopgrid">
-    <a class="hoptile t1" data-reveal data-hop-to data-hop="first-home" href="/search.html?hop=first-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><div><b>First-home ready</b><span class="go-count" data-count="first-home">See homes</span></div></a>
-    <a class="hoptile t2" data-reveal data-hop-to data-hop="new-this-week" href="/search.html?hop=new-this-week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg><div><b>New this week</b><span class="go-count" data-count="new-this-week">See homes</span></div></a>
-    <a class="hoptile t3" data-reveal data-hop-to data-hop="price-drops" href="/search.html?hop=price-drops"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg><div><b>Price drops</b><span class="go-count" data-count="price-drops">See homes</span></div></a>
-    <a class="hoptile t4" data-reveal data-hop-to data-hop="big-yards" href="/search.html?hop=big-yards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-5M7 16h10l-5-12z"/></svg><div><b>Big yards</b><span class="go-count" data-count="big-yards">See homes</span></div></a>
-    <a class="hoptile t5" data-reveal data-hop-to data-hop="suites" href="/search.html?hop=suites"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><div><b>Suites</b><span class="go-count" data-count="suites">See homes</span></div></a>
-    <a class="hoptile t6" data-reveal data-hop-to data-hop="walkouts" href="/search.html?hop=walkouts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h5v-4h5v-4h5V8h3"/></svg><div><b>Walkouts</b><span class="go-count" data-count="walkouts">See homes</span></div></a>
-    <a class="hoptile t7" data-reveal data-hop-to data-hop="new-builds" href="/search.html?hop=new-builds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h12M4 5l12 0-6 6M16 5v6M14 11h4v3h-4z"/></svg><div><b>New builds</b><span class="go-count" data-count="new-builds">See homes</span></div></a>
-    <a class="hoptile t8" data-reveal data-hop-to data-hop="under-350k" href="/search.html?hop=under-350k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><div><b>Under $350K</b><span class="go-count" data-count="under-350k">See homes</span></div></a>
+    <a class="hoptile t1" data-reveal data-hop-to data-hop="first-home" href="/search.html?hop=first-home"><div><b>First-home ready</b><span class="go-count" data-count="first-home">See homes</span></div></a>
+    <a class="hoptile t2" data-reveal data-hop-to data-hop="new-this-week" href="/search.html?hop=new-this-week"><div><b>New this week</b><span class="go-count" data-count="new-this-week">See homes</span></div></a>
+    <a class="hoptile t3" data-reveal data-hop-to data-hop="price-drops" href="/search.html?hop=price-drops"><div><b>Price drops</b><span class="go-count" data-count="price-drops">See homes</span></div></a>
+    <a class="hoptile t4" data-reveal data-hop-to data-hop="big-yards" href="/search.html?hop=big-yards"><div><b>Big yards</b><span class="go-count" data-count="big-yards">See homes</span></div></a>
+    <a class="hoptile t5" data-reveal data-hop-to data-hop="suites" href="/search.html?hop=suites"><div><b>Suites</b><span class="go-count" data-count="suites">See homes</span></div></a>
+    <a class="hoptile t6" data-reveal data-hop-to data-hop="walkouts" href="/search.html?hop=walkouts"><div><b>Walkouts</b><span class="go-count" data-count="walkouts">See homes</span></div></a>
+    <a class="hoptile t7" data-reveal data-hop-to data-hop="new-builds" href="/search.html?hop=new-builds"><div><b>New builds</b><span class="go-count" data-count="new-builds">See homes</span></div></a>
+    <a class="hoptile t8" data-reveal data-hop-to data-hop="under-350k" href="/search.html?hop=under-350k"><div><b>Under $350K</b><span class="go-count" data-count="under-350k">See homes</span></div></a>
   </div>
 </div></section>
 
@@ -88,6 +81,7 @@
   <div class="head-row" data-reveal><div><span class="eyebrow">Fresh on the market</span><h2 class="h-xl">Newest homes</h2></div>
     <div class="rail-nav"><button type="button" data-rail="-1" aria-label="Scroll back">←</button><button type="button" data-rail="1" aria-label="Scroll forward">→</button><a class="btn small ghost" href="/search.html?sort=new" data-hop-to>See all</a></div></div>
   <div class="rail" id="newest"><div data-loader="Fetching the newest homes…"></div></div>
+  <p class="note rail-note">* Monthly cost is an estimate added by Home Sweet YEG, not part of the listing: minimum down payment, CMHC insurance where needed, 4.5% over 30 years, plus any condo fee. Not a quote.</p>
 </div></section>
 
 <section class="band" id="tell" style="padding-top:0"><div class="wrap">
@@ -96,8 +90,8 @@
       <p style="color:var(--soft);margin:0">I&rsquo;ll review it personally and send you matching homes as they come up, before the weekend rush. Free, and you can stop anytime.</p>
       <p class="sig">Brahm Josan, real estate associate · LPT Realty</p></div>
     <form class="form" data-send="Home alert" data-done="Almost there.">
-      <label class="sr" for="cta-what">What are you looking for?</label><input id="cta-what" class="what" name="search" data-label="Search" placeholder="e.g. 3 bed with a garage in Leduc, under $500K" autocomplete="off">
-      <div class="oneline"><label class="sr" for="cta-email">Email</label><input id="cta-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required data-need="Please add an email address."><button class="btn go" type="submit">Send me new homes</button>
+      <label class="lbl" for="cta-what">What are you looking for?</label><input id="cta-what" class="what" name="search" data-label="Search" placeholder="e.g. 3 bed with a garage in Leduc, under $500K" autocomplete="off">
+      <label class="lbl" for="cta-email">Email</label><div class="oneline"><input id="cta-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required data-need="Please add an email address."><button class="btn go" type="submit">Send me new homes</button>
           <p class="note alert-promise">One short email each morning, only when new homes match. Stop anytime.</p></div>
       <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Also send market updates from Brahm Josan (LPT Realty). Optional. Reply "stop" anytime.</label>
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -194,7 +188,7 @@
       <span class="eyebrow">Houses into homes</span>
       <h2 class="homes-line">We don't just sell houses. We sell homes.</h2>
       <p class="lead">The keys in your hand, and the first night in a place that's yours.</p>
-      <div class="homes-cta"><a class="btn go" href="/search.html" data-hunt>Start your search</a><a class="btn ghost" href="/search.html?hop=new-this-week">New this week</a></div>
+      <div class="homes-cta"><a class="btn go" href="/search.html" data-hop-to>Start your search</a><a class="btn ghost" href="/search.html?hop=new-this-week">New this week</a></div>
     </div>
     <div class="homes-photos" aria-hidden="true">
       <div class="hp1" data-reveal></div><div class="hp2" data-reveal></div><div class="hp3" data-reveal></div>
@@ -252,12 +246,12 @@
     <div class="gate-done" aria-hidden="true"><span></span><b>You're in.</b></div>
   </div>
 </div>
-<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a class="go" href="/search.html" data-hunt>Start the hunt</a></nav>
+<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a class="go" href="/search.html" data-hop-to>Start the hunt</a></nav>
 <footer class="foot"><div class="wrap">
   <div class="newsletter">
     <div><b>The Home Notes newsletter</b><span>New listings worth seeing, Edmonton market numbers and buying tips from Brahm Josan, real estate associate with LPT Realty. Free, about twice a month.</span></div>
     <form class="form" data-send="Newsletter sign-up" data-newsletter data-done="You're subscribed. Watch your inbox.">
-      <div class="oneline"><label class="sr" for="nl-email">Email</label><input id="nl-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required data-need="Please add an email address."><input type="hidden" name="consent" value="Yes: subscribed to the Home Notes newsletter" data-label="Email consent"><button class="btn go" type="submit">Subscribe</button></div>
+      <label class="lbl" for="nl-email">Email</label><div class="oneline"><input id="nl-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required data-need="Please add an email address."><input type="hidden" name="consent" value="Yes: subscribed to the Home Notes newsletter" data-label="Email consent"><button class="btn go" type="submit">Subscribe</button></div>
       <p class="small-print" style="text-align:left">By subscribing you agree to receive the newsletter from Brahm Josan (LPT Realty), 587-987-0803. Unsubscribe anytime by replying "stop". <a href="/legal.html#consent">Details</a></p>
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status"></p>
@@ -287,11 +281,11 @@
   <p class="fine">The information contained on this site is based in whole or in part on information that is provided by members of The Canadian Real Estate Association (CREA), who are responsible for its accuracy. CREA reproduces and distributes this information as a service for its members and assumes no responsibility for its accuracy. Data is deemed reliable but is not guaranteed accurate by the REALTORS® Association of Edmonton.</p>
   <p class="fine">© 2026 Josan Realty Group Ltd. All rights reserved. Home Sweet YEG™ is a trademark of Josan Realty Group Ltd. Josan Realty Group Ltd. is not a brokerage. <a href="/legal.html">Terms of use</a></p>
 </div></footer>
-<script src="/js/core.js?v=202612260635"></script>
-<script src="/js/notes.js?v=202612260635"></script>
-<script src="/js/motion.js?v=202612260635"></script>
-<script src="/js/city.js?v=202612260635"></script>
-<script src="/js/index.js?v=202612260635"></script>
+<script src="/js/core.js?v=202612260641"></script>
+<script src="/js/notes.js?v=202612260641"></script>
+<script src="/js/motion.js?v=202612260641"></script>
+<script src="/js/city.js?v=202612260641"></script>
+<script src="/js/index.js?v=202612260641"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://homesweetyeg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -57,12 +57,12 @@ const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true"
   </div>
 </div>`;
 
-const footer = `<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a class="go" href="/search.html" data-hunt>Start the hunt</a></nav>
+const footer = `<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a class="go" href="/search.html" data-hop-to>Start the hunt</a></nav>
 <footer class="foot"><div class="wrap">
   <div class="newsletter">
     <div><b>The Home Notes newsletter</b><span>New listings worth seeing, Edmonton market numbers and buying tips from Brahm Josan, real estate associate with {{brokerage}}. Free, about twice a month.</span></div>
     <form class="form" data-send="Newsletter sign-up" data-newsletter data-done="You're subscribed. Watch your inbox.">
-      <div class="oneline"><label class="sr" for="nl-email">Email</label><input id="nl-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required data-need="Please add an email address."><input type="hidden" name="consent" value="Yes: subscribed to the Home Notes newsletter" data-label="Email consent"><button class="btn go" type="submit">Subscribe</button></div>
+      <label class="lbl" for="nl-email">Email</label><div class="oneline"><input id="nl-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required data-need="Please add an email address."><input type="hidden" name="consent" value="Yes: subscribed to the Home Notes newsletter" data-label="Email consent"><button class="btn go" type="submit">Subscribe</button></div>
       <p class="small-print" style="text-align:left">By subscribing you agree to receive the newsletter from Brahm Josan ({{brokerage}}), 587-987-0803. Unsubscribe anytime by replying "stop". <a href="/legal.html#consent">Details</a></p>
       <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="status" role="status"></p>
