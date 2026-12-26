@@ -96,7 +96,7 @@
     const data = { title: `${l.address} on Home Sweet YEG`, url: location.href };
     try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(location.href); $("#h-share").textContent = "Link copied"; } } catch {}
   };
-  $("#b-home").value = `${l.address}, ${l.place} · ${money(l.price)} · MLS® ${l.mls} · https://househop.ca/home.html?id=${l.id}`;
+  $("#b-home").value = `${l.address}, ${l.place} · ${money(l.price)} · MLS® ${l.mls} · https://homesweetyeg.ca/home.html?id=${l.id}`;
   document.body.classList.add("has-dock");
   const mini = document.createElement("div"); mini.className = "mini-head"; mini.setAttribute("aria-hidden", "true");
   mini.innerHTML = `<div class="wrap"><b>${money(l.price)}</b><span>${esc(l.address)} · ${esc(facts(h))}</span><a class="btn go small" href="#book" tabindex="-1">Book a showing</a></div>`;

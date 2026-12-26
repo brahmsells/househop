@@ -1,4 +1,4 @@
-# Publishes househop.ca every hour, with current REALTOR.ca DDF® listings built in.
+# Publishes homesweetyeg.ca every hour, with current REALTOR.ca DDF® listings built in.
 # Listings go straight into the published site and are never saved in this project,
 # so no old or sold listings are kept. CREA requires updates at least every 24 hours.
 # If the download fails, nothing is published and the last good version stays up;

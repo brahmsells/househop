@@ -1,5 +1,5 @@
 // Home Sweet YEG: pulls every Greater Edmonton listing from the REALTOR.ca DDF® Web API
-// (househop.ca's own National Shared Pool feed) and writes, into the published copy only:
+// (homesweetyeg.ca's own National Shared Pool feed) and writes, into the published copy only:
 //   data/index.json      every home, short form, for search and the map
 //   data/home/<id>.json  one file per home, with all photos and the full remarks
 //   data/summary.json    counts and newest homes for the home page
@@ -23,7 +23,7 @@ const CITIES = [
   "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"
 ];
 const MAX_READ = 12000, MAX_AREAS = 90, MIN_AREA = 5;
-const SITE_URL = "https://househop.ca";
+const SITE_URL = "https://homesweetyeg.ca";
 
 const ROOT = process.env.SITE_OUT || new URL("../_site/", import.meta.url).pathname;
 const DATA = path.join(ROOT, "data");

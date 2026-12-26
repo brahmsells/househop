@@ -48,7 +48,7 @@
     g.fillStyle = "#ECEAE6"; g.font = "800 88px Inter, sans-serif"; g.fillText(b, x, y);
     g.fillStyle = "#B9B6B0"; g.font = "400 32px Inter, sans-serif"; g.fillText(s, x, y + 52);
   });
-  g.fillStyle = "#ECEAE6"; g.font = "600 30px Inter, sans-serif"; g.fillText("househop.ca", 80, 930);
+  g.fillStyle = "#ECEAE6"; g.font = "600 30px Inter, sans-serif"; g.fillText("homesweetyeg.ca", 80, 930);
   g.fillStyle = "#A9A6A0"; g.font = "400 24px Inter, sans-serif";
   g.fillText("Brahm Josan, real estate associate with LPT Realty · 587-987-0803", 80, 975);
   g.fillText("Asking prices of active listings. Not sold prices.", 80, 1012);
@@ -56,6 +56,6 @@
   $("#r-dl").onclick = async () => { const a = document.createElement("a"); a.href = URL.createObjectURL(await blob()); a.download = `edmonton-market-report-${d.updated.slice(0, 10)}.png`; a.click(); };
   $("#r-share").onclick = async () => {
     const file = new File([await blob()], "edmonton-market-report.png", { type: "image/png" });
-    try { if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Edmonton Market Report", url: "https://househop.ca/report.html" }); else await navigator.clipboard.writeText("https://househop.ca/report.html"), $("#r-share").textContent = "Link copied"; } catch {}
+    try { if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], title: "Edmonton Market Report", url: "https://homesweetyeg.ca/report.html" }); else await navigator.clipboard.writeText("https://homesweetyeg.ca/report.html"), $("#r-share").textContent = "Link copied"; } catch {}
   };
 })();

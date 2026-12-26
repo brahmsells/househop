@@ -1,8 +1,8 @@
 // Home Sweet YEG automatic alerts. Runs once a day (about 7 am Edmonton time) inside the hourly publish.
 // For each confirmed subscriber on the Brevo alert list, counts the homes that are NEW on Home Sweet YEG since the
-// last alert run and match their saved search, and emails them a short note with a link back to househop.ca.
+// last alert run and match their saved search, and emails them a short note with a link back to homesweetyeg.ca.
 // The email holds only a count and the person's own search words: no listing photos, addresses or prices
-// leave Home Sweet YEG, and every home is seen on househop.ca with its listing brokerage and REALTOR.ca link.
+// leave Home Sweet YEG, and every home is seen on homesweetyeg.ca with its listing brokerage and REALTOR.ca link.
 // Needs the repository secrets BREVO_API_KEY and BREVO_LIST_ID, and the settings below. Without them it does nothing.
 import fs from "node:fs";
 
@@ -68,7 +68,7 @@ function link(q) {
   const u = new URLSearchParams(q); const place = u.get("place"); u.delete("place");
   if (place && !place.includes("|")) u.set("say", place);
   u.set("utm_source", "alert"); u.set("utm_medium", "email");
-  return "https://househop.ca/search.html?" + u.toString();
+  return "https://homesweetyeg.ca/search.html?" + u.toString();
 }
 function email(first, count, q, site) {
   const from = site === "brahmsells" ? `You signed up on brahmsells.com. These homes are on Home Sweet YEG, Brahm's Greater Edmonton home search.` : "";
@@ -82,7 +82,7 @@ function email(first, count, q, site) {
   ${from ? `<p style="font-size:14px;line-height:1.5;color:#4B535C">${from}</p>` : ""}
   <p style="font-size:15px;line-height:1.5">Want to see one in person? Reply to this email or text Brahm at 587-987-0803.</p>
   <hr style="border:0;border-top:1px solid #D9DEE3;margin:24px 0">
-  <p style="font-size:12px;line-height:1.5;color:#4B535C">You're getting this because you asked for home alerts on ${site === "brahmsells" ? "brahmsells.com" : "househop.ca"} and confirmed your email. To stop, reply "stop" or email ${REPLY}, and you'll be removed within 10 business days.<br>
+  <p style="font-size:12px;line-height:1.5;color:#4B535C">You're getting this because you asked for home alerts on ${site === "brahmsells" ? "brahmsells.com" : "homesweetyeg.ca"} and confirmed your email. To stop, reply "stop" or email ${REPLY}, and you'll be removed within 10 business days.<br>
   Sent by Brahm Josan, real estate associate, ${BROKERAGE}. ${esc(MAILING_ADDRESS)}. Each home on Home Sweet YEG shows its listing brokerage. Listing data is provided under copyright by the Canadian Real Estate Association.</p></div>`;
   return { subject, html };
 }

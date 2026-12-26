@@ -12,7 +12,7 @@ const SITE = {
   metaPixel: "",                     // Meta Pixel ID (numbers only); empty = no ad cookies, no banner
   googleAds: "",                     // "AW-123456789"
   googleAdsLeadLabel: "",            // the conversion label for "Lead"
-  creaDestinationId: null,           // househop.ca's own DDF destination ID, for CREA analytics (rule 5(c))
+  creaDestinationId: null,           // homesweetyeg.ca's own DDF destination ID, for CREA analytics (rule 5(c))
   rate: 0.045, years: 30             // example used for monthly costs
 };
 const CITIES = ["Edmonton", "St. Albert", "Sherwood Park", "Strathcona County", "Spruce Grove", "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"];
@@ -218,7 +218,7 @@ const leadSource = (() => {
 /* Forms: every form[data-send] goes to the same inbox as brahmsells.com, marked "Source: Home Sweet YEG" */
 function wireForm(form, onDone) {
   if (form.dataset.wired) return; form.dataset.wired = "1";
-  for (const [name, label, value] of [["site", "Source", "Home Sweet YEG (househop.ca)"], ["lead_source", "Lead source", leadSource], ["page", "Page", location.pathname + location.search]]) {
+  for (const [name, label, value] of [["site", "Source", "Home Sweet YEG (homesweetyeg.ca)"], ["lead_source", "Lead source", leadSource], ["page", "Page", location.pathname + location.search]]) {
     const i = document.createElement("input"); i.type = "hidden"; i.name = name; i.dataset.label = label; i.value = value; form.append(i);
   }
   const p = store.get("hhProfile", {});
@@ -284,7 +284,7 @@ function sendToAlerts(form, data) {
   fetch(SITE.alertsForm, { method: "POST", body: b, mode: "no-cors" }).catch(() => {});
 }
 
-/* After someone confirms their alert email, Brevo sends them to househop.ca/?alerts=confirmed */
+/* After someone confirms their alert email, Brevo sends them to homesweetyeg.ca/?alerts=confirmed */
 document.addEventListener("DOMContentLoaded", () => {
   if (new URLSearchParams(location.search).get("alerts") !== "confirmed") return;
   const t = document.createElement("div"); t.className = "saved-toast"; t.setAttribute("role", "status");

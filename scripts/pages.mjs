@@ -24,11 +24,11 @@ const LOGO = `<svg class="logo-svg" viewBox="0 0 316 48" aria-hidden="true">
   <g clip-path="url(#letters)"><rect class="glint" x="-80" y="0" width="60" height="48" fill="url(#glint)"/></g>
 </svg>`;
 const SCHEMA_HOME = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [
-  { "@type": "WebSite", "name": "Home Sweet YEG", "description": "Edmonton's house-hunting engine: homes for sale across Greater Edmonton, updated every hour.", "url": "https://househop.ca/", "potentialAction": { "@type": "SearchAction", "target": "https://househop.ca/search.html?say={search_term_string}", "query-input": "required name=search_term_string" } },
-  { "@type": "RealEstateAgent", "name": "Brahm Josan, LPT Realty", "url": "https://househop.ca/", "telephone": "+1-587-987-0803", "email": "brahmsells@gmail.com", "parentOrganization": { "@type": "Organization", "name": "LPT Realty" },
+  { "@type": "WebSite", "name": "Home Sweet YEG", "description": "Edmonton's house-hunting engine: homes for sale across Greater Edmonton, updated every hour.", "url": "https://homesweetyeg.ca/", "potentialAction": { "@type": "SearchAction", "target": "https://homesweetyeg.ca/search.html?say={search_term_string}", "query-input": "required name=search_term_string" } },
+  { "@type": "RealEstateAgent", "name": "Brahm Josan, LPT Realty", "url": "https://homesweetyeg.ca/", "telephone": "+1-587-987-0803", "email": "brahmsells@gmail.com", "parentOrganization": { "@type": "Organization", "name": "LPT Realty" },
     "areaServed": ["Edmonton", "St. Albert", "Sherwood Park", "Spruce Grove", "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"].map(n => ({ "@type": "City", "name": n })), "sameAs": ["https://brahmsells.com"] }
 ] })}</script>\n`;
-const SCHEMA_AREA = `<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home Sweet YEG","item":"https://househop.ca/"},{"@type":"ListItem","position":2,"name":"Edmonton","item":"https://househop.ca/city.html"},{"@type":"ListItem","position":3,"name":"{{name}}","item":"https://househop.ca/area/{{slug}}/"}]}</script>\n`;
+const SCHEMA_AREA = `<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home Sweet YEG","item":"https://homesweetyeg.ca/"},{"@type":"ListItem","position":2,"name":"Edmonton","item":"https://homesweetyeg.ca/city.html"},{"@type":"ListItem","position":3,"name":"{{name}}","item":"https://homesweetyeg.ca/area/{{slug}}/"}]}</script>\n`;
 const header = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="/" aria-label="Home Sweet YEG home">${LOGO}</a>
@@ -111,9 +111,9 @@ function page(meta, body, path) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${esc(desc)}">
-${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="https://househop.ca/${canon}">
+${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="https://homesweetyeg.ca/${canon}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
-<meta property="og:url" content="https://househop.ca/${canon}"><meta property="og:image" content="https://househop.ca/assets/og.png">
+<meta property="og:url" content="https://homesweetyeg.ca/${canon}"><meta property="og:image" content="https://homesweetyeg.ca/assets/og.png">
 <meta name="theme-color" content="#FBF8F3">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png">

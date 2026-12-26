@@ -147,7 +147,7 @@
     $("#show-more").hidden = shown.length <= limit;
     const sum = describeFilters(f).map(x => x[1]).join(", ") || "Homes in Greater Edmonton";
     $("#alert-sum").textContent = "Search: " + sum;
-    $("#alert-search").value = `${sum} · https://househop.ca/search.html?${q}`;
+    $("#alert-search").value = `${sum} · https://homesweetyeg.ca/search.html?${q}`;
     if (map) drawMap();
     if (!signalled && resetLimit) { signalled = true; adSignal("Search", "Home Sweet YEG search"); }
   }

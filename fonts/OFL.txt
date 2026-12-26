@@ -1,4 +1,4 @@
-Inter font, used on househop.ca
+Inter font, used on homesweetyeg.ca
 Copyright 2016-2023 The Inter Project Authors (https://github.com/rsms/inter). This site uses a subset of the font, unchanged otherwise.
 
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
