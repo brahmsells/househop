@@ -57,7 +57,8 @@ const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true"
   </div>
 </div>`;
 
-const footer = `<footer class="foot"><div class="wrap">
+const footer = `<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879870803">Call</a><a href="sms:+15879870803">Text</a><a class="go" href="/search.html">Start the hunt</a></nav>
+<footer class="foot"><div class="wrap">
   <div class="newsletter">
     <div><b>The Home Notes newsletter</b><span>New listings worth seeing, Edmonton market numbers and buying tips from Brahm Josan, real estate associate with {{brokerage}}. Free, about twice a month.</span></div>
     <form class="form" data-send="Newsletter sign-up" data-newsletter data-done="You're subscribed. Watch your inbox.">
@@ -69,6 +70,7 @@ const footer = `<footer class="foot"><div class="wrap">
   </div>
   <div class="cols">
     <div>
+      <a class="foot-logo" href="/" aria-label="Home Sweet YEG home">${LOGO}</a>
       <p class="tagline"><b>Edmonton&rsquo;s house-hunting engine.</b> Homes for sale across Greater Edmonton, refreshed every hour, with plain-words search, maps and local guides.</p>
       <p class="op">Home Sweet YEG is operated by Brahm Josan, real estate associate with {{brokerage}}, a member of The Canadian Real Estate Association (CREA). {{brokerage}} is responsible for this website.</p>
       <p><a href="tel:+15879870803">587-987-0803</a> · <a href="mailto:brahmsells@gmail.com">brahmsells@gmail.com</a> · <a href="https://brahmsells.com">brahmsells.com</a></p>
@@ -102,14 +104,14 @@ function page(meta, body, path) {
 ${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="https://homesweetyeg.ca/${canon}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="https://homesweetyeg.ca/${canon}"><meta property="og:image" content="https://homesweetyeg.ca/assets/og.png?v=4">
-<meta name="theme-color" content="#0B1424">
+<meta name="theme-color" content="#F7F4EF">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png?v=4">
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/stone.jpg" as="image">
 <link rel="stylesheet" href="/css/hop.css?v=${V}">
 <link rel="stylesheet" href="/css/dark.css?v=${V}">
-<script>try{if(localStorage.getItem("hhTheme2")!=="light"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]')?.setAttribute("content","#0B1424")}}catch(e){}</script>
+<script>try{if(localStorage.getItem("hhTheme2")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]')?.setAttribute("content","#0B1424")}}catch(e){}</script>
 ${leaflet ? '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">\n' : ""}${path === "index.html" ? SCHEMA_HOME : path === "area" ? SCHEMA_AREA : ""}</head>
 <body>
 ${header}

@@ -17,6 +17,7 @@
   }
   countUp($("#s-count"), s.count);
   countUp($("#w-count"), s.count);
+  countUp($("#h-count"), s.count);
   countUp($("#s-new"), s.newWeek);
   countUp($("#s-median"), s.median, n => moneyShort(Math.max(n, 1000)));
   countUp($("#s-areas"), s.areas.length);

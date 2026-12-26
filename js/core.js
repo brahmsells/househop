@@ -188,7 +188,7 @@ function freeLeft() { return joined() ? null : Math.max(0, GATE_HARD - store.get
 function monthlyToggle() {
   const on = v => { document.documentElement.classList.toggle("show-monthly", v); $$("[data-monthly]").forEach(x => x.setAttribute("aria-pressed", v)); store.set("hhMonthly", v); };
   $$("[data-monthly]").forEach(b => b.addEventListener("click", () => on(b.getAttribute("aria-pressed") !== "true")));
-  on(store.get("hhMonthly", false));
+  on(store.get("hhMonthly", true));
 }
 
 /* CREA Analytics (DDF® rule 5(c)): a "view" event when a listing is opened */
@@ -269,7 +269,16 @@ function alertQuery(form, data) {
   const q = new URLSearchParams();
   const area = String(data.get("area") || "");
   if (area && !/anywhere/i.test(area)) q.set("place", /edmonton/i.test(area) ? "Edmonton" : area.split(/\s*\/\s*/).join("|"));
-  else if (s && !/home page/i.test(s)) q.set("place", s);
+  else if (s && !/home page/i.test(s)) {
+    // Plain words from the "Tell me what you're looking for" box become real alert filters
+    const w = parseWords(s);
+    const where = w.area || w.city;
+    if (where) q.set("place", where);
+    if (w.min) q.set("min", w.min); if (w.max) q.set("max", w.max);
+    if (w.beds) q.set("beds", w.beds); if (w.baths) q.set("baths", w.baths); if (w.kind) q.set("kind", w.kind);
+    if (w.flags.length) q.set("fl", w.flags.join(""));
+    q.set("note", s.slice(0, 160));
+  }
   const budget = String(data.get("budget") || "").replace(/[^\d]/g, "");
   if (budget && !/over/i.test(data.get("budget"))) q.set("max", budget);
   const beds = String(data.get("beds") || "").replace(/\D/g, ""); if (beds) q.set("beds", beds);
@@ -526,7 +535,7 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
   addEventListener("scroll", () => { if (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) > .6) show(); }, { passive: true });
 })();
 
-/* Royal navy (default) and ivory. Navy is the default; a choice is remembered across pages and visits. */
+/* Cream (default) and royal navy. Cream is the default; a choice is remembered across pages and visits. */
 (() => {
   const root = document.documentElement, KEY = "hhTheme2";
   const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -534,9 +543,9 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
   const apply = (dark, animate) => {
     if (animate) { root.classList.add("theme-shift"); setTimeout(() => root.classList.remove("theme-shift"), 360); }
     if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
-    meta()?.setAttribute("content", dark ? "#0B1424" : "#FBF8F3");
+    meta()?.setAttribute("content", dark ? "#0B1424" : "#F7F4EF");
   };
-  apply(get() !== "light", false);
+  apply(get() === "dark", false);
   document.addEventListener("DOMContentLoaded", () => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "theme-disc";
