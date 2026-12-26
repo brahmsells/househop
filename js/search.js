@@ -13,7 +13,7 @@
   };
   document.addEventListener("pointerover", e => { const c = e.target.closest("#results .card"); if (c) light(c.dataset.id); });
   document.addEventListener("pointerout", e => { const c = e.target.closest("#results .card"); if (c && !c.contains(e.relatedTarget)) light(null); });
-  const state = { hop: "", city: "", area: "" };
+  const state = { hop: "", city: "", area: "", side: "" };
 
   // Price choices
   const prices = [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 800, 900, 1000, 1250, 1500, 2000, 3000].map(k => k * 1000);
@@ -46,7 +46,7 @@
     form.reset();
     ["min", "max", "beds", "kind", "sort", "baths", "size", "fee", "built", "days", "q"].forEach(k => { if (q.get(k) != null && F[k]) setVal(F[k], q.get(k)); });
     $$("[name=fl]", form).forEach(c => c.checked = (q.get("fl") || "").includes(c.value));
-    state.city = q.get("city") || ""; state.area = q.get("area") || ""; state.hop = q.get("hop") || "";
+    state.city = q.get("city") || ""; state.area = q.get("area") || ""; state.hop = q.get("hop") || ""; state.side = SIDE_NAMES[q.get("side")] ? q.get("side") : "";
     if (q.get("say")) { $("#say").value = q.get("say"); applyWords(q.get("say"), false); }
     syncPlace();
     if (q.get("map") === "1") setMap(true);
@@ -67,13 +67,14 @@
     if (F.sort.value !== "new") q.set("sort", F.sort.value);
     const fl = $$("[name=fl]:checked", form).map(c => c.value).join(""); if (fl) q.set("fl", fl);
     if (state.hop) q.set("hop", state.hop);
+    if (state.side) q.set("side", state.side);
     if ($("#split").classList.contains("map-on")) q.set("map", "1");
     history.replaceState(null, "", "?" + q.toString());
     return q;
   }
   const current = () => ({
     city: state.city, area: state.area, min: +F.min.value || 0, max: +F.max.value || 0, beds: +F.beds.value || 0, kind: F.kind.value,
-    baths: +F.baths.value || 0, flags: $$("[name=fl]:checked", form).map(c => c.value), hop: state.hop
+    baths: +F.baths.value || 0, flags: $$("[name=fl]:checked", form).map(c => c.value), hop: state.hop, side: state.side
   });
 
   /* Plain words → filters, shown as chips that can be removed */
@@ -105,12 +106,14 @@
     else if (k.startsWith("flag:")) $(`[name=fl][value=${k.slice(5)}]`, form).checked = false;
     else if (k === "area" || k === "city") { state.area = ""; state.city = ""; syncPlace(); }
     else if (k === "hop") state.hop = "";
+    else if (k === "side") state.side = "";
     else F[k].value = "";
     update(true);
   });
 
   /* Filter and sort */
   function match(h, f) {
+    if (f.side && sideOf(h) !== f.side) return false;
     if (f.area && h.n !== f.area) return false;
     if (!f.area && f.city && h.c !== f.city) return false;
     if (f.min && h.p < f.min) return false;

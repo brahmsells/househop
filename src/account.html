@@ -1,0 +1,63 @@
+<!-- Your account · Home Sweet YEG | Your Home Sweet YEG account: details, two-step sign-in, recovery codes and devices. | account | noindex -->
+<div class="wrap page acct">
+  <p class="kicker">Your account</p>
+  <h1 id="ac-h">Account and security</h1>
+  <p class="lead" id="ac-lead">Loading your account…</p>
+
+  <section class="acct-card" id="ac-admin" hidden>
+    <h2>Admin</h2>
+    <p>You're signed in as the admin. Open the private dashboard with visits, searches, leads and accounts.</p>
+    <button class="btn go" type="button" id="ac-dash">Open the admin dashboard</button>
+  </section>
+
+  <section class="acct-card" id="ac-2fa">
+    <h2>Two-step sign-in <span class="pill-state" id="tf-state">Off</span></h2>
+    <p>Optional extra security. After the email code, you'll also enter a code from an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, 1Password, Authy or your iPhone's Passwords app). Someone who gets into your email still can't get into your account.</p>
+    <div id="tf-off">
+      <button class="btn go" type="button" id="tf-start">Turn on two-step sign-in</button>
+    </div>
+    <div id="tf-setup" hidden>
+      <ol class="tf-steps">
+        <li>On your phone, <a id="tf-link" href="#">tap here to add Home Sweet YEG to your authenticator app</a>. On a computer, open the app, choose to add an account with a <b>setup key</b>, and type this key:</li>
+      </ol>
+      <p class="tf-key"><code id="tf-key"></code> <button class="btn small ghost" type="button" id="tf-copy">Copy key</button></p>
+      <ol class="tf-steps" start="2"><li>Enter the 6-digit code the app shows for Home Sweet YEG.</li></ol>
+      <form id="tf-confirm" class="tf-row"><label class="sr" for="tf-c">6-digit code</label><input id="tf-c" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><button class="btn go" type="submit">Turn it on</button></form>
+      <p class="status" role="status"></p>
+    </div>
+    <div id="tf-codes" hidden>
+      <p><b>Save these recovery codes now.</b> Each one works once if you lose your phone. They won't be shown again.</p>
+      <pre class="tf-list" id="tf-list"></pre>
+      <p><button class="btn small ghost" type="button" id="tf-dl">Download as a text file</button> <button class="btn small ghost" type="button" id="tf-cp">Copy</button></p>
+    </div>
+    <div id="tf-on" hidden>
+      <p id="tf-left"></p>
+      <form id="tf-manage" class="tf-row"><label class="sr" for="tf-m">Current authenticator code</label><input id="tf-m" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" required>
+        <button class="btn ghost" type="submit" name="act" value="recovery">New recovery codes</button><button class="btn ghost" type="submit" name="act" value="off">Turn off</button></form>
+      <p class="status" role="status"></p>
+    </div>
+  </section>
+
+  <section class="acct-card">
+    <h2>Your details</h2>
+    <form id="ac-prof" class="acct-form">
+      <div class="row2"><div><label class="lbl" for="ac-name">Name</label><input id="ac-name" autocomplete="name"></div>
+      <div><label class="lbl" for="ac-phone">Phone <i>optional</i></label><input id="ac-phone" type="tel" autocomplete="tel"></div></div>
+      <p class="acct-em">Email: <b id="ac-email"></b></p>
+      <button class="btn ghost" type="submit">Save details</button><p class="status" role="status"></p>
+    </form>
+  </section>
+
+  <section class="acct-card">
+    <h2>Devices</h2>
+    <p id="ac-sess"></p>
+    <p><button class="btn ghost" type="button" id="ac-out">Sign out</button> <button class="btn ghost" type="button" id="ac-out-all">Sign out on every device</button></p>
+  </section>
+
+  <section class="acct-card acct-danger">
+    <h2>Delete your account</h2>
+    <p>Removes your account, saved homes and searches from our account service. Email alerts are managed separately: reply "stop" to any alert.</p>
+    <form id="ac-del" class="tf-row"><label class="sr" for="ac-del-em">Type your email to confirm</label><input id="ac-del-em" type="email" placeholder="Type your email to confirm"><button class="btn ghost" type="submit">Delete my account</button></form>
+    <p class="status" role="status"></p>
+  </section>
+</div>

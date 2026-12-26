@@ -1,0 +1,90 @@
+<!-- Edmonton area guide · Home Sweet YEG | Homes for sale on each side of Edmonton: live counts, price ranges by home type, neighbourhoods, perks and what's nearby, updated every hour. | city,side | leaflet -->
+<section class="side-hero" id="side-hero">
+  <div class="side-hero-ph" aria-hidden="true"></div>
+  <div class="wrap side-hero-in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/city.html">Edmonton</a> <span aria-hidden="true">/</span> <span id="sh-crumb">Area guide</span></nav>
+    <p class="kicker" id="sh-tag">Edmonton area guide</p>
+    <h1 id="sh-title">Edmonton</h1>
+    <p class="lead" id="sh-lead"></p>
+    <div class="hero-ctas"><a class="btn primary" id="sh-see" href="/search.html" data-hop-to>See homes for sale</a><a class="btn ghost" href="#side-alert">Get new listings here</a></div>
+  </div>
+</section>
+
+<section class="band side-stats-band"><div class="wrap">
+  <dl class="side-stats" id="sh-stats" aria-live="polite">
+    <div><dt>Homes for sale</dt><dd id="st-count">–</dd></div>
+    <div><dt>New in 7 days</dt><dd id="st-new">–</dd></div>
+    <div><dt>Price drops</dt><dd id="st-drops">–</dd></div>
+    <div><dt>Median asking</dt><dd id="st-median">–</dd></div>
+    <div><dt>Typical time listed</dt><dd id="st-days">–</dd></div>
+  </dl>
+  <p class="figs-note">Live from REALTOR.ca listings, updated every hour. Area lines are approximate.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap side-two">
+  <div data-reveal>
+    <span class="eyebrow">Why people choose it</span>
+    <h2 class="h-xl" id="sh-perks-h">The perks</h2>
+    <ul class="side-perks" id="sh-perks"></ul>
+    <div class="side-fit"><b>Who it suits</b><p id="sh-fit"></p></div>
+  </div>
+  <div data-reveal>
+    <span class="eyebrow">Prices right now</span>
+    <h2 class="h-xl">Price ranges</h2>
+    <div id="sh-prices"></div>
+    <h3 class="side-h3">How many homes at each price</h3>
+    <div class="side-bands" id="sh-bands"></div>
+    <h3 class="side-h3">Bedrooms</h3>
+    <div class="side-bands" id="sh-beds"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head-row" data-reveal><div><span class="eyebrow">What's nearby</span><h2 class="h-xl">Around the area</h2></div></div>
+  <div class="side-near" id="sh-near"></div>
+  <div class="side-move" data-reveal><b>Getting around</b><p id="sh-move"></p></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="head-row" data-reveal><div><span class="eyebrow">Fresh on the market</span><h2 class="h-xl" id="sh-new-h">Newest homes here</h2></div>
+    <div class="rail-nav"><button type="button" data-rail="-1" aria-label="Scroll back">←</button><button type="button" data-rail="1" aria-label="Scroll forward">→</button><a class="btn small ghost" id="sh-all" href="/search.html" data-hop-to>See all</a></div></div>
+  <div class="rail" id="sh-newest"><div data-loader="Finding homes…"></div></div>
+  <p class="note rail-note">* Monthly cost is an estimate added by Home Sweet YEG, not part of the listing: minimum down payment, CMHC insurance where needed, 4.5% over 30 years, plus any condo fee. Not a quote.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap side-two">
+  <div data-reveal>
+    <span class="eyebrow">Neighbourhoods</span>
+    <h2 class="h-xl">Where the homes are</h2>
+    <div id="sh-hoods"></div>
+  </div>
+  <div data-reveal>
+    <span class="eyebrow">On the map</span>
+    <h2 class="h-xl">Every home for sale here</h2>
+    <div class="side-map" id="sh-map" role="region" aria-label="Map of homes for sale"></div>
+    <p class="figs-note">Tap a dot to open the home.</p>
+  </div>
+</div></section>
+
+<section class="band" id="side-alert" style="padding-top:0"><div class="wrap">
+  <div class="cta-band glass" data-reveal>
+    <div><span class="eyebrow">Personal home search</span><h2 class="h-xl" style="font-size:clamp(26px,3.4vw,40px)" id="sh-alert-h">Tell me what you&rsquo;re looking for.</h2>
+      <p style="color:var(--soft);margin:0">I&rsquo;ll review it personally and send you matching homes as they come up. Free, and you can stop anytime.</p>
+      <p class="sig">Brahm Josan, real estate associate · LPT Realty · <a href="tel:+15879870803">587-987-0803</a></p></div>
+    <form class="form" data-send="Home alert" data-done="Almost there.">
+      <label class="lbl" for="sa-what">What are you looking for?</label><input id="sa-what" class="what" name="search" data-label="Search" autocomplete="off">
+      <label class="lbl" for="sa-email">Email</label><div class="oneline"><input id="sa-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required data-need="Please add an email address."><button class="btn go" type="submit">Send me new homes</button>
+        <p class="note alert-promise">One short email each morning, only when new homes match. Stop anytime.</p></div>
+      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Also send market updates from Brahm Josan (LPT Realty). Optional. Reply "stop" anytime.</label>
+      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+  <div class="side-call" data-reveal><b>Rather talk it through?</b> <a class="btn ghost" href="tel:+15879870803">Call Brahm</a> <a class="btn ghost" href="sms:+15879870803">Text Brahm</a> <a class="btn ghost" href="/search.html?hop=new-this-week" data-hop-to>New this week, all of Edmonton</a></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h3 class="side-h3" data-reveal>Explore the other sides of Edmonton</h3>
+  <div class="side-others" id="sh-others"></div>
+  <p class="fine">Sides of the city are worked out from each home's map position: Central is within about 4.5 km of downtown, the rest by direction from downtown. Places and services listed are general information and can change. Check school designations with Edmonton Public Schools and Edmonton Catholic Schools.</p>
+</div></section>

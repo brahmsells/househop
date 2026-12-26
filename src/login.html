@@ -1,0 +1,57 @@
+<!-- Sign in · Home Sweet YEG | Sign in or create your free Home Sweet YEG account with a one-time email code. Optional two-step sign-in. | login | noindex -->
+<section class="auth-page">
+  <div class="auth-art" aria-hidden="true">
+    <div class="auth-art-in">
+      <p class="kicker">Home Sweet YEG</p>
+      <h2>Your Edmonton home search, in one place.</h2>
+      <ul class="auth-perks">
+        <li><b>Saved homes on every device</b><span>Heart a home on your phone, see it on your laptop.</span></li>
+        <li><b>New matches each morning</b><span>Only if you want them. Stop anytime.</span></li>
+        <li><b>Price drops on homes you saved</b><span>Spot them the moment you sign in.</span></li>
+        <li><b>No password to remember</b><span>We email a 6-digit code. Add an authenticator app for extra security.</span></li>
+      </ul>
+      <p class="auth-live"><span class="live">Live</span> <b id="al-count">–</b> homes for sale · <b id="al-new">–</b> new this week</p>
+    </div>
+  </div>
+  <div class="auth-box">
+    <div class="auth-card" id="auth" aria-live="polite">
+      <form id="a-email" class="auth-step" novalidate>
+        <h1 id="a-title">Sign in or join free</h1>
+        <p class="auth-sub" id="a-sub">Enter your email and we'll send you a 6-digit code. New here? The same code creates your free account.</p>
+        <label class="lbl" for="a-em">Email</label>
+        <input id="a-em" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@email.com">
+        <div class="auth-new" hidden>
+          <label class="lbl" for="a-name">Your name <i>optional</i></label><input id="a-name" name="name" autocomplete="name">
+        </div>
+        <button class="btn go auth-go" type="submit">Email me a code</button>
+        <p class="status" role="status"></p>
+        <p class="auth-fine">By continuing you agree to the <a href="/legal.html">Terms of use</a> and <a href="/legal.html#privacy">Privacy policy</a>. Your account is run by Brahm Josan, real estate associate with LPT Realty. Never sold.</p>
+      </form>
+      <form id="a-code" class="auth-step" hidden novalidate>
+        <button class="auth-back" type="button" data-back>← Use a different email</button>
+        <h1>Check your email</h1>
+        <p class="auth-sub">We sent a 6-digit code to <b id="a-to"></b>. It works for 10 minutes.</p>
+        <label class="lbl" for="a-c">6-digit code</label>
+        <input id="a-c" class="code-in" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required>
+        <button class="btn go auth-go" type="submit">Sign in</button>
+        <p class="status" role="status"></p>
+        <p class="auth-fine">No email? Check spam or promotions, or <button class="linkish" type="button" data-resend>send a new code</button>.</p>
+      </form>
+      <form id="a-2fa" class="auth-step" hidden novalidate>
+        <h1>Two-step sign-in</h1>
+        <p class="auth-sub">Open your authenticator app and enter the 6-digit code for Home Sweet YEG. Lost your phone? Enter one of your recovery codes instead.</p>
+        <label class="lbl" for="a-t">Authenticator or recovery code</label>
+        <input id="a-t" class="code-in" name="code" autocomplete="one-time-code" maxlength="9" required>
+        <button class="btn go auth-go" type="submit">Confirm</button>
+        <p class="status" role="status"></p>
+      </form>
+      <div id="a-done" class="auth-step" hidden>
+        <div class="auth-tick" aria-hidden="true"></div>
+        <h1 id="a-done-h">You're in.</h1>
+        <p class="auth-sub" id="a-done-p">Your saved homes and searches now follow you to every device.</p>
+        <div class="auth-actions"><a class="btn go" id="a-next" href="/search.html">Keep searching</a><a class="btn ghost" href="/account.html">Account and security</a></div>
+        <p class="auth-fine" id="a-tip">Tip: turn on two-step sign-in in your account for extra security.</p>
+      </div>
+    </div>
+  </div>
+</section>

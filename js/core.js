@@ -9,6 +9,7 @@ const SITE = {
   email: "brahmsells@gmail.com",
   alertsForm: "https://ac36601b.sibforms.com/serve/MUIFADREUGMi0Jidw7oUvo0vW_1N-4B4TWog6z0_4rFUYh-7YhECjz2on0b66aPbpMbrsMdS4gQWCLesW4JmatHQIJ3TAfHDW5zavtOVZUHcr9bB-KNeVylyB0OlNes9G4RX3RKC_51b1nP3UVsXHSyyQvQTRtsOaYiJBh0vPOxjhHj9zUbcf73xQ8YqXrRFrqyXcWspYzaGKDw2GQ",                    // Brevo sign-up form address for automatic alert emails; empty = alerts go to Brahm by email only
   formEndpoint: "https://formspree.io/f/xeakrwbl",   // same inbox as brahmsells.com
+  accountsApi: "https://homesweetyeg-admin.brahmsells.workers.dev",   // sign-in codes, two-step sign-in and synced saved homes
   metaPixel: "",                     // Meta Pixel ID (numbers only); empty = no ad cookies, no banner
   googleAds: "",                     // "AW-123456789"
   googleAdsLeadLabel: "",            // the conversion label for "Lead"
@@ -20,8 +21,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} if (SYNC_KEYS.includes(k) && window.acctChanged) window.acctChanged(); }
 };
+const SYNC_KEYS = ["hhSaved", "hhSavedData", "hhSearches", "hhCompare"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = n => n == null ? "" : "$" + Math.round(n).toLocaleString("en-CA");
 const moneyShort = n => n >= 1e6 ? "$" + (n / 1e6).toFixed(n >= 1e7 ? 0 : 2).replace(/\.?0+$/, "") + "M" : "$" + Math.round(n / 1e3) + "K";
@@ -87,6 +89,16 @@ function parseWords(text, areaNames = []) {
   if (area) { out.area = area; out.city = "Edmonton"; } else if (city) out.city = city;
   return out;
 }
+/* Sides of Edmonton, worked out from a home's map position: Central within about 4.5 km of downtown,
+   the rest by direction from downtown. Only for homes inside the City of Edmonton. */
+const SIDE_NAMES = { central: "Central", north: "North", northeast: "Northeast", southeast: "Southeast", southwest: "Southwest", west: "West" };
+function sideOf(h) {
+  if (h.c !== "Edmonton" || h.la == null || h.ln == null) return "";
+  const dy = (h.la - 53.5444) * 111.2, dx = (h.ln + 113.4909) * 66.2, km = Math.hypot(dx, dy);
+  if (km < 4.5) return "central";
+  const b = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+  return b < 20 || b >= 312 ? "north" : b < 105 ? "northeast" : b < 180 ? "southeast" : b < 238 ? "southwest" : "west";
+}
 function describeFilters(f) {
   const bits = [];
   if (f.min && f.max) bits.push(["min,max", `${moneyShort(f.min)} to ${moneyShort(f.max)}`]);
@@ -95,6 +107,7 @@ function describeFilters(f) {
   if (f.beds) bits.push(["beds", `${f.beds}+ beds`]);
   if (f.baths) bits.push(["baths", `${f.baths}+ baths`]);
   if (f.kind) bits.push(["kind", KIND[f.kind]]);
+  if (f.side && SIDE_NAMES[f.side]) bits.push(["side", SIDE_NAMES[f.side] + " Edmonton"]);
   if (f.area) bits.push(["area", f.area]);
   else if (f.city) bits.push(["city", f.city]);
   (f.flags || []).forEach(k => bits.push(["flag:" + k, FLAG[k]]));
@@ -304,12 +317,32 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function wireGate() {
-  const g = $("#gate"), form = g && $("form", g); if (!form || form.dataset.gateWired) return; form.dataset.gateWired = 1;
-  wireForm(form, data => {
-    store.set("hhJoined", true);
+  const g = $("#gate"), form = g && $("form.gate-step1", g); if (!form || form.dataset.gateWired) return; form.dataset.gateWired = 1;
+  const finish = () => { store.set("hhJoined", true); g.classList.add("done"); setTimeout(() => { g._close && g._close(); g._after && g._after(); }, 1100); };
+  getJSON("/data/summary.json").then(s => { $$("[data-gl=count]", g).forEach(e => e.textContent = s.count.toLocaleString("en-CA")); $$("[data-gl=new]", g).forEach(e => e.textContent = s.newWeek.toLocaleString("en-CA")); }).catch(() => {});
+  const two = $("form.gate-step2", g);
+  let email = "";
+  wireForm(form, async data => {
     if (data && data.get && data.get("consent")) { try { sendToAlerts(form, data); } catch {} }
-    g.classList.add("done"); setTimeout(() => { g._close && g._close(); g._after && g._after(); }, 1100);
+    email = String(data?.get?.("email") || "");
+    // A real account: email a code. If the account service isn't available, the free account still works on this device.
+    try {
+      await ACCT.api("/start", { email, name: String(data.get("name") || ""), phone: String(data.get("phone") || "") });
+      $("[data-gate-to]", g).textContent = email; form.hidden = true; two.hidden = false; setTimeout(() => $("#g-code").focus(), 60);
+    } catch { finish(); }
   });
+  const code = $("#g-code");
+  code.addEventListener("input", () => { code.value = code.value.replace(/\D/g, "").slice(0, 6); if (code.value.length === 6) two.requestSubmit(); });
+  two.addEventListener("submit", async e => {
+    e.preventDefault(); const st = $(".status", two);
+    st.textContent = "Checking…"; st.dataset.tone = "";
+    try {
+      const r = await ACCT.api("/verify", { email, code: code.value });
+      if (r.need2fa) { location.href = "/login.html?next=" + encodeURIComponent(location.pathname + location.search); return; }
+      await ACCT.signedIn(r.token, r.user); stat("account/created"); finish();
+    } catch (err) { st.textContent = err.message; st.dataset.tone = "err"; code.select(); }
+  });
+  $("[data-gate-skip]", g).onclick = finish;
 }
 document.addEventListener("DOMContentLoaded", wireGate);
 /* Free account dialog: a welcome, not a wall. Soft: "Maybe later" keeps you browsing. Hard: required to see more homes. */
@@ -593,3 +626,56 @@ document.addEventListener("click", e => {
   if (!a || joined() || !$("#gate")) return;
   e.preventDefault(); openGate(null, "soft");
 });
+
+
+/* ===== Accounts: sign in with an emailed code, optional two-step sign-in, saved homes synced across devices.
+   The account service runs at SITE.accountsApi. Only a random sign-in token is kept in this browser. ===== */
+const ACCT = {
+  token() { try { return localStorage.getItem("hhAuth") || ""; } catch { return ""; } },
+  setToken(t) { try { t ? localStorage.setItem("hhAuth", t) : localStorage.removeItem("hhAuth"); } catch {} },
+  async api(path, body, method) {
+    const r = await fetch(SITE.accountsApi + "/auth" + path, { method: method || (body ? "POST" : "GET"), headers: { "content-type": "application/json", ...(ACCT.token() ? { Authorization: "Bearer " + ACCT.token() } : {}) }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({ error: "Something went wrong. Please try again." }));
+    if (r.status === 401 && ACCT.token() && path !== "/verify" && path !== "/verify2") { ACCT.setToken(""); ACCT.header(null); }
+    if (!r.ok) throw Object.assign(new Error(j.error || "Something went wrong."), { status: r.status });
+    return j;
+  },
+  user: null,
+  header(u) {
+    $$("[data-signin]").forEach(a => { a.textContent = u ? (u.name ? u.name.split(" ")[0] : "Account") : "Sign in"; a.href = u ? "/account.html" : "/login.html"; a.classList.toggle("is-in", !!u); });
+    if (u) { $$("a.join").forEach(a => a.hidden = true); store.set("hhJoined", true); }
+  },
+  local() { return { saved: store.get("hhSaved", []), savedData: store.get("hhSavedData", {}), searches: store.get("hhSearches", []), compare: store.get("hhCompare", []) }; },
+  merge(server) {
+    const l = ACCT.local(), s = server || {};
+    const saved = [...new Set([...(s.saved || []), ...l.saved])].slice(0, 300);
+    const savedData = { ...(s.savedData || {}), ...l.savedData };
+    Object.keys(savedData).forEach(k => { if (!saved.includes(k)) delete savedData[k]; });
+    const seen = new Set(), searches = [...l.searches, ...(s.searches || [])].filter(x => x && !seen.has(x.q) && seen.add(x.q)).slice(0, 30);
+    const compare = [...new Set([...l.compare, ...(s.compare || [])])].slice(0, 3);
+    return { saved, savedData, searches, compare };
+  },
+  apply(d) { const was = window.acctChanged; window.acctChanged = null; store.set("hhSaved", d.saved); store.set("hhSavedData", d.savedData); store.set("hhSearches", d.searches); store.set("hhCompare", d.compare); window.acctChanged = was; },
+  async signedIn(token, user) {
+    ACCT.setToken(token); ACCT.user = user; ACCT.header(user);
+    const d = ACCT.merge(user.data); ACCT.apply(d);
+    try { await ACCT.api("/data", { data: d }, "PUT"); } catch {}
+    const p = store.get("hhProfile", {}); if (user.name && !p.name) store.set("hhProfile", { ...p, name: user.name, email: user.email });
+  }
+};
+(function () {
+  let t = null;
+  window.acctChanged = () => { if (!ACCT.token()) return; clearTimeout(t); t = setTimeout(() => ACCT.api("/data", { data: ACCT.local() }, "PUT").catch(() => {}), 1500); };
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (!ACCT.token()) return;
+    ACCT.header({ name: store.get("hhProfile", {}).name || "" });
+    try {
+      const { user } = await ACCT.api("/me");
+      ACCT.user = user; ACCT.header(user);
+      const d = ACCT.merge(user.data);
+      if (JSON.stringify(d) !== JSON.stringify(ACCT.local())) ACCT.apply(d);
+      if (JSON.stringify(d) !== JSON.stringify(user.data || {})) ACCT.api("/data", { data: d }, "PUT").catch(() => {});
+      document.dispatchEvent(new CustomEvent("acct", { detail: user }));
+    } catch {}
+  });
+})();

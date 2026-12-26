@@ -24,35 +24,47 @@ const header = `<a class="skip" href="#main">Skip to content</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Market Report</a><a href="/guide.html">House Guide</a>
-    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="join" href="/me.html#join">Create free account</a>
+    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="signin" href="/login.html" data-signin>Sign in</a><a class="join" href="/me.html#join">Join free</a>
   </nav>
 </div></header>`;
 
 const gate = `<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
-  <div class="gate-sheet">
-    <div class="gate-top">${LOGO}<span class="gate-free">Free</span></div>
-    <h2 id="gate-t">Unlock every home in Edmonton.</h2>
-    <p class="gate-sub">One free account opens up all of Home Sweet YEG. About 10 seconds, no password to remember.</p>
-    <ul class="gate-perks">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7l2-3h4l2 3M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><b>Every home, every photo</b><span>No limits on listings or galleries.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Save and compare</b><span>Keep favourites, line up 3 side by side.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><b>New matches each morning</b><span>Only if you want them. Stop anytime.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V10l8-6 8 6v11M9 21v-6h6v6"/></svg><b>The House Guide</b><span>How a home is built and what to check before you buy.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16v12H4zM8 13h3v3H8z"/></svg><b>Showings in two taps</b><span>Pick the times that suit you.</span></li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg><b>Local numbers</b><span>The Market Report and our estimates on every home.</span></li>
-    </ul>
-    <form class="form" method="post" action="#" data-send="Free account" data-done="You're in. Everything is unlocked.">
-      <div class="row2"><div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
-      <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" inputmode="email" required data-need="Please add an email address."></div></div>
-      <div class="field"><label for="g-phone">Phone <i>optional, for showing times</i></label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel" inputmode="tel"></div>
-      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new matching homes and market updates from Brahm Josan ({{brokerage}}). Optional. Unsubscribe anytime by replying "stop".</label>
-      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn go gate-go" type="submit">Unlock Home Sweet YEG, free</button>
-      <p class="status" role="status"></p>
+  <div class="gate-sheet gate2">
+    <div class="gate-art" aria-hidden="true">
+      <div class="gate-art-in"><p class="gate-art-k">Edmonton's house-hunting engine</p>
+        <p class="gate-art-big"><b data-gl="count">5,000+</b> homes for sale</p><p class="gate-art-s"><b data-gl="new">Hundreds</b> new this week · updated every hour</p></div>
+    </div>
+    <div class="gate-main">
+      <div class="gate-top">${LOGO}<span class="gate-free">Free</span></div>
+      <h2 id="gate-t">Make Edmonton's home search yours.</h2>
+      <p class="gate-sub">A free account in about 20 seconds. No password: we email you a 6-digit code.</p>
+      <ul class="gate-perks">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b>Saved on every device</b><span>Heart a home on your phone, find it on your laptop.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg><b>New matches each morning</b><span>Only if you want them. Stop anytime.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM8 7l2-3h4l2 3M12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/></svg><b>Every home, every photo</b><span>No limits, plus compare 3 side by side.</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z M9 12l2 2 4-4"/></svg><b>Private and secure</b><span>Never sold. Optional two-step sign-in.</span></li>
+      </ul>
+      <form class="form gate-step1" method="post" action="#" data-send="Free account" data-done="Almost there.">
+        <div class="row2"><div class="field"><label for="g-name">Name</label><input id="g-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+        <div class="field"><label for="g-email">Email</label><input id="g-email" name="email" type="email" data-label="Email" autocomplete="email" inputmode="email" required data-need="Please add an email address."></div></div>
+        <div class="field"><label for="g-phone">Phone <i>optional, for showing times</i></label><input id="g-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel" inputmode="tel"></div>
+        <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, email me new matching homes and market updates from Brahm Josan ({{brokerage}}). Optional. Unsubscribe anytime by replying "stop".</label>
+        <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn go gate-go" type="submit">Create my free account</button>
+        <p class="status" role="status"></p>
+      </form>
+      <form class="gate-step2" hidden novalidate>
+        <p class="gate-sub"><b>Check your email.</b> We sent a 6-digit code to <b data-gate-to></b>.</p>
+        <label class="lbl" for="g-code">6-digit code</label>
+        <input id="g-code" class="code-in" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*">
+        <button class="btn go gate-go" type="submit">Finish</button>
+        <p class="status" role="status"></p>
+        <button class="gate-later" type="button" data-gate-skip>Skip for now, I'll confirm later</button>
+      </form>
       <p class="gate-left" data-left></p>
       <button class="gate-later" type="button" data-gate-back><span class="soft-only">Maybe later</span><span class="hard-only">Back to the search</span></button>
-      <p class="small-print">Your details go only to Brahm Josan, real estate associate with {{brokerage}}. Never sold. <a href="/legal.html#privacy">Privacy</a> · <a href="/legal.html#account">How accounts work</a></p>
-    </form>
+      <p class="small-print">Already have an account? <a href="/login.html" data-gate-signin>Sign in</a> · Your details go only to Brahm Josan, real estate associate with {{brokerage}}. Never sold. <a href="/legal.html#privacy">Privacy</a></p>
+    </div>
     <div class="gate-done" aria-hidden="true"><span></span><b>You're in.</b></div>
   </div>
 </div>`;
