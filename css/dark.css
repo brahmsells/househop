@@ -104,6 +104,7 @@ html[data-theme="dark"] .nav a { color: var(--soft); }
 html[data-theme="dark"] .nav a:hover, html[data-theme="dark"] .nav a[aria-current] { color: var(--ink); background: var(--card-hi); }
 html[data-theme="dark"] .nav .join { color: var(--ink); border-color: var(--line); background: var(--card); }
 html[data-theme="dark"] .tile.dark, html[data-theme="dark"] .hoptile, html[data-theme="dark"] .t1, html[data-theme="dark"] .t2, html[data-theme="dark"] .t3, html[data-theme="dark"] .t4, html[data-theme="dark"] .t5, html[data-theme="dark"] .t6, html[data-theme="dark"] .t7 { background: var(--card) !important; border: 1px solid var(--line) !important; }
+html[data-theme="dark"] .chip[aria-pressed="true"], html[data-theme="dark"] .chip.on { color: var(--ink) !important; }
 
 /* ===== Dark granite: the same stone under evening light ===== */
 html[data-theme="dark"] {

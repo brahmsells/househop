@@ -1146,3 +1146,33 @@ body { background: var(--bg); color: var(--ink); }
 .logo-svg [filter] { filter: none; }
 html:not([data-theme="dark"]) .logo-svg .ch-m { fill: url(#chDL); }
 html:not([data-theme="dark"]) .logo-svg .ch-w { fill: url(#chVL); }
+
+/* ===== Brand system: one serif for display (the logo's Cardo), Inter for everything else,
+   a thin gold rule as the recurring motif, and calm, consistent chips, tiles and cards ===== */
+@font-face { font-family: Cardo; font-weight: 400; font-display: swap; src: url(../fonts/cardo-400.woff) format("woff"); }
+@font-face { font-family: Cardo; font-weight: 700; font-display: swap; src: url(../fonts/cardo-700.woff) format("woff"); }
+h1, h2, .h-xl, .carved { font-family: Cardo, Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.01em; }
+h1 { line-height: 1.04; } h2, .h-xl { line-height: 1.1; }
+.eyebrow { color: var(--gold); font-weight: 600; letter-spacing: .2em; font-size: 12px; }
+.eyebrow::before { content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor; opacity: .8; vertical-align: middle; margin: -2px 12px 0 0; }
+/* Quieter hero */
+.slab .lead { max-width: 34ch; }
+.slab .trust { opacity: .78; font-size: 13px; }
+/* Buttons and chips: one shape language */
+.btn { border-radius: 999px; font-weight: 600; letter-spacing: .01em; }
+.chip { border-radius: 999px; font-weight: 500; letter-spacing: .01em; border-color: color-mix(in srgb, var(--gold) 35%, var(--line)); background: transparent; transition: border-color .2s, background-color .2s, color .2s; }
+.chip:hover { border-color: var(--gold); }
+.chip[aria-pressed="true"], .chip.on { background: var(--gold) !important; border-color: var(--gold) !important; color: #14233B !important; }
+/* Collections: editorial tiles with a hairline and line icons in gold */
+.hoptile { border-radius: 20px !important; box-shadow: none !important; }
+.hoptile svg { stroke: var(--gold) !important; stroke-width: 1.4 !important; fill: none !important; }
+.hoptile b { font-family: Cardo, Georgia, serif; font-weight: 700; font-size: 21px; letter-spacing: 0; }
+.hoptile:hover { transform: translateY(-2px); border-color: var(--gold) !important; }
+/* Listing cards: more air, softer captions */
+.card { border-radius: 18px; }
+.card .body { padding: 16px 18px 14px; }
+.card .price { font-family: Cardo, Georgia, serif; font-weight: 700; font-size: 24px; letter-spacing: 0; }
+.card .facts { font-size: 14px; }
+.card .addr { font-size: 13px; color: var(--soft); }
+.card .by { font-size: 11.5px; opacity: .8; }
+.rail, .grid { gap: 22px; }
