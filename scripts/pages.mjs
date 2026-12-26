@@ -114,7 +114,7 @@ function page(meta, body, path) {
 ${/noindex/.test(opts) ? '<meta name="robots" content="noindex">\n' : ""}<link rel="canonical" href="https://househop.ca/${canon}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website">
 <meta property="og:url" content="https://househop.ca/${canon}"><meta property="og:image" content="https://househop.ca/assets/og.png">
-<meta name="theme-color" content="#ECEBE8">
+<meta name="theme-color" content="#FBF8F3">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
