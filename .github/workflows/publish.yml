@@ -115,6 +115,33 @@ jobs:
         with:
           path: .hhcache
           key: prices-${{ github.run_id }}
+      - name: Security headers for the Cloudflare copy of the site
+        run: |
+          cat > _site/_headers <<'HDR'
+          /*
+            X-Content-Type-Options: nosniff
+            X-Frame-Options: SAMEORIGIN
+            Referrer-Policy: strict-origin-when-cross-origin
+            Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+            Strict-Transport-Security: max-age=31536000
+          /data/*
+            Cache-Control: no-cache
+            X-Robots-Tag: noindex
+          /account.html
+            X-Robots-Tag: noindex
+          /login.html
+            X-Robots-Tag: noindex
+          HDR
+          sed -i 's/^          //' _site/_headers
+          echo "Files in the site: $(find _site -type f | wc -l) (Cloudflare limit 20,000)"
+      - name: Publish to Cloudflare Pages (runs once the CLOUDFLARE_API_TOKEN secret is added)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 10d8423f9e2b16b3b2033a36966cec0d
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare token yet: skipping"; exit 0; fi
+          npx --yes wrangler@4 pages project create homesweetyeg --production-branch=main >/dev/null 2>&1 || true
+          npx --yes wrangler@4 pages deploy _site --project-name=homesweetyeg --branch=main --commit-dirty=true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
