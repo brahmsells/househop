@@ -559,6 +559,15 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
       if (typeof stat === "function") stat(dark ? "theme/dark" : "theme/light");
     });
     document.body.append(b);
+    // On phones the round button is hidden (it sat over the search), so the menu carries the switch
+    const nav = $("#nav");
+    if (nav) {
+      const m = document.createElement("button"); m.type = "button"; m.className = "nav-theme";
+      const ml = () => { const d = root.dataset.theme === "dark"; m.textContent = d ? "Light mode" : "Dark mode"; m.setAttribute("aria-pressed", String(d)); };
+      ml(); m.addEventListener("click", () => { b.click(); setTimeout(ml, 160); });
+      b.addEventListener("click", () => setTimeout(ml, 160));
+      nav.append(m);
+    }
     // A quiet hint, once, for people whose device prefers dark
     if (false) {
       let seen = false; try { seen = !!localStorage.getItem("hhThemeHint"); } catch {}
