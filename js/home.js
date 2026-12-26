@@ -8,6 +8,7 @@
   try { l = await getJSON(`/data/home/${encodeURIComponent(id)}.json`); } catch { l = null; }
   if (!l || !fresh(l)) return fail(`This home is no longer on the market, or listings are being refreshed. <a href="/search.html">Search all homes</a>.`);
   const h = { i: l.id, u: l.url, p: l.price, w: l.was, a: l.address, c: l.city, n: l.area, pl: l.place, b: l.beds, ba: l.baths, s: l.size, k: l.kind, t: l.type, y: l.year, f: l.fee, fl: l.flags, ph: l.photos[0] || "", o: l.office, la: l.lat, ln: l.lng, d: l.listed };
+  if (h.n) { const sell = $("#h-sell"); sell.hidden = false; sell.innerHTML = `Own a ${h.k === "condo" ? "condo" : "home"} in ${esc(h.n)}? <a href="/value.html?n=${encodeURIComponent(h.n + ", " + h.c)}&k=${h.k}">See where yours would sit against homes like this one</a>`; }
   remember([h]);
 
   const show = () => {

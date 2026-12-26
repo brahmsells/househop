@@ -13,8 +13,8 @@
 <link rel="icon" href="/assets/icon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png?v=4">
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/stone.jpg" as="image">
-<link rel="stylesheet" href="/css/hop.css?v=202612260949">
-<link rel="stylesheet" href="/css/dark.css?v=202612260949">
+<link rel="stylesheet" href="/css/hop.css?v=202612261010">
+<link rel="stylesheet" href="/css/dark.css?v=202612261010">
 <script>try{if(localStorage.getItem("hhTheme2")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]')?.setAttribute("content","#0B1424")}}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Home Sweet YEG","description":"Edmonton's house-hunting engine: homes for sale across Greater Edmonton, updated every hour.","url":"https://homesweetyeg.ca/","potentialAction":{"@type":"SearchAction","target":"https://homesweetyeg.ca/search.html?say={search_term_string}","query-input":"required name=search_term_string"}},{"@type":"RealEstateAgent","name":"Brahm Josan, LPT Realty","url":"https://homesweetyeg.ca/","telephone":"+1-587-987-0803","email":"brahmsells@gmail.com","parentOrganization":{"@type":"Organization","name":"LPT Realty"},"areaServed":[{"@type":"City","name":"Edmonton"},{"@type":"City","name":"St. Albert"},{"@type":"City","name":"Sherwood Park"},{"@type":"City","name":"Spruce Grove"},{"@type":"City","name":"Stony Plain"},{"@type":"City","name":"Leduc"},{"@type":"City","name":"Beaumont"},{"@type":"City","name":"Fort Saskatchewan"},{"@type":"City","name":"Devon"},{"@type":"City","name":"Morinville"}],"sameAs":["https://brahmsells.com"]}]}</script>
 </head>
@@ -30,7 +30,7 @@
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Market Report</a><a href="/guide.html">House Guide</a>
-    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="signin" href="/login.html" data-signin>Sign in</a><a class="join" href="/me.html#join">Join free</a>
+    <a href="/value.html">Sell</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="signin" href="/login.html" data-signin>Sign in</a><a class="join" href="/me.html#join">Join free</a>
   </nav>
 </div></header>
 <main id="main">
@@ -199,6 +199,18 @@
   </div>
 </div></section>
 
+<section class="band" id="sell" style="padding-top:0"><div class="wrap">
+  <div class="sell-band-home" data-reveal>
+    <div>
+      <span class="eyebrow">Selling?</span>
+      <h2 class="h-xl">See where your home sits.</h2>
+      <p>Line your home up against every similar home for sale near you, see what you'd walk away with, then get your real number with recent sold prices.</p>
+      <form action="/value.html" method="get" role="search" aria-label="Check my home's value"><label class="sr" for="sell-n">Your neighbourhood</label><input id="sell-n" name="n" placeholder="Your neighbourhood, e.g. Terwillegar" autocomplete="off"><button class="btn primary" type="submit">Check my home</button></form>
+    </div>
+    <ul class="sell-band-ticks"><li>Live comparison with homes for sale now</li><li>Your take-home after costs and the mortgage</li><li>A personal estimate from Brahm, free</li></ul>
+  </div>
+</div></section>
+
 <section class="band" id="agent" style="padding-top:0"><div class="wrap">
   <div class="agentline glass" data-reveal>
     <span class="agent-mark" aria-hidden="true"></span>
@@ -211,7 +223,7 @@
   <div class="tiles">
     <a class="tile dark" data-reveal href="/report.html"><b>The Edmonton Market Report</b><span>Asking prices, new listings and days on market, from today's listings.</span></a>
     <a class="tile glass" data-reveal href="/calculator.html"><b>What would I pay a month?</b><span>Mortgage calculator with Canadian rules and the Alberta title fee.</span></a>
-    <a class="tile glass" data-reveal href="/value.html"><b>What's my home worth?</b><span>A free, personal estimate from a local real estate associate.</span></a>
+    <a class="tile glass" data-reveal href="/value.html"><b>What's my home worth?</b><span>Compare with homes for sale now, then get a free personal estimate.</span></a>
     <a class="tile glass" data-reveal href="/me.html"><b>My homes</b><span>Saved homes, saved searches and showings.</span></a>
   </div>
 </div></section>
@@ -288,7 +300,7 @@
   </div>
   <ul>
     <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Market Report</a></li><li><a href="/report.html#notes">Home Notes</a></li>
-    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/guide.html">The House Guide</a></li><li><a href="/about.html">Who runs Home Sweet YEG</a></li><li><a href="/collaborate.html">Collaborate</a></li>
+    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Selling and home value</a></li><li><a href="/guide.html">The House Guide</a></li><li><a href="/about.html">Who runs Home Sweet YEG</a></li><li><a href="/collaborate.html">Collaborate</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
   <p class="fine" style="margin-top:18px">Information on Home Sweet YEG is general, not legal, tax, mortgage, insurance or financial advice. Statements, estimates, figures and programs are subject to conditions and can change. <a href="/legal.html#statements">Conditions apply</a>.</p>
@@ -297,12 +309,12 @@
   <p class="fine">The information contained on this site is based in whole or in part on information that is provided by members of The Canadian Real Estate Association (CREA), who are responsible for its accuracy. CREA reproduces and distributes this information as a service for its members and assumes no responsibility for its accuracy. Data is deemed reliable but is not guaranteed accurate by the REALTORS® Association of Edmonton.</p>
   <p class="fine">© 2026 Josan Realty Group Ltd. All rights reserved. Home Sweet YEG™ is a trademark of Josan Realty Group Ltd. Josan Realty Group Ltd. is not a brokerage. <a href="/legal.html">Terms of use</a></p>
 </div></footer>
-<script src="/js/core.js?v=202612260949"></script>
-<script src="/js/consent.js?v=202612260949"></script>
-<script src="/js/notes.js?v=202612260949"></script>
-<script src="/js/motion.js?v=202612260949"></script>
-<script src="/js/city.js?v=202612260949"></script>
-<script src="/js/index.js?v=202612260949"></script>
+<script src="/js/core.js?v=202612261010"></script>
+<script src="/js/consent.js?v=202612261010"></script>
+<script src="/js/notes.js?v=202612261010"></script>
+<script src="/js/motion.js?v=202612261010"></script>
+<script src="/js/city.js?v=202612261010"></script>
+<script src="/js/index.js?v=202612261010"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://homesweetyeg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

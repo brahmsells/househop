@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>What's my home worth? Free home value estimate in Edmonton · Home Sweet YEG</title>
-<meta name="description" content="Ask for a free, personal home value estimate from Brahm Josan, real estate associate with LPT Realty, based on today's listings and recent sales near you.">
+<title>What's my home worth? Edmonton home value and selling guide · Home Sweet YEG</title>
+<meta name="description" content="See where your Edmonton home sits against every similar home for sale right now, work out what you'd walk away with, and get a personal estimate with recent sold prices from Brahm Josan, real estate associate with LPT Realty.">
 <link rel="canonical" href="https://homesweetyeg.ca/value.html">
-<meta property="og:title" content="What's my home worth? Free home value estimate in Edmonton · Home Sweet YEG"><meta property="og:description" content="Ask for a free, personal home value estimate from Brahm Josan, real estate associate with LPT Realty, based on today's listings and recent sales near you."><meta property="og:type" content="website">
+<meta property="og:title" content="What's my home worth? Edmonton home value and selling guide · Home Sweet YEG"><meta property="og:description" content="See where your Edmonton home sits against every similar home for sale right now, work out what you'd walk away with, and get a personal estimate with recent sold prices from Brahm Josan, real estate associate with LPT Realty."><meta property="og:type" content="website">
 <meta property="og:url" content="https://homesweetyeg.ca/value.html"><meta property="og:image" content="https://homesweetyeg.ca/assets/og.png?v=4">
 <meta name="theme-color" content="#F7F4EF">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icon.svg?v=4" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-180.png?v=4">
 <link rel="preload" href="/fonts/inter-extrabold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/assets/stone.jpg" as="image">
-<link rel="stylesheet" href="/css/hop.css?v=202612260949">
-<link rel="stylesheet" href="/css/dark.css?v=202612260949">
+<link rel="stylesheet" href="/css/hop.css?v=202612261010">
+<link rel="stylesheet" href="/css/dark.css?v=202612261010">
 <script>try{if(localStorage.getItem("hhTheme2")==="dark"){document.documentElement.dataset.theme="dark";document.querySelector('meta[name=theme-color]')?.setAttribute("content","#0B1424")}}catch(e){}</script>
 </head>
 <body>
@@ -29,40 +29,181 @@
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Market Report</a><a href="/guide.html">House Guide</a>
-    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="signin" href="/login.html" data-signin>Sign in</a><a class="join" href="/me.html#join">Join free</a>
+    <a href="/value.html">Sell</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="signin" href="/login.html" data-signin>Sign in</a><a class="join" href="/me.html#join">Join free</a>
   </nav>
 </div></header>
 <div class="sky-in" aria-hidden="true"></div>
 <main id="main">
-<div class="wrap page">
-  <div class="detail">
-    <div>
-      <p class="kicker">Home value</p>
-      <h1 style="font-size:clamp(30px,5vw,50px)">What's my home worth?</h1>
-      <p class="lead">Get a free, personal estimate from a local real estate associate, not a computer guess. You'll get a price range, the homes it's based on, and what would raise the value.</p>
-      <ul class="prose"><li>Based on today's listings near you and recent sales.</li><li>Usually within one business day.</li><li>No cost and no obligation.</li></ul>
-      <p class="note">Already listed with a brokerage? This isn't meant to solicit sellers under contract; please talk to your own agent.</p>
+<section class="side-hero sell-hero" id="sell-hero" style="--ph:url(/assets/photos/keys.jpg)">
+  <div class="side-hero-ph" role="img" aria-label="New house keys held in a hand"></div>
+  <div class="wrap side-hero-in">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Selling</span></nav>
+    <p class="kicker">Selling in Greater Edmonton</p>
+    <h1>What's your home worth?</h1>
+    <p class="lead">Line your home up against every similar home for sale right now, see what you'd walk away with, then get your real number from Brahm with recent sold prices.</p>
+    <div class="hero-ctas"><a class="btn primary" href="#est">Check my home</a><a class="btn ghost" href="#sell-form">Ask Brahm for an estimate</a></div>
+  </div>
+</section>
+
+<section class="band sell-est-band" id="est"><div class="wrap sell-est">
+  <form class="panel form sell-in" id="est-form" autocomplete="off" novalidate>
+    <span class="eyebrow">Step 1 · Your home</span>
+    <h2 class="h-lg">Tell me about it</h2>
+    <div class="field"><label for="e-hood">Neighbourhood</label><input id="e-hood" list="e-hoods" placeholder="Start typing, e.g. Windermere" required><datalist id="e-hoods"></datalist><p class="note" id="e-hood-note"></p></div>
+    <div class="field"><label for="e-addr">Street address <i>optional, only used if you ask for an estimate</i></label><input id="e-addr" autocomplete="street-address" placeholder="e.g. 123 Main St NW"></div>
+    <div class="row2">
+      <div class="field"><label for="e-kind">Type</label><select id="e-kind"><option value="house">House</option><option value="attached">Townhouse or duplex</option><option value="condo">Condo</option></select></div>
+      <div class="field"><label for="e-size">Size above ground (sq ft)</label><input id="e-size" type="number" inputmode="numeric" min="300" max="12000" step="10" placeholder="e.g. 1,650"></div>
     </div>
-    <form class="panel form" data-send="Home value request" data-done="Thanks. We'll send your estimate, usually within one business day.">
-      <div class="field"><label for="v-addr">Home address</label><input id="v-addr" name="address" data-label="Address" autocomplete="street-address" required data-need="Please add the address."></div>
-      <div class="row2">
-        <div class="field"><label for="v-type">Type</label><select id="v-type" name="type" data-label="Type"><option>House</option><option>Townhouse or duplex</option><option>Condo</option><option>Acreage</option></select></div>
-        <div class="field"><label for="v-when">Thinking of selling</label><select id="v-when" name="timing" data-label="Timing"><option>Just curious</option><option>In the next 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option></select></div>
+    <div class="row3">
+      <div class="field"><label for="e-beds">Beds</label><select id="e-beds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option value="5">5+</option></select></div>
+      <div class="field"><label for="e-baths">Baths</label><select id="e-baths"><option>1</option><option>1.5</option><option selected>2</option><option>2.5</option><option>3</option><option value="3.5">3.5+</option></select></div>
+      <div class="field"><label for="e-year">Year built</label><input id="e-year" type="number" inputmode="numeric" min="1900" max="2027" placeholder="2008"></div>
+    </div>
+    <fieldset class="field sell-flags"><legend>Has</legend>
+      <label><input type="checkbox" value="g"> Garage</label><label><input type="checkbox" value="s"> Basement suite</label><label><input type="checkbox" value="w"> Walkout</label><label><input type="checkbox" value="y"> Big yard</label><label><input type="checkbox" value="f"> Fireplace</label>
+    </fieldset>
+    <div class="field"><label for="e-cond">Condition</label><select id="e-cond">
+      <option value="-0.08">Needs work</option><option value="-0.03">Dated but solid</option><option value="0" selected>Well kept</option><option value="0.03">Updated in the last few years</option><option value="0.06">Fully renovated</option></select></div>
+  </form>
+
+  <div class="sell-out" aria-live="polite">
+    <span class="eyebrow">Step 2 · Where it sits</span>
+    <div class="panel sell-res" id="est-res">
+      <div class="sell-empty" id="est-empty"><b>Pick your neighbourhood to start.</b><span>Your range updates as you type. Nothing is sent anywhere until you ask.</span></div>
+      <div id="est-full" hidden>
+        <p class="sell-k">Homes like yours are asking</p>
+        <p class="sell-range"><b id="r-lo">–</b><span>to</span><b id="r-hi">–</b></p>
+        <div class="sell-strip" id="r-strip" aria-hidden="true"><i class="sell-strip-band"></i></div>
+        <div class="sell-strip-l"><span id="r-min"></span><span id="r-max"></span></div>
+        <dl class="sell-facts">
+          <div><dt>Middle of the range</dt><dd id="r-mid">–</dd></div>
+          <div><dt>Per square foot</dt><dd id="r-psf">–</dd></div>
+          <div><dt>Match</dt><dd id="r-conf">–</dd></div>
+        </dl>
+        <p class="sell-basis" id="r-basis"></p>
+        <a class="btn go sell-cta" href="#sell-form" id="r-cta">Get my real number from Brahm</a>
+        <p class="note">These are asking prices of similar homes for sale now, adjusted for size, features and condition. Homes sell above or below asking, and the right price depends on things no tool can see. It's a starting point, not an appraisal. Brahm adds recent sold prices from the MLS® System for your estimate.</p>
       </div>
-      <div class="field"><label for="v-name">Name</label><input id="v-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="comp-band" hidden style="padding-top:0"><div class="wrap">
+  <div class="head-row" data-reveal><div><span class="eyebrow">Your competition</span><h2 class="h-xl" id="comp-h">Similar homes for sale now</h2></div>
+    <div class="rail-nav"><button type="button" data-rail="-1" aria-label="Scroll back">←</button><button type="button" data-rail="1" aria-label="Scroll forward">→</button><a class="btn small ghost" id="comp-all" href="/search.html" data-hop-to>See them all</a></div></div>
+  <div class="rail" id="comps"></div>
+  <p class="note rail-note">* Monthly cost is an estimate added by Home Sweet YEG, not part of the listing. Each home shows the brokerage that listed it.</p>
+  <div class="sell-pulse" id="pulse" data-reveal></div>
+</div></section>
+
+<section class="band sell-net-band" id="net"><div class="wrap sell-two">
+  <div data-reveal>
+    <span class="eyebrow">Step 3 · What you'd walk away with</span>
+    <h2 class="h-xl">Your take-home from the sale</h2>
+    <p class="lead-s">Change any number. Everything stays on your device.</p>
+    <form class="panel form sell-net-in" id="net-form" novalidate>
+      <div class="field"><label for="n-price">Sale price</label><input id="n-price" type="text" inputmode="numeric" value="450,000"></div>
       <div class="row2">
-        <div class="field"><label for="v-email">Email</label><input id="v-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div>
-        <div class="field"><label for="v-phone">Phone (optional)</label><input id="v-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
+        <div class="field"><label for="n-comm">Commission (%)</label><input id="n-comm" type="number" inputmode="decimal" step="0.05" min="0" max="10" value="3.5"></div>
+        <div class="field"><label for="n-mort">Mortgage left to pay off</label><input id="n-mort" type="text" inputmode="numeric" value="250,000"></div>
       </div>
-      <div class="field"><label for="v-notes">Updates or notes (optional)</label><textarea id="v-notes" name="notes" data-label="Notes" placeholder="New roof, finished basement, garage…"></textarea></div>
-      <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
-      <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn go" type="submit">Get my free estimate</button>
-      <p class="status" role="status"></p>
-      <p class="note">Sent to Brahm Josan, real estate associate with LPT Realty. <a href="/legal.html#privacy">Privacy policy</a>.</p>
+      <p class="note">The commission is a placeholder, not any brokerage's fee. Use the rate in your listing agreement. Commissions are negotiable. GST is added to it.</p>
+      <div class="row2">
+        <div class="field"><label for="n-pen">Mortgage penalty, if breaking early</label><input id="n-pen" type="text" inputmode="numeric" value="0"></div>
+        <div class="field"><label for="n-legal">Lawyer</label><input id="n-legal" type="text" inputmode="numeric" value="1,200"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="n-rpr">Real Property Report and compliance</label><input id="n-rpr" type="text" inputmode="numeric" value="700"></div>
+        <div class="field"><label for="n-move">Moving and other</label><input id="n-move" type="text" inputmode="numeric" value="2,500"></div>
+      </div>
     </form>
   </div>
-</div>
+  <div class="sell-net-out" data-reveal aria-live="polite">
+    <div class="panel">
+      <p class="sell-k">You'd walk away with about</p>
+      <p class="sell-net" id="net-total">–</p>
+      <div class="sell-split" id="net-split" aria-hidden="true"></div>
+      <ul class="sell-lines" id="net-lines"></ul>
+      <div class="sell-next" id="net-next"></div>
+      <p class="note">A rough guide, not a quote. Property tax and utilities are usually adjusted between buyer and seller on the closing date. Ask your lender for your exact payout and penalty.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head-row" data-reveal><div><span class="eyebrow">How it works with Brahm</span><h2 class="h-xl">From first chat to keys handed over</h2></div></div>
+  <ol class="sell-steps" data-reveal>
+    <li><b>Your real number</b><span>Recent sold prices near you from the MLS® System, the homes you'd compete with, and what would move the price. Free, no obligation.</span></li>
+    <li><b>A plan for the money</b><span>Your take-home, timing, and whether to buy first or sell first.</span></li>
+    <li><b>Get it ready</b><span>A short list of what's worth doing and what to skip. No big renovations unless they pay.</span></li>
+    <li><b>Photos and floor plan</b><span>Professional photos and a measured floor plan, because buyers judge from their phone first.</span></li>
+    <li><b>On the market everywhere buyers look</b><span>The MLS® System and REALTOR.ca, plus Home Sweet YEG, where buyers with saved searches in your area get your home by email.</span></li>
+    <li><b>Showings and offers</b><span>Feedback after showings, and every offer explained in plain words: price, conditions, dates.</span></li>
+    <li><b>Conditions to closing</b><span>Inspection, financing and lawyer steps tracked so nothing slips, through to possession day.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap sell-two">
+  <div data-reveal>
+    <span class="eyebrow">Before you list</span>
+    <h2 class="h-xl">Get-ready checklist</h2>
+    <p class="lead-s">Tick as you go. It's saved on this device.</p>
+    <ul class="sell-check" id="prep">
+      <li><label><input type="checkbox" value="rpr"><b>Find your Real Property Report</b><span>Alberta sellers of houses usually provide one with a municipal compliance stamp. Ordering one can take a couple of weeks.</span></label></li>
+      <li><label><input type="checkbox" value="condo"><b>Condo? Gather the documents</b><span>Bylaws, budget, reserve fund study, recent minutes and the estoppel certificate. Buyers will ask early.</span></label></li>
+      <li><label><input type="checkbox" value="mort"><b>Ask your lender for a payout and penalty</b><span>So your take-home number is real.</span></label></li>
+      <li><label><input type="checkbox" value="fix"><b>Fix the small things</b><span>Dripping taps, sticky doors, burnt-out bulbs, cracked outlet covers. Inspectors note all of it.</span></label></li>
+      <li><label><input type="checkbox" value="clear"><b>Clear out a third of everything</b><span>Closets and counters too. Rooms photograph bigger.</span></label></li>
+      <li><label><input type="checkbox" value="paint"><b>Touch up the paint</b><span>Neutral, scuffs gone. Usually the best-value fix.</span></label></li>
+      <li><label><input type="checkbox" value="out"><b>Front door and yard</b><span>Snow cleared or lawn cut, clean entry, working lights. It's the first photo.</span></label></li>
+      <li><label><input type="checkbox" value="papers"><b>Pull your receipts</b><span>Roof, furnace, hot water tank, windows: the dates buyers want to see.</span></label></li>
+    </ul>
+    <p class="note" id="prep-left"></p>
+  </div>
+  <div data-reveal>
+    <span class="eyebrow">Questions sellers ask</span>
+    <h2 class="h-xl">Good to know</h2>
+    <div class="faq">
+      <details><summary>Is this range my home's value?</summary><p>No. It shows what similar homes are asking right now, adjusted for your home's size, features and condition. Asking prices aren't sale prices. For a real estimate, Brahm looks at recent sales from the MLS® System, which this site can't show, and at your home itself.</p></details>
+      <details><summary>Should I buy first or sell first?</summary><p>Selling first means you know your budget, but you may need somewhere to stay. Buying first means you could carry two homes for a while, or need a sale condition or bridge financing. It depends on your money and the market in your area. Talk to your lender and to Brahm about your case.</p></details>
+      <details><summary>How is commission set?</summary><p>Commission in Alberta is negotiable and is set out in your listing agreement with the brokerage. Ask what's included, such as photos, floor plans and advertising, so you can compare.</p></details>
+      <details><summary>What's a Real Property Report?</summary><p>A survey showing your property lines and where the buildings sit. Most purchase contracts for houses in Alberta ask the seller for a current one with a compliance stamp from the municipality.</p></details>
+      <details><summary>How long does selling take?</summary><p>Time on the market depends on price, type and area. The "Your competition" section shows how long similar homes near you have been listed. After an offer, closing is often 30 to 60 days.</p></details>
+      <details><summary>Will you keep my details private?</summary><p>Yes. The tool runs on your device and sends nothing. If you ask for an estimate, your details go only to Brahm Josan, real estate associate with LPT Realty. They're never sold. <a href="/legal.html#privacy">Privacy policy</a>.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sell-form-band" id="sell-form"><div class="wrap detail">
+  <div data-reveal>
+    <span class="eyebrow">Step 4 · Your real number</span>
+    <h2 class="h-xl">Get a personal estimate from Brahm</h2>
+    <p class="lead">A price range with the recent sales it's based on, the homes you'd compete with, and what would raise the price. Usually within one business day.</p>
+    <ul class="prose"><li>Free, no obligation.</li><li>Recent sold prices near you from the MLS® System.</li><li>Prefer a call? <a href="tel:+15879870803">587-987-0803</a></li></ul>
+    <p class="note">Already listed with a brokerage? This isn't meant to solicit sellers under contract; please talk to your own agent.</p>
+  </div>
+  <form class="panel form" data-send="Home value request" data-done="Thanks. Brahm will send your estimate, usually within one business day.">
+    <div class="field"><label for="v-addr">Home address</label><input id="v-addr" name="address" data-label="Address" autocomplete="street-address" required data-need="Please add the address."></div>
+    <div class="row2">
+      <div class="field"><label for="v-type">Type</label><select id="v-type" name="type" data-label="Type"><option>House</option><option>Townhouse or duplex</option><option>Condo</option><option>Acreage</option></select></div>
+      <div class="field"><label for="v-when">Thinking of selling</label><select id="v-when" name="timing" data-label="Timing"><option>Just curious</option><option>In the next 3 months</option><option>3 to 6 months</option><option>6 to 12 months</option></select></div>
+    </div>
+    <div class="field"><label for="v-next">After selling</label><select id="v-next" name="next" data-label="Next move"><option>Not sure yet</option><option>Buying in Greater Edmonton</option><option>Moving away</option><option>Renting</option><option>It's an investment property</option></select></div>
+    <div class="field"><label for="v-name">Name</label><input id="v-name" name="name" data-label="Name" autocomplete="name" required data-need="Please add your name."></div>
+    <div class="row2">
+      <div class="field"><label for="v-email">Email</label><input id="v-email" name="email" type="email" data-label="Email" autocomplete="email" required data-need="Please add an email address."></div>
+      <div class="field"><label for="v-phone">Phone (optional)</label><input id="v-phone" name="phone" type="tel" data-label="Phone" autocomplete="tel"></div>
+    </div>
+    <div class="field"><label for="v-notes">Updates or notes (optional)</label><textarea id="v-notes" name="notes" data-label="Notes" placeholder="New roof, finished basement, garage…"></textarea></div>
+    <input type="hidden" name="tool" id="v-tool" data-label="From the value tool">
+    <label class="consent"><input type="checkbox" name="consent" value="Yes" data-label="Email consent">Yes, also email me market updates from Brahm Josan (LPT Realty). Optional. Unsubscribe anytime by replying "stop".</label>
+    <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn go" type="submit">Get my free estimate</button>
+    <p class="status" role="status"></p>
+    <p class="note">Sent to Brahm Josan, real estate associate with LPT Realty. <a href="/legal.html#privacy">Privacy policy</a>.</p>
+  </form>
+</div></section>
 </main>
 <div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gate-t">
   <div class="gate-sheet gate2">
@@ -135,7 +276,7 @@
   </div>
   <ul>
     <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Market Report</a></li><li><a href="/report.html#notes">Home Notes</a></li>
-    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/guide.html">The House Guide</a></li><li><a href="/about.html">Who runs Home Sweet YEG</a></li><li><a href="/collaborate.html">Collaborate</a></li>
+    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Selling and home value</a></li><li><a href="/guide.html">The House Guide</a></li><li><a href="/about.html">Who runs Home Sweet YEG</a></li><li><a href="/collaborate.html">Collaborate</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
   <p class="fine" style="margin-top:18px">Information on Home Sweet YEG is general, not legal, tax, mortgage, insurance or financial advice. Statements, estimates, figures and programs are subject to conditions and can change. <a href="/legal.html#statements">Conditions apply</a>.</p>
@@ -144,10 +285,11 @@
   <p class="fine">The information contained on this site is based in whole or in part on information that is provided by members of The Canadian Real Estate Association (CREA), who are responsible for its accuracy. CREA reproduces and distributes this information as a service for its members and assumes no responsibility for its accuracy. Data is deemed reliable but is not guaranteed accurate by the REALTORS® Association of Edmonton.</p>
   <p class="fine">© 2026 Josan Realty Group Ltd. All rights reserved. Home Sweet YEG™ is a trademark of Josan Realty Group Ltd. Josan Realty Group Ltd. is not a brokerage. <a href="/legal.html">Terms of use</a></p>
 </div></footer>
-<script src="/js/core.js?v=202612260949"></script>
-<script src="/js/consent.js?v=202612260949"></script>
-<script src="/js/notes.js?v=202612260949"></script>
-<script src="/js/motion.js?v=202612260949"></script>
+<script src="/js/core.js?v=202612261010"></script>
+<script src="/js/consent.js?v=202612261010"></script>
+<script src="/js/notes.js?v=202612261010"></script>
+<script src="/js/motion.js?v=202612261010"></script>
+<script src="/js/value.js?v=202612261010"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script><script data-goatcounter="https://homesweetyeg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

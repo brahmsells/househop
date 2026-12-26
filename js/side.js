@@ -20,6 +20,7 @@
   $("#sh-alert-h").textContent = `Looking in ${name}? Tell me what you need.`;
   $("#sa-what").placeholder = `e.g. 3 bed with a garage in ${x.name} Edmonton, under $500K`;
   $("#sa-what").value = `${name}: `;
+  $("#sh-sell-h").textContent = `Selling in ${name}?`;
   const searchURL = (extra = "") => `/search.html?city=Edmonton&side=${x.id}${extra}`;
   $("#sh-see").href = searchURL(); $("#sh-all").href = searchURL("&sort=new");
   $("#sh-others").innerHTML = SIDES.filter(s => s.id !== x.id).map(s => `<a class="side-other" href="/side.html?s=${s.id}" style="--ph:url(/assets/photos/${s.photo})"><b>${s.name} Edmonton</b><span>${esc(s.tag)}</span></a>`).join("");

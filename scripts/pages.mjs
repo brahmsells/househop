@@ -24,7 +24,7 @@ const header = `<a class="skip" href="#main">Skip to content</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="/search.html">Search</a><a href="/city.html">Edmonton</a><a href="/report.html">Market Report</a><a href="/guide.html">House Guide</a>
-    <a href="/value.html">Home value</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="signin" href="/login.html" data-signin>Sign in</a><a class="join" href="/me.html#join">Join free</a>
+    <a href="/value.html">Sell</a><a href="/me.html">My homes</a><a href="https://brahmsells.com" target="_blank" rel="noopener">Your agent ↗</a><a class="signin" href="/login.html" data-signin>Sign in</a><a class="join" href="/me.html#join">Join free</a>
   </nav>
 </div></header>`;
 
@@ -92,7 +92,7 @@ const footer = `<nav class="mbar" aria-label="Quick actions"><a href="tel:+15879
   </div>
   <ul>
     <li><a href="/search.html">Search homes</a></li><li><a href="/city.html">Edmonton city guide</a></li><li><a href="https://brahmsells.com">Brahm Josan, your agent</a></li><li><a href="/report.html">Market Report</a></li><li><a href="/report.html#notes">Home Notes</a></li>
-    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Home value</a></li><li><a href="/guide.html">The House Guide</a></li><li><a href="/about.html">Who runs Home Sweet YEG</a></li><li><a href="/collaborate.html">Collaborate</a></li>
+    <li><a href="/calculator.html">Mortgage calculator</a></li><li><a href="/value.html">Selling and home value</a></li><li><a href="/guide.html">The House Guide</a></li><li><a href="/about.html">Who runs Home Sweet YEG</a></li><li><a href="/collaborate.html">Collaborate</a></li>
     <li><a href="/legal.html">Terms and privacy</a></li><li><button type="button" data-cookies>Cookie choices</button></li>
   </ul>
   <p class="fine" style="margin-top:18px">Information on Home Sweet YEG is general, not legal, tax, mortgage, insurance or financial advice. Statements, estimates, figures and programs are subject to conditions and can change. <a href="/legal.html#statements">Conditions apply</a>.</p>
