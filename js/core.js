@@ -117,7 +117,7 @@ function card(h) {
     <a href="/home.html?id=${encodeURIComponent(h.i)}">
       <div class="ph">${h.ph ? `<img src="${esc(h.ph)}" alt="" loading="lazy" decoding="async">` : ""}<div class="tags">${tags}</div></div>
       <div class="body"><p class="price">${money(h.p)}${h.w > h.p ? `<span class="was">${money(h.w)}</span>` : ""}</p>
-        <p class="facts">${esc(facts(h))}</p><p class="addr">${esc(h.a)}, ${esc(h.pl || h.c)}</p>
+        <p class="facts">${esc(facts(h))}</p><p class="addr">${esc([h.a, h.pl || h.c || (h.n ? h.n + ", Edmonton" : "")].filter(Boolean).join(", ") || "Greater Edmonton")}</p>
         <p class="monthly">About ${money(monthly(h))}/mo* est.</p></div>
     </a>
     <button class="save" type="button" data-save="${esc(h.i)}" aria-pressed="${saved}" aria-label="Save ${esc(h.a)}">${saved ? "♥" : "♡"}</button>
@@ -526,17 +526,17 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
   addEventListener("scroll", () => { if (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) > .6) show(); }, { passive: true });
 })();
 
-/* Light and dark granite. Light is the default; a choice is remembered across pages and visits. */
+/* Royal navy (default) and ivory. Navy is the default; a choice is remembered across pages and visits. */
 (() => {
-  const root = document.documentElement, KEY = "hhTheme";
+  const root = document.documentElement, KEY = "hhTheme2";
   const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const meta = () => document.querySelector('meta[name="theme-color"]');
   const apply = (dark, animate) => {
     if (animate) { root.classList.add("theme-shift"); setTimeout(() => root.classList.remove("theme-shift"), 360); }
     if (dark) root.dataset.theme = "dark"; else delete root.dataset.theme;
-    meta()?.setAttribute("content", dark ? "#1F1F1D" : "#ECEBE8");
+    meta()?.setAttribute("content", dark ? "#0B1424" : "#FBF8F3");
   };
-  apply(get() === "dark", false);
+  apply(get() !== "light", false);
   document.addEventListener("DOMContentLoaded", () => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "theme-disc";
@@ -551,7 +551,7 @@ document.addEventListener("focusin", e => { const f = e.target.closest("form[dat
     });
     document.body.append(b);
     // A quiet hint, once, for people whose device prefers dark
-    if (!get() && matchMedia("(prefers-color-scheme: dark)").matches) {
+    if (false) {
       let seen = false; try { seen = !!localStorage.getItem("hhThemeHint"); } catch {}
       if (!seen) {
         const h = document.createElement("div"); h.className = "theme-hint"; h.setAttribute("role", "status"); h.textContent = "Dark mode is here";

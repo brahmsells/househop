@@ -1144,5 +1144,5 @@ body { background: var(--bg); color: var(--ink); }
 .doors i, .veil { background-color: #F6F1E8 !important; }
 /* The logo: flat navy with the gold heart, like the brand mark */
 .logo-svg [filter] { filter: none; }
-.logo-svg path[fill^="url(#floor"] { fill: #14233B; }
-.logo-svg path[fill^="url(#gold"] { fill: #C9973A; }
+html:not([data-theme="dark"]) .logo-svg .ch-m { fill: url(#chDL); }
+html:not([data-theme="dark"]) .logo-svg .ch-w { fill: url(#chVL); }

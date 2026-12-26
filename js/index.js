@@ -5,7 +5,7 @@
   const ok = s && fresh(s) && s.count;
   cityGuide($("#sides"), $("#towns"));
   if (!(s && s.hasDrops)) { $('[data-hop="price-drops"]')?.remove(); $("#tab-drops")?.remove(); }
-  if (s?.hopCounts) $$("[data-count]").forEach(el => { const n = s.hopCounts[el.dataset.count]; if (n != null) el.textContent = `See ${n.toLocaleString("en-CA")} homes →`; });
+  if (s?.hopCounts) $$("[data-count]").forEach(el => { const n = s.hopCounts[el.dataset.count]; if (n != null) el.textContent = `See ${n.toLocaleString("en-CA")} ${n === 1 ? "home" : "homes"} →`; });
   if (!ok) {
     $("#newest").innerHTML = `<p class="empty">Homes are on their way. Listings from REALTOR.ca are being connected, so check back soon.</p>`;
     $(".pulse")?.setAttribute("hidden", "");

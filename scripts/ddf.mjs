@@ -22,6 +22,7 @@ const CITIES = [
   "Edmonton", "St. Albert", "Sherwood Park", "Strathcona County", "Spruce Grove",
   "Stony Plain", "Leduc", "Beaumont", "Fort Saskatchewan", "Devon", "Morinville"
 ];
+const cityFromUrl = u => { const s = String(u || "").toLowerCase(); return CITIES.find(c => s.includes("-" + c.toLowerCase().replace(/[^a-z]+/g, "-") + "-") || s.endsWith("-" + c.toLowerCase().replace(/[^a-z]+/g, "-"))) || ""; };
 const MAX_READ = 12000, MAX_AREAS = 90, MIN_AREA = 5;
 const SITE_URL = "https://homesweetyeg.ca";
 
@@ -178,7 +179,7 @@ const offices = await officeNames(eligible.map(p => p.ListOfficeKey), bearer);
 const full = eligible.map(p => ({
   id: String(p.ListingKey), mls: p.ListingId || "", url: cleanUrl(p.ListingURL),
   price: p.ListPrice, was: p.OriginalListPrice > p.ListPrice ? p.OriginalListPrice : null,
-  address: address(p), city: clean(p.City), area: areaOf(p), postal: clean(p.PostalCode).slice(0, 3),
+  address: address(p), city: clean(p.City) || cityFromUrl(p.ListingURL), area: areaOf(p), postal: clean(p.PostalCode).slice(0, 3),
   beds: p.BedroomsTotal ?? null,
   baths: (p.BathroomsTotalInteger ?? 0) + (p.BathroomsPartial ? p.BathroomsPartial * 0.5 : 0) || null,
   size: sqft(p) || null, type: p.PropertySubType || "", kind: kind(p), year: p.YearBuilt || null,
@@ -234,7 +235,7 @@ full.forEach(l => { const g = ppsfGroups[keyOf(l)]; if (l.size >= 400 && g && g.
 /* Areas: Edmonton by neighbourhood, every other community as a whole */
 const placeOf = l => l.city === "Edmonton" && l.area ? `${l.area}, Edmonton` : l.city;
 const short = l => ({
-  i: l.id, u: l.url, p: l.price, w: l.was, a: l.address, c: l.city, n: l.area, pl: placeOf(l), b: l.beds, ba: l.baths, s: l.size,
+  i: l.id, m: l.mls, u: l.url, p: l.price, w: l.was, a: l.address, c: l.city, n: l.area, pl: placeOf(l), b: l.beds, ba: l.baths, s: l.size,
   k: l.kind, t: l.type, y: l.year, f: l.fee, fl: l.flags, ph: l.photos[0] || "", np: l.photos.length, o: l.office,
   la: l.lat != null ? +(+l.lat).toFixed(5) : null, ln: l.lng != null ? +(+l.lng).toFixed(5) : null, d: l.listed
 });
@@ -245,7 +246,7 @@ const now = Date.now(), DAY = 864e5;
 const daysOn = h => h.d ? Math.max(0, Math.round((now - Date.parse(h.d)) / DAY)) : null;
 const groups = {};
 homes.forEach(h => (groups[h.pl] ||= []).push(h));
-const areas = Object.entries(groups).filter(([, v]) => v.length >= MIN_AREA)
+const areas = Object.entries(groups).filter(([name, v]) => name && v.length >= MIN_AREA)
   .sort((a, b) => b[1].length - a[1].length).slice(0, MAX_AREAS)
   .map(([name, v]) => {
     const kinds = { house: 0, attached: 0, condo: 0 }; v.forEach(h => kinds[h.k]++);

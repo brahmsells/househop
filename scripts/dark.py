@@ -201,7 +201,7 @@ html[data-theme="dark"] .btn.ghost { background-color: transparent !important; c
 html[data-theme="dark"] .nav a { color: #C9C2B4; } html[data-theme="dark"] .nav a:hover, html[data-theme="dark"] .nav a[aria-current] { color: #fff; background: #172642; }
 html[data-theme="dark"] .tile.dark, html[data-theme="dark"] .hoptile, html[data-theme="dark"] .t1, html[data-theme="dark"] .t2, html[data-theme="dark"] .t3, html[data-theme="dark"] .t4, html[data-theme="dark"] .t5, html[data-theme="dark"] .t6, html[data-theme="dark"] .t7 { background-color: #172642 !important; border-color: #2A3A57 !important; }
 html[data-theme="dark"] .doors i, html[data-theme="dark"] .veil { background-color: #101B2E !important; }
-html[data-theme="dark"] .logo-svg path[fill^="url(#floor"] { fill: #F3EDE2; }
+html[data-theme="dark"] body { background: radial-gradient(120% 60% at 50% 0%, #1D2E4A 0%, #0E1A2F 45%, #0B1424 100%) fixed; }
 html[data-theme="dark"] .theme-disc { background: #172642; }
 """
 

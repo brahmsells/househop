@@ -125,7 +125,7 @@
     if (f.flags.some(k => !(h.fl || "").includes(k))) return false;
     if (f.hop) { const hop = HOPS.find(x => x.key === f.hop); if (hop && !hop.test(h)) return false; }
     const kw = F.q.value.trim().toLowerCase();
-    if (kw && !`${h.a} ${h.n} ${h.c} ${h.t}`.toLowerCase().includes(kw)) return false;
+    if (kw && !`${h.a} ${h.n} ${h.c} ${h.t} ${h.m || ""}`.toLowerCase().includes(kw.replace(/^mls[®#:\s]*/i, ""))) return false;
     return true;
   }
   const SORTS = {
